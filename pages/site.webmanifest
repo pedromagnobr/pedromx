@@ -1,7 +1,7 @@
 {
-  "name": "pedromx.com",
+  "name": "pedromx.com/pages",
   "short_name": "Páginas PMX",
-  "start_url": "/",
+  "start_url": "/pages/",
   "display": "standalone",
   "background_color": "#121212",
   "theme_color": "#1e1e1e",
