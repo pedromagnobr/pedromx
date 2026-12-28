@@ -16,12 +16,5 @@
     "/pages/totp/",
     "/pages/verdinho.html"
   ],
-  "assets": [
-    "/pages/android-chrome-192x192.png",
-    "/pages/android-chrome-512x512.png",
-    "/pages/apple-touch-icon.png",
-    "/pages/favicon-16x16.png",
-    "/pages/favicon-32x32.png",
-    "/pages/favicon.ico"
-  ]
+  "assets": []
 }

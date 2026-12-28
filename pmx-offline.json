@@ -2,25 +2,22 @@
   "version": 1,
   "pages": [
     "/",
+    "/projetos",
     "/pagina-inicial",
     "/home-page",
     "/aegis",
     "/obsidian/",
-    "/projetos/",
-    "/pages/SPSCOM/",
-    "/pages/aegis/",
-    "/pages/dashboard/",
-    "/pages/dashboard/mps-monitor/",
-    "/pages/dashboard/transocean.html",
-    "/pages/dashboard/transocean/",
-    "/pages/dashboard_transocean.html",
-    "/pages/",
-    "/pages/indice/",
-    "/pages/obsidian.md/SPSCOM/Sum%C3%A1rio/",
-    "/pages/relogio-amoled.html",
-    "/pages/spscom/Sum%C3%A1rio/",
-    "/pages/totp/",
-    "/pages/verdinho.html"
+    "/projetos/SPSCOM/",
+    "/projetos/dashboard/",
+    "/projetos/dashboard/mps-monitor/",
+    "/projetos/dashboard/transocean.html",
+    "/projetos/dashboard/transocean/",
+    "/projetos/dashboard_transocean.html",
+    "/projetos/obsidian.md/SPSCOM/Sum%C3%A1rio/",
+    "/projetos/relogio-amoled.html",
+    "/projetos/spscom/Sum%C3%A1rio/",
+    "/projetos/totp/",
+    "/projetos/verdinho.html"
   ],
   "assets": [
     "/pedro-azevedo.webp",
@@ -29,12 +26,6 @@
     "/apple-touch-icon.png",
     "/favicon-16x16.png",
     "/favicon-32x32.png",
-    "/favicon.ico",
-    "/pages/android-chrome-192x192.png",
-    "/pages/android-chrome-512x512.png",
-    "/pages/apple-touch-icon.png",
-    "/pages/favicon-16x16.png",
-    "/pages/favicon-32x32.png",
-    "/pages/favicon.ico"
+    "/favicon.ico"
   ]
 }
