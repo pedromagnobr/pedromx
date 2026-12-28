@@ -48,10 +48,10 @@ dialog ol {padding-left:24px}dialog li+li {margin-top:10px}.dialog-actions {disp
 <header class="extension-top"><button id="extensionButton" type="button">Instalar extensão PMX</button></header>
 <main>
 <a class="brand" href="https://pedromx.com" aria-label="Acessar pedromx.com"><img src="/android-chrome-512x512.png" alt="PMX" width="128" height="128"></a>
-<h1>Bem-vindo(a) ao p.pedromx.com</h1>
+<h1>Bem-vindo(a) ao pedromx.com</h1>
 <p>Projetos hospedados via GitHub Pages</p>
 <p>Acesse a página do projeto pela URL</p>
-<p><strong>Exemplo:</strong> <code>https://p.pedromx.com/seudestino/</code></p>
+<p><strong>Exemplo:</strong> <code>https://pedromx.com/seudestino/</code></p>
 <nav class="projects" aria-label="Projetos disponíveis">
 <a class="project-link" href="/indice/">Índice PMX<small>Indexe com privacidade em sua página inicial</small></a>
 <a class="project-link" href="/aegis/">Aegis<small>Aplicação Web não-oficial do autenticador Aegis</small></a>
@@ -100,13 +100,13 @@ async function checkVersion(force=false){
  }catch{latest=''}finally{clearTimeout(timer);checkedAt=Date.now();job=null;renderExtension()}})();return job;
 }
 function queryExtension(){
- if(location.origin!=='https://p.pedromx.com'||window.top!==window)return;
+ if(location.origin!=='https://pedromx.com'||window.top!==window)return;
  clearTimeout(probeTimer);probe=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
  window.postMessage({type:'PMX_EXTENSION_QUERY',nonce:probe},location.origin);
  probeTimer=setTimeout(()=>{probe='';installed='';renderExtension()},1800);
 }
 window.addEventListener('message',event=>{
- const data=event.data;if(event.source!==window||event.origin!==location.origin||location.origin!=='https://p.pedromx.com'||!data||data.type!=='PMX_EXTENSION_PRESENT'||!numericExtensionVersion(data.version))return;
+ const data=event.data;if(event.source!==window||event.origin!==location.origin||location.origin!=='https://pedromx.com'||!data||data.type!=='PMX_EXTENSION_PRESENT'||!numericExtensionVersion(data.version))return;
  if(data.nonce===undefined){queryExtension();return}
  if(!probe||data.nonce!==probe)return;clearTimeout(probeTimer);probe='';installed=data.version;renderExtension();void checkVersion();
 });
