@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "pages": [
+    "/",
+    "/pagina-inicial",
+    "/home-page",
+    "/aegis",
+    "/obsidian/",
+    "/projetos/",
+    "/pages/SPSCOM/",
+    "/pages/aegis/",
+    "/pages/dashboard/",
+    "/pages/dashboard/mps-monitor/",
+    "/pages/dashboard/transocean.html",
+    "/pages/dashboard/transocean/",
+    "/pages/dashboard_transocean.html",
+    "/pages/",
+    "/pages/indice/",
+    "/pages/obsidian.md/SPSCOM/Sum%C3%A1rio/",
+    "/pages/relogio-amoled.html",
+    "/pages/spscom/Sum%C3%A1rio/",
+    "/pages/totp/",
+    "/pages/verdinho.html"
+  ],
+  "assets": [
+    "/pedro-azevedo.webp",
+    "/android-chrome-192x192.png",
+    "/android-chrome-512x512.png",
+    "/apple-touch-icon.png",
+    "/favicon-16x16.png",
+    "/favicon-32x32.png",
+    "/favicon.ico",
+    "/pages/android-chrome-192x192.png",
+    "/pages/android-chrome-512x512.png",
+    "/pages/apple-touch-icon.png",
+    "/pages/favicon-16x16.png",
+    "/pages/favicon-32x32.png",
+    "/pages/favicon.ico"
+  ]
+}
