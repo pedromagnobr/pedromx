@@ -21,27 +21,18 @@
     body { display: grid; place-items: center; overflow: hidden; }
     .olho { display: grid; width: min(64vmin, 512px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
     .olho img { grid-area: 1 / 1; width: 100%; height: 100%; }
-    .aberto { transition: clip-path .16s ease-in-out; }
-    .fechando .aberto { clip-path: inset(48% 0 52% 0); }
-    .fechado .aberto { visibility: hidden; }
-    body { align-content: center; gap: 32px; padding: 0 24px; }
-    p { margin: 0; color: #fff; font: 18px/1.5 system-ui, sans-serif; text-align: center; opacity: 0; transition: opacity .4s; }
-    .pronto p { opacity: 1; }
+    .aberto { transition: clip-path .22s ease-in-out, opacity .01s; }
+    .fechado .aberto { clip-path: inset(48% 0 52% 0); opacity: 0; transition-delay: 0s, .21s; }
+    p {
+      position: fixed; left: 24px; right: 24px; top: calc(50% + min(32vmin, 256px) + 20px); margin: 0;
+      color: #fff; font: 18px/1.5 system-ui, sans-serif; text-align: center;
+    }
   </style>
 </head>
 <body>
   <div class="olho" id="olho" role="img" aria-label="Privacidade">
-    <img src="/privacidade/img/fechado.png" alt="">
     <img class="aberto" src="/privacidade/img/aberto.png" alt="">
   </div>
   <p>Para trancar, este navegador precisa da extensão Privacidade.</p>
-  <script>
-    addEventListener('load', () => {
-      const olho = document.getElementById('olho');
-      setTimeout(() => olho.classList.add('fechando'), 250);
-      setTimeout(() => olho.classList.add('fechado'), 410);
-      setTimeout(() => document.body.classList.add('pronto'), 900);
-    });
-  </script>
 </body>
 </html>
