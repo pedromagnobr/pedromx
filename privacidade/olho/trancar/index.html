@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidade</title>
+  <meta name="description" content="Tranca o navegador na hora.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="/privacidade/img/aberto-48.png">
+  <link rel="apple-touch-icon" href="/privacidade/img/aberto-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacidade">
+  <meta property="og:description" content="Tranca o navegador na hora.">
+  <meta property="og:url" content="https://pedromx.com/privacidade/olho/trancar">
+  <meta property="og:image" content="https://pedromx.com/privacidade/img/previa-fechado.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    html, body { height: 100%; margin: 0; background: #000; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    .olho { display: grid; width: min(64vmin, 512px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+    .olho img { grid-area: 1 / 1; width: 100%; height: 100%; }
+    .aberto { transition: clip-path .16s ease-in-out; }
+    .fechando .aberto { clip-path: inset(48% 0 52% 0); }
+    .fechado .aberto { visibility: hidden; }
+    body { align-content: center; gap: 32px; padding: 0 24px; }
+    p { margin: 0; color: #fff; font: 18px/1.5 system-ui, sans-serif; text-align: center; opacity: 0; transition: opacity .4s; }
+    .pronto p { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="olho" id="olho" role="img" aria-label="Privacidade">
+    <img src="/privacidade/img/fechado.png" alt="">
+    <img class="aberto" src="/privacidade/img/aberto.png" alt="">
+  </div>
+  <p>Para trancar, este navegador precisa da extensão Privacidade.</p>
+  <script>
+    addEventListener('load', () => {
+      const olho = document.getElementById('olho');
+      setTimeout(() => olho.classList.add('fechando'), 250);
+      setTimeout(() => olho.classList.add('fechado'), 410);
+      setTimeout(() => document.body.classList.add('pronto'), 900);
+    });
+  </script>
+</body>
+</html>

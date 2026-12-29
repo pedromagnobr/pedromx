@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidade</title>
+  <meta name="description" content="Clique no olho para trancar o navegador.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="/privacidade/img/aberto-48.png">
+  <link rel="apple-touch-icon" href="/privacidade/img/aberto-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacidade">
+  <meta property="og:description" content="Clique no olho para trancar o navegador.">
+  <meta property="og:url" content="https://pedromx.com/privacidade/trancar">
+  <meta property="og:image" content="https://pedromx.com/privacidade/img/previa-fechado.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    html, body { height: 100%; margin: 0; background: #000; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    .olho { display: grid; width: min(64vmin, 512px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+    .olho img { grid-area: 1 / 1; width: 100%; height: 100%; }
+    .aberto { transition: clip-path .16s ease-in-out; }
+    .fechando .aberto { clip-path: inset(48% 0 52% 0); }
+    .fechado .aberto { visibility: hidden; }
+    .olho { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .olho:focus-visible { outline: 3px solid #fff; outline-offset: 12px; border-radius: 24px; }
+  </style>
+</head>
+<body>
+  <button class="olho" id="olho" type="button" aria-label="Trancar o navegador">
+    <img src="/privacidade/img/fechado.png" alt="" draggable="false">
+    <img class="aberto" src="/privacidade/img/aberto.png" alt="" draggable="false">
+  </button>
+  <script>
+    // Este endereço é interceptado pela extensão Privacidade, que tranca o navegador.
+    const TRANCA = '/privacidade/olho/trancar';
+    const olho = document.getElementById('olho');
+    const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+    let ocupado = false;
+
+    async function fechar() {
+      olho.classList.add('fechando');
+      await pausa(160);
+      olho.classList.add('fechado');
+    }
+    function abrir() { olho.classList.remove('fechado', 'fechando'); }
+
+    olho.addEventListener('pointerenter', async (e) => {
+      if (ocupado || e.pointerType === 'touch') return;
+      ocupado = true;
+      await fechar();
+      await pausa(70);
+      if (ocupado !== 'trancando') { abrir(); await pausa(160); }
+      if (ocupado !== 'trancando') ocupado = false;
+    });
+    olho.addEventListener('click', async () => {
+      if (ocupado === 'trancando') return;
+      ocupado = 'trancando';
+      await fechar();
+      location.assign(TRANCA);
+    });
+    // Ao voltar para cá depois do PIN, o olho está aberto de novo.
+    addEventListener('pageshow', () => { ocupado = false; abrir(); });
+  </script>
+</body>
+</html>
