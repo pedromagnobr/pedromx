@@ -70,6 +70,7 @@
       font-size: clamp(1.5rem, 7vw, 2rem); color: #f3dc9a;
     }
     .fechado { margin-top: 30vh; }
+    .cartaz.topo { margin: 0 0 14px; }
     .resumo {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 8px;
@@ -157,16 +158,18 @@
         <span>WhatsApp</span>
       </button>
 
-      <header class="arte">
-        <img src="rifa.png" alt="Arte da rifa">
-      </header>
-
-      <div class="cartaz" id="vencedor" hidden>
+      <div class="cartaz topo" id="vencedor" hidden>
         <p>Número sorteado</p>
         <strong id="vencedor-numero"></strong>
         <p id="vencedor-nome"></p>
       </div>
 
+      <header class="arte">
+        <img src="rifa.png" alt="Arte da rifa">
+      </header>
+
+
+      <div id="tabela">
       <div class="resumo">
         <div class="legenda">
           <span><i style="background:var(--livre)"></i>Livre</span>
@@ -176,9 +179,10 @@
       </div>
 
       <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
+      </div>
 
       <section>
-        <h2>Quem já comprou</h2>
+        <h2 id="titulo-lista">Quem já comprou</h2>
         <ul class="compradores" id="compradores"></ul>
       </section>
     </div>
@@ -300,6 +304,8 @@
       el('pix').hidden = !rodando || !CONFIG.pix;
       el('zap').hidden = !rodando;
       el('vencedor').hidden = estado !== 'sorteado';
+      el('tabela').hidden = estado === 'sorteado';
+      el('titulo-lista').textContent = estado === 'sorteado' ? 'Quem participou' : 'Quem já comprou';
       if (estado === 'desligado') return;
 
       // Dono de cada número; nomes iguais (sem ligar para maiúsculas) viram uma pessoa só.
