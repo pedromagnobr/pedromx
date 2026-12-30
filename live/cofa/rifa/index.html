@@ -95,6 +95,14 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .zap:active { transform: scale(.99); }
+    .aviso {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .aviso.ver { opacity: 1; }
+    .num.comprado { cursor: pointer; -webkit-tap-highlight-color: transparent; }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -145,6 +153,7 @@
 
 
   </main>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <script>
     // As vendas vêm da planilha "Rifa Anandra", aba Vendas, coluna A:
@@ -162,22 +171,25 @@
     const botaoPix = document.getElementById('pix');
     const textoPix = document.getElementById('pix-texto');
     const textoOriginal = textoPix.textContent;
+    // Copia um texto e chama feito() quando der certo.
+    function copiarTexto(texto, feito) {
+      const reserva = () => {
+        const t = document.createElement('textarea');
+        t.value = texto; t.setAttribute('readonly', '');
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { if (document.execCommand('copy')) feito(); } finally { t.remove(); }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(feito, reserva);
+      } else reserva();
+    }
     function copiarPix() {
-      const feito = () => {
+      copiarTexto(CHAVE_PIX, () => {
         botaoPix.classList.add('ok');
         textoPix.textContent = 'Pix copiado!';
         setTimeout(() => { botaoPix.classList.remove('ok'); textoPix.textContent = textoOriginal; }, 2000);
-      };
-      const reserva = () => {
-        const t = document.createElement('textarea');
-        t.value = CHAVE_PIX; t.setAttribute('readonly', '');
-        t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); feito(); } finally { t.remove(); }
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(CHAVE_PIX).then(feito, reserva);
-      } else reserva();
+      });
     }
     botaoPix.addEventListener('click', copiarPix);
 
@@ -203,6 +215,20 @@
     function comprar(n) {
       window.location.href = 'https://wa.me/' + ZAP_VENDAS + '?text=' +
         encodeURIComponent('Gostaria de comprar o número ' + n + ' da rifa');
+    }
+
+    // Tocar num número vendido copia a mensagem para mandar no grupo.
+    const aviso = document.getElementById('aviso');
+    let avisoTempo = null;
+    function avisar(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('ver');
+      clearTimeout(avisoTempo);
+      avisoTempo = setTimeout(() => aviso.classList.remove('ver'), 2000);
+    }
+    function copiarVenda(n, nome) {
+      const msg = '✅ Número ' + n + ' da rifa foi vendido para ' + nome + '! Escolha o seu: https://pedromx.com/live/cofa/rifa/';
+      copiarTexto(msg, () => avisar('Mensagem copiada!'));
     }
 
     const TOTAL = 100;
@@ -232,13 +258,12 @@
         const d = document.createElement('div');
         d.className = 'num' + (dono[n] ? ' comprado' : ' livre');
         d.textContent = n;
-        d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre, toque para comprar';
-        if (!dono[n]) {
-          d.setAttribute('role', 'button');
-          d.tabIndex = 0;
-          d.addEventListener('click', () => comprar(n));
-          d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comprar(n); } });
-        }
+        d.title = dono[n] ? n + ': ' + dono[n] + ', toque para copiar a mensagem' : n + ': livre, toque para comprar';
+        const acao = dono[n] ? () => copiarVenda(n, dono[n]) : () => comprar(n);
+        d.setAttribute('role', 'button');
+        d.tabIndex = 0;
+        d.addEventListener('click', acao);
+        d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); acao(); } });
         grade.appendChild(d);
       }
 
