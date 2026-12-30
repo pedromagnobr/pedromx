@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rifa especial: bolsa Anandra</title>
+  <meta name="description" content="Escolha seu número da sorte e concorra a uma bolsa Anandra em couro legítimo. R$ 15,00 por número.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7a1526">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rifa especial: bolsa Anandra">
+  <meta property="og:description" content="Escolha seu número da sorte. R$ 15,00 por número.">
+  <meta property="og:url" content="https://pedromx.com/live/cofa/rifa/">
+  <meta property="og:image" content="https://pedromx.com/live/cofa/rifa/premio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root {
+      --fundo: #f6ebdc;
+      --cartao: #fffaf3;
+      --vinho: #7a1526;
+      --ouro: #c9a24a;
+      --texto: #3b2418;
+      --livre: #2e9e5b;
+      --comprado: #d7263d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
+    header {
+      background: var(--vinho);
+      color: #fff;
+      border: 2px solid var(--ouro);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
+      letter-spacing: .04em;
+      color: #f3dc9a;
+    }
+    header p { margin: 6px 0 0; font-size: 1.05rem; }
+    .resumo {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      margin: 18px 2px 10px; font-size: .95rem;
+    }
+    .legenda { display: flex; gap: 14px; }
+    .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+    .legenda i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+    .contagem { font-weight: 700; color: var(--vinho); }
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      background: var(--cartao);
+      border: 2px solid var(--ouro);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .num {
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(.8rem, 3.6vw, 1.05rem);
+      background: var(--livre);
+      user-select: none;
+    }
+    .num.comprado { background: var(--comprado); }
+    section { margin-top: 26px; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--vinho);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      border-bottom: 2px solid var(--ouro);
+      padding-bottom: 6px;
+    }
+    .compradores { list-style: none; margin: 0; padding: 0; }
+    .compradores li {
+      background: var(--cartao);
+      border-left: 5px solid var(--comprado);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .compradores b { color: var(--vinho); }
+    .vazio { color: #7b6655; font-style: italic; }
+    .premio img {
+      width: 100%; height: auto; display: block;
+      border-radius: 14px;
+      border: 2px solid var(--ouro);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>RIFA ESPECIAL</h1>
+      <p>Bolsa Anandra em couro legítimo · R$ 15,00 por número</p>
+    </header>
+
+    <div class="resumo">
+      <div class="legenda">
+        <span><i style="background:var(--livre)"></i>Livre</span>
+        <span><i style="background:var(--comprado)"></i>Comprado</span>
+      </div>
+      <div class="contagem" id="contagem"></div>
+    </div>
+
+    <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
+
+    <section>
+      <h2>Quem já comprou</h2>
+      <ul class="compradores" id="compradores"></ul>
+    </section>
+
+    <section class="premio">
+      <h2>Prêmio</h2>
+      <img src="premio.jpg" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas" width="1199" height="1312">
+    </section>
+  </main>
+
+  <script>
+    // ===== COMPRAS: edite só esta lista =====
+    // Cada linha é uma pessoa e os números dela. Exemplo:
+    // { nome: "Alexandre", numeros: [47, 48] },
+    const COMPRAS = [
+    ];
+    // ========================================
+
+    const TOTAL = 100;
+    const dono = {};
+    for (const c of COMPRAS) for (const n of c.numeros) dono[n] = c.nome;
+
+    const grade = document.getElementById('grade');
+    for (let n = 1; n <= TOTAL; n++) {
+      const d = document.createElement('div');
+      d.className = 'num' + (dono[n] ? ' comprado' : '');
+      d.textContent = n;
+      d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre';
+      grade.appendChild(d);
+    }
+
+    const vendidos = Object.keys(dono).length;
+    document.getElementById('contagem').textContent =
+      vendidos + ' de ' + TOTAL + ' vendidos';
+
+    const lista = document.getElementById('compradores');
+    if (!COMPRAS.length) {
+      lista.innerHTML = '<li class="vazio">Ainda ninguém. Escolha o seu número!</li>';
+    } else {
+      for (const c of COMPRAS) {
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = c.nome;
+        li.append(b, ': ' + [...c.numeros].sort((a, b) => a - b).join(', '));
+        lista.appendChild(li);
+      }
+    }
+  </script>
+</body>
+</html>
