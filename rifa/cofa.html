@@ -747,6 +747,19 @@
       await video.requestPictureInPicture();
     }
     function caixa(c, x, y, w, h, r, cor) { c.fillStyle = cor; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
+    // Confetes caindo por cima, quando há vencedor.
+    function confetesNaTela(c, a, s) {
+      if (a.estado === 'sorteado' && a.dono[s] && !calmo) {
+        const agora = performance.now(), emojis = ['🎉', '🎊', '🥳', '✨', '🏆', '🎈', '⭐'];
+        if (confetes.length < 26 && Math.random() < .6) confetes.push({ x: Math.random() * W, y: -30, vy: 60 + Math.random() * 70, vx: (Math.random() - .5) * 30, e: emojis[Math.floor(Math.random() * emojis.length)], t: agora, r: Math.random() * 6 });
+        c.textAlign = 'center'; c.font = '26px system-ui,sans-serif';
+        confetes = confetes.filter(f => {
+          const dt = Math.min(1, (agora - f.t) / 1000); f.t = agora; f.y += f.vy * dt; f.x += f.vx * dt; f.r += dt * 2;
+          c.save(); c.translate(f.x, f.y); c.rotate(f.r); c.fillText(f.e, 0, 0); c.restore();
+          return f.y < H + 30;
+        });
+      } else confetes = [];
+    }
     function desenharTela() {
       if (!tela) return;
       const c = tela.getContext('2d'), a = atual, s = a.sorteado;
@@ -754,35 +767,34 @@
       const st = getComputedStyle(document.documentElement), v = n => st.getPropertyValue(n).trim();
       c.fillStyle = v('--fundo'); c.fillRect(0, 0, W, H);
       c.textBaseline = 'middle';
+      // Cartão que ocupa o quadrado inteiro, com margem igual nos quatro lados.
+      const cartao = () => { caixa(c, 16, 16, W - 32, H - 32, 18, v('--ouro')); caixa(c, 19, 19, W - 38, H - 38, 15, v('--vinho')); };
+      const caber = (texto, peso, max, fonte) => { let t = max; do { c.font = peso + ' ' + t + 'px ' + fonte; t -= 2; } while (t > 12 && c.measureText(texto).width > W - 90); };
+      c.textAlign = 'center';
       if (a.estado === 'desligado') {
-        caixa(c, 16, H / 2 - 120, W - 32, 220, 14, v('--ouro')); caixa(c, 18, H / 2 - 118, W - 36, 216, 12, v('--vinho'));
-        c.textAlign = 'center'; c.font = '84px system-ui,sans-serif'; c.fillText('😢', W / 2, H / 2 - 40);
-        c.fillStyle = '#f3dc9a'; c.font = '700 30px Georgia,serif'; c.fillText('Nenhuma rifa no momento', W / 2, H / 2 + 50);
+        cartao();
+        c.font = '190px system-ui,sans-serif'; c.fillText('😢', W / 2, 205);
+        c.fillStyle = '#f3dc9a';
+        caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('Nenhuma rifa', W / 2, 375);
+        caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('no momento', W / 2, 450);
         return;
       }
       let y = 16;
       if (a.estado === 'sorteado') {
-        const ag = agradecimento();
-        const textoAg = ag ? ag.map(t => t.b || t).join('') : '';
-        c.font = '15px system-ui,sans-serif';
-        const linhasAg = [];
-        if (textoAg) {
-          let l = '';
-          for (const p of textoAg.split(' ')) {
-            if (l && c.measureText(l + ' ' + p).width > W - 80) { linhasAg.push(l); l = p; } else l = l ? l + ' ' + p : p;
-          }
-          linhasAg.push(l);
+        // Tela de vitória gigante: o número e quem ganhou ocupam o quadrado.
+        cartao();
+        c.fillStyle = '#fff'; c.font = '600 28px system-ui,sans-serif'; c.fillText('Número sorteado', W / 2, 70);
+        c.fillStyle = '#f3dc9a'; caber(String(s), '700', 230, 'Georgia,serif'); c.fillText(s, W / 2, 230);
+        c.fillStyle = '#fff';
+        if (a.dono[s]) {
+          c.font = '600 34px system-ui,sans-serif'; c.fillText('Parabéns,', W / 2, 400);
+          caber(a.dono[s] + '!', '800', 64, 'system-ui,sans-serif'); c.fillText(a.dono[s] + '!', W / 2, 470);
+        } else {
+          caber('Esse número', '700', 48, 'system-ui,sans-serif'); c.fillText('Esse número', W / 2, 410);
+          c.fillText('não foi vendido.', W / 2, 470);
         }
-        const hc = 150 + linhasAg.length * 20;
-        caixa(c, 16, y, W - 32, hc, 14, v('--ouro')); caixa(c, 18, y + 2, W - 36, hc - 4, 12, v('--vinho'));
-        c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '17px system-ui,sans-serif'; c.fillText('Número sorteado', W / 2, y + 30);
-        c.fillStyle = '#f3dc9a'; c.font = '700 52px Georgia,serif'; c.fillText(s, W / 2, y + 76);
-        c.fillStyle = '#fff'; c.font = '700 19px system-ui,sans-serif';
-        c.fillText(a.dono[s] ? 'Parabéns, ' + a.dono[s] + '!' : 'Esse número não foi vendido.', W / 2, y + 116);
-        c.font = '15px system-ui,sans-serif'; c.globalAlpha = .9;
-        linhasAg.forEach((l, i) => c.fillText(l, W / 2, y + 144 + i * 20));
-        c.globalAlpha = 1;
-        y += hc + 16;
+        confetesNaTela(c, a, s);
+        return;
       } else {
         c.textAlign = 'left'; c.font = '17px system-ui,sans-serif';
         caixa(c, 18, y + 4, 16, 16, 4, v('--livre')); c.fillStyle = v('--texto'); c.fillText('Livre', 40, y + 12);
@@ -835,17 +847,7 @@
         y += alt;
       }
       if (paginas > 1) { c.textAlign = 'right'; c.fillStyle = v('--apagado'); c.font = '13px system-ui,sans-serif'; c.fillText((pg + 1) + '/' + paginas, W - 18, H - 10); }
-      // Confetes caindo por cima, quando há vencedor.
-      if (a.estado === 'sorteado' && a.dono[s] && !calmo) {
-        const agora = performance.now(), emojis = ['🎉', '🎊', '🥳', '✨', '🏆', '🎈', '⭐'];
-        if (confetes.length < 26 && Math.random() < .6) confetes.push({ x: Math.random() * W, y: -30, vy: 60 + Math.random() * 70, vx: (Math.random() - .5) * 30, e: emojis[Math.floor(Math.random() * emojis.length)], t: agora, r: Math.random() * 6 });
-        c.textAlign = 'center'; c.font = '26px system-ui,sans-serif';
-        confetes = confetes.filter(f => {
-          const dt = Math.min(1, (agora - f.t) / 1000); f.t = agora; f.y += f.vy * dt; f.x += f.vx * dt; f.r += dt * 2;
-          c.save(); c.translate(f.x, f.y); c.rotate(f.r); c.fillText(f.e, 0, 0); c.restore();
-          return f.y < H + 30;
-        });
-      } else confetes = [];
+      confetesNaTela(c, a, s);
     }
 
     // Busca a planilha ao abrir e de novo a cada 20 segundos.
