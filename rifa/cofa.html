@@ -884,8 +884,16 @@
       // Só mostra a página depois da primeira leitura da planilha,
       // para não piscar a rifa ligada quando ela está desligada.
       atualizar();
-      // Com o pop-up aberto a página costuma ficar escondida atrás de outras janelas; a leitura continua mesmo assim.
-      setInterval(() => { if (!document.hidden || popupAberto()) atualizar(); }, 20000);
+      // Com o pop-up aberto a página costuma ficar escondida atrás de outras janelas, e o navegador
+      // atrasa os relógios dela. Um relógio num worker não é atrasado: enquanto o pop-up está aberto,
+      // ele mesmo consulta a planilha a cada 15 segundos.
+      setInterval(() => { if (!document.hidden && !popupAberto()) atualizar(); }, 20000);
+      try {
+        const relogio = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 15000);'], { type: 'text/javascript' })));
+        relogio.onmessage = () => { if (popupAberto()) atualizar(); };
+      } catch (e) {
+        setInterval(() => { if (popupAberto()) atualizar(); }, 15000);
+      }
       document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
     }
 
