@@ -77,6 +77,13 @@
       user-select: none;
     }
     .num.comprado { background: var(--comprado); }
+    .num { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    /* Celulares pequenos: mais espaço para cada quadrado */
+    @media (max-width: 400px) {
+      main { padding: 14px 8px 32px; }
+      .grade { gap: 3px; padding: 5px; }
+      .num { border-radius: 5px; }
+    }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
