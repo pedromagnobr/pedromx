@@ -828,10 +828,22 @@
         caixa(c, 98, y + 4, 16, 16, 4, v('--comprado')); c.fillStyle = v('--texto'); c.fillText('Comprado', 120, y + 12);
         c.textAlign = 'right'; c.font = '700 18px system-ui,sans-serif'; c.fillStyle = v('--titulo');
         c.fillText(Object.keys(a.dono).length + ' de ' + TOTAL + ' vendidos', W - 18, y + 12);
-        c.fillStyle = esperando() ? v('--espera') : v('--livre');
-        for (let k = 0; k < 3; k++) {
-          const salto = calmo ? 0 : (Math.sin(performance.now() / 143 - k * 1.05) + 1) * 4;
-          c.beginPath(); c.arc(W / 2 + (k - 1) * 14, y + 15 - salto, 4.5, 0, 7); c.fill();
+        if (esperando()) {
+          // Todos vendidos, esperando o sorteio: uma ampulheta amarela girando.
+          const giro = calmo ? 0 : (performance.now() / 1000) * Math.PI;
+          c.save(); c.translate(W / 2, y + 13); c.rotate(giro);
+          c.fillStyle = v('--espera'); c.strokeStyle = v('--espera'); c.lineWidth = 2.5; c.lineJoin = 'round';
+          c.fillRect(-9, -12, 18, 3); c.fillRect(-9, 9, 18, 3);
+          c.beginPath(); c.moveTo(-7, -9); c.lineTo(7, -9); c.lineTo(1.5, 0); c.lineTo(7, 9); c.lineTo(-7, 9); c.lineTo(-1.5, 0); c.closePath(); c.stroke();
+          c.beginPath(); c.moveTo(-4, -6); c.lineTo(4, -6); c.lineTo(0, -1); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(0, 3); c.lineTo(5, 8); c.lineTo(-5, 8); c.closePath(); c.fill();
+          c.restore();
+        } else {
+          c.fillStyle = v('--livre');
+          for (let k = 0; k < 3; k++) {
+            const salto = calmo ? 0 : (Math.sin(performance.now() / 143 - k * 1.05) + 1) * 4;
+            c.beginPath(); c.arc(W / 2 + (k - 1) * 14, y + 15 - salto, 4.5, 0, 7); c.fill();
+          }
         }
         y += 32;
         const gx = 16, gw = W - 32, pad = 8, gap = 5, cel = (gw - pad * 2 - gap * 9) / 10;
