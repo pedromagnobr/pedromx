@@ -142,7 +142,7 @@
   <script>
     // As vendas vêm da planilha "Rifa Anandra", aba Vendas, coluna A:
     // a linha 1 é o número 1, a linha 100 é o número 100, e a célula tem o nome de quem comprou.
-    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:json&headers=0&sheet=Vendas&range=A1:A100';
+    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/export?format=csv&gid=0&range=A1:A100';
 
     // Reserva: usada só se a planilha não abrir. Exemplo:
     // { nome: "Alexandre", numeros: [47, 48] },
@@ -212,14 +212,12 @@
         .then(texto => {
           if (texto === ultimo) return;
           ultimo = texto;
-          // Resposta em JSON do Google: tirar o que vem antes e depois do objeto.
-          const dados = JSON.parse(texto.slice(texto.indexOf('{'), texto.lastIndexOf('}') + 1));
-          const linhas = (dados.table && dados.table.rows) || [];
-          const compras = linhas.map((linha, i) => {
-            const cel = linha && linha.c && linha.c[0];
-            const nome = cel ? String(cel.v == null ? (cel.f || '') : cel.v) : '';
-            return { nome, numeros: [i + 1] };
-          });
+          // Cada linha do CSV é uma linha da planilha: linha 1 = número 1.
+          const linhas = texto.replace(/\r/g, '').split('\n').slice(0, TOTAL);
+          const compras = linhas.map((linha, i) => ({
+            nome: linha.replace(/^"|"$/g, '').replace(/""/g, '"'),
+            numeros: [i + 1]
+          }));
           desenhar(organizar(compras));
         })
         .catch(() => {});
