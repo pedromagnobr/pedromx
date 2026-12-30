@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rifa especial: bolsa Anandra</title>
-  <meta name="description" content="Escolha seu número da sorte e concorra a uma bolsa Anandra em couro legítimo. R$ 15,00 por número.">
+  <title>Rifa especial</title>
+  <meta name="description" content="Escolha seu número da sorte.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#7a1526">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rifa especial: bolsa Anandra">
-  <meta property="og:description" content="Escolha seu número da sorte. R$ 15,00 por número.">
+  <meta property="og:title" content="Rifa especial">
+  <meta property="og:description" content="Escolha seu número da sorte.">
   <meta property="og:url" content="https://pedromx.com/live/cofa/rifa/">
-  <meta property="og:image" content="https://pedromx.com/live/cofa/rifa/premio.jpg?v=3">
+  <meta property="og:image" content="https://pedromx.com/live/cofa/rifa/rifa.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <style>
@@ -25,6 +25,7 @@
       --comprado: #d7263d;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       background: var(--fundo);
@@ -37,6 +38,35 @@
       border-radius: 14px;
       border: 2px solid var(--ouro);
     }
+    .botao {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; min-height: 44px; padding: 6px 12px;
+      border-radius: 12px; color: #fff;
+      font: inherit; font-weight: 700; font-size: 1.05rem;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .botao:active { transform: scale(.99); }
+    .pix {
+      margin: 0 0 8px;
+      border: 2px solid var(--ouro);
+      background: var(--vinho);
+      box-shadow: 0 2px 8px rgba(122, 21, 38, .25);
+    }
+    .pix.ok { background: var(--livre); border-color: var(--livre); }
+    .zap { margin: 0 0 14px; border: 0; background: #25d366; }
+    .icone { width: 20px; height: 20px; flex: none; }
+    .cartaz {
+      margin: 18px 0 0; padding: 18px 16px; text-align: center;
+      background: var(--vinho); color: #fff;
+      border: 2px solid var(--ouro); border-radius: 14px;
+    }
+    .cartaz p { margin: 0; font-size: 1.05rem; }
+    .cartaz strong {
+      display: block; margin: 4px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 7vw, 2rem); color: #f3dc9a;
+    }
+    .fechado { margin-top: 30vh; }
     .resumo {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 8px;
@@ -62,41 +92,19 @@
       color: #fff;
       font-weight: 700;
       font-size: clamp(.8rem, 3.6vw, 1.05rem);
+      letter-spacing: -.02em; font-variant-numeric: tabular-nums;
       background: var(--livre);
       user-select: none;
     }
     .num.comprado { background: var(--comprado); }
-    .num.livre { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .num.livre:active { transform: scale(.94); }
-    .num { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    /* Celulares pequenos: mais espaço para cada quadrado */
+    .num.sorteado { background: var(--ouro); color: var(--vinho); outline: 3px solid var(--vinho); }
+    .num.toque { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .num.toque:active { transform: scale(.94); }
     @media (max-width: 400px) {
       main { padding: 14px 8px 32px; }
       .grade { gap: 3px; padding: 5px; }
       .num { border-radius: 5px; }
     }
-    .pix {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 8px;
-      border: 2px solid var(--ouro); border-radius: 12px;
-      background: var(--vinho); color: #fff;
-      box-shadow: 0 2px 8px rgba(122, 21, 38, .25);
-      font: inherit; font-weight: 700; font-size: 1.05rem;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .pix:active { transform: scale(.99); }
-    .pix.ok { background: var(--livre); border-color: var(--livre); color: #fff; }
-    .zap {
-      display: flex; align-items: center; justify-content: center;
-      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 14px;
-      border: 0; border-radius: 12px;
-      background: #25d366; color: #fff;
-      font: inherit; font-weight: 700; font-size: 1.05rem;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .zap:active { transform: scale(.99); }
-    .zap { gap: 6px; }
-    .icone { width: 20px; height: 20px; flex: none; }
     .aviso {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
       background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
@@ -104,7 +112,6 @@
       opacity: 0; pointer-events: none; transition: opacity .2s;
     }
     .aviso.ver { opacity: 1; }
-    .num.comprado { cursor: pointer; -webkit-tap-highlight-color: transparent; }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -129,56 +136,92 @@
 </head>
 <body>
   <main>
-    <button class="pix" id="pix" type="button" aria-label="Copiar a chave Pix, CNPJ 55.774.647/0001-62">
-      <span id="pix-copiar">Copiar</span>
-      <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
-      <span id="pix-texto">Pix (CNPJ): 55.774.647/0001-62</span>
-    </button>
-    <button class="zap" id="zap" type="button">
-      <span>Compartilhar no</span>
-      <img class="icone" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="20" height="20">
-      <span>WhatsApp</span>
-    </button>
+    <div id="rifa">
+      <button class="botao pix" id="pix" type="button" hidden>
+        <span id="pix-copiar">Copiar</span>
+        <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
+        <span id="pix-texto"></span>
+      </button>
+      <button class="botao zap" id="zap" type="button" hidden>
+        <span>Compartilhar no</span>
+        <img class="icone" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="20" height="20">
+        <span>WhatsApp</span>
+      </button>
 
-    <header class="arte">
-      <img src="premio.jpg?v=3" alt="Rifa especial: bolsa Anandra em couro legítimo, R$ 15,00 por número" width="1199" height="1312">
-    </header>
+      <header class="arte">
+        <img src="rifa.png" alt="Arte da rifa">
+      </header>
 
-    <div class="resumo">
-      <div class="legenda">
-        <span><i style="background:var(--livre)"></i>Livre</span>
-        <span><i style="background:var(--comprado)"></i>Comprado</span>
+      <div class="cartaz" id="vencedor" hidden>
+        <p>Número sorteado</p>
+        <strong id="vencedor-numero"></strong>
+        <p id="vencedor-nome"></p>
       </div>
-      <div class="contagem" id="contagem"></div>
+
+      <div class="resumo">
+        <div class="legenda">
+          <span><i style="background:var(--livre)"></i>Livre</span>
+          <span><i style="background:var(--comprado)"></i>Comprado</span>
+        </div>
+        <div class="contagem" id="contagem"></div>
+      </div>
+
+      <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
+
+      <section>
+        <h2>Quem já comprou</h2>
+        <ul class="compradores" id="compradores"></ul>
+      </section>
     </div>
 
-    <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
-
-    <section>
-      <h2>Quem já comprou</h2>
-      <ul class="compradores" id="compradores"></ul>
-    </section>
-
-
+    <div class="cartaz fechado" id="sem-rifa" hidden>
+      <strong>Nenhuma rifa no momento.</strong>
+    </div>
   </main>
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <script>
-    // As vendas vêm da planilha "Rifa Anandra", aba Vendas, coluna A:
-    // a linha 1 é o número 1, a linha 100 é o número 100, e a célula tem o nome de quem comprou.
+    // Tudo o que muda de uma rifa para outra fica no config.ini, ao lado desta página.
+    // As artes são rifa.png (a da página) e compartilhar.png (a que vai no WhatsApp).
+    //
+    // A planilha tem só a coluna A:
+    // linhas 1 a 100 = os números da rifa, com o nome de quem comprou;
+    // linha 101 = controle: "ligado" (rifa rodando), "desligado" (sem rifa)
+    // ou um número de 1 a 100 (o número sorteado).
     // A página lê a aba oculta "Site", que copia a coluna A e põe "-" nas linhas vazias.
-    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A100';
 
-    // Reserva: usada só se a planilha não abrir. Exemplo:
-    // { nome: "Alexandre", numeros: [47, 48] },
-    const COMPRAS = [
-    ];
+    const TOTAL = 100;
+    const LINK_RIFA = location.origin + location.pathname;
+    const CONFIG = {
+      titulo: 'Rifa especial',
+      whatsapp: '',
+      pix: '',
+      pix_tipo: 'Pix',
+      pix_mostrar: '',
+      compartilhar: 'Escolha o seu número da rifa:',
+      planilha: ''
+    };
 
-    // Botão do Pix: copia só os números do CNPJ.
-    const CHAVE_PIX = '55774647000162';
-    const botaoPix = document.getElementById('pix');
-    const textoPix = document.getElementById('pix-texto');
-    const textoOriginal = textoPix.textContent;
+    function lerIni(texto) {
+      for (const linha of texto.split(/\r?\n/)) {
+        const l = linha.trim();
+        if (!l || l[0] === ';' || l[0] === '#' || l[0] === '[') continue;
+        const i = l.indexOf('=');
+        if (i < 1) continue;
+        CONFIG[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
+      }
+    }
+
+    const el = id => document.getElementById(id);
+    const aviso = el('aviso');
+    let avisoTempo = null;
+    function avisar(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('ver');
+      clearTimeout(avisoTempo);
+      avisoTempo = setTimeout(() => aviso.classList.remove('ver'), 2000);
+    }
+
     // Copia um texto e chama feito() quando der certo.
     function copiarTexto(texto, feito) {
       const reserva = () => {
@@ -192,136 +235,166 @@
         navigator.clipboard.writeText(texto).then(feito, reserva);
       } else reserva();
     }
-    function copiarPix() {
-      copiarTexto(CHAVE_PIX, () => {
-        const copiar = document.getElementById('pix-copiar');
-        botaoPix.classList.add('ok');
-        copiar.hidden = true;
-        textoPix.textContent = 'Pix copiado!';
-        setTimeout(() => { botaoPix.classList.remove('ok'); copiar.hidden = false; textoPix.textContent = textoOriginal; }, 2000);
-      });
-    }
-    botaoPix.addEventListener('click', copiarPix);
 
-    // Botão do WhatsApp: manda a arte 3:4 com o link da rifa.
-    const LINK_RIFA = 'https://pedromx.com/live/cofa/rifa/';
-    const TEXTO_ZAP = 'Rifa especial: bolsa Anandra em couro legítimo, R$ 15,00 por número. Escolha o seu: ' + LINK_RIFA;
+    // Botão do Pix
+    let textoPixOriginal = '';
+    el('pix').addEventListener('click', () => {
+      copiarTexto(CONFIG.pix, () => {
+        el('pix').classList.add('ok');
+        el('pix-copiar').hidden = true;
+        el('pix-texto').textContent = 'Pix copiado!';
+        setTimeout(() => {
+          el('pix').classList.remove('ok');
+          el('pix-copiar').hidden = false;
+          el('pix-texto').textContent = textoPixOriginal;
+        }, 2000);
+      });
+    });
+
+    // Botão do WhatsApp: manda a arte compartilhar.png com o texto e o link.
     let arteZap = null;
-    fetch('compartilhar.jpg?v=1')
+    fetch('compartilhar.png?t=' + Date.now())
       .then(r => r.ok ? r.blob() : null)
-      .then(b => { if (b) arteZap = new File([b], 'rifa-anandra.jpg', { type: 'image/jpeg' }); })
+      .then(b => { if (b) arteZap = new File([b], 'rifa.png', { type: 'image/png' }); })
       .catch(() => {});
-    document.getElementById('zap').addEventListener('click', () => {
-      const comArte = arteZap && navigator.canShare && navigator.canShare({ files: [arteZap] });
-      if (comArte) {
-        navigator.share({ files: [arteZap], text: TEXTO_ZAP }).catch(() => {});
+    el('zap').addEventListener('click', () => {
+      const texto = CONFIG.compartilhar + ' ' + LINK_RIFA;
+      if (arteZap && navigator.canShare && navigator.canShare({ files: [arteZap] })) {
+        navigator.share({ files: [arteZap], text: texto }).catch(() => {});
       } else {
-        window.location.href = 'https://wa.me/?text=' + encodeURIComponent(TEXTO_ZAP);
+        location.href = 'https://wa.me/?text=' + encodeURIComponent(texto);
       }
     });
 
-    // Tocar num número livre abre o WhatsApp do Pedro com a mensagem pronta.
-    const ZAP_VENDAS = '5521996919197';
+    // Número livre: abre o WhatsApp de vendas com a mensagem pronta.
     function comprar(n) {
-      window.location.href = 'https://wa.me/' + ZAP_VENDAS + '?text=' +
+      location.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g, '') + '?text=' +
         encodeURIComponent('*Gostaria de comprar o número ' + n + ' da rifa.*');
     }
-
-    // Tocar num número vendido copia a mensagem para mandar no grupo.
-    const aviso = document.getElementById('aviso');
-    let avisoTempo = null;
-    function avisar(texto) {
-      aviso.textContent = texto;
-      aviso.classList.add('ver');
-      clearTimeout(avisoTempo);
-      avisoTempo = setTimeout(() => aviso.classList.remove('ver'), 2000);
-    }
+    // Número vendido: copia a mensagem para mandar no grupo.
     function copiarVenda(n, nome) {
-      const msg = '✅ Número *' + n + '* da rifa foi vendido para *' + nome + '*.\nEscolha o seu: https://pedromx.com/live/cofa/rifa/';
+      const msg = '✅ Número *' + n + '* da rifa foi vendido para *' + nome + '*.\nEscolha o seu: ' + LINK_RIFA;
       copiarTexto(msg, () => avisar('Mensagem copiada!'));
     }
 
-    const TOTAL = 100;
-
-    // Junta linhas com o mesmo nome e pega só números de 1 a 100.
-    function organizar(lista) {
-      const porNome = new Map();
-      for (const { nome, numeros } of lista) {
-        // Só nomes de até 20 letras e espaços, sem números nem pontuação.
-        const n = (nome || '').replace(/\s+/g, ' ').trim();
-        if (!/^[A-Za-zÀ-ÖØ-öø-ÿ ]{1,20}$/.test(n)) continue;
-        const chave = n.toLocaleLowerCase('pt-BR');
-        if (!porNome.has(chave)) porNome.set(chave, { nome: n, numeros: [] });
-        const atual = porNome.get(chave).numeros;
-        for (const x of numeros) if (x >= 1 && x <= TOTAL && !atual.includes(x)) atual.push(x);
-      }
-      return [...porNome.values()].filter(c => c.numeros.length);
+    // Só nomes de até 20 letras e espaços, sem números nem pontuação.
+    function nomeValido(nome) {
+      const n = (nome || '').replace(/\s+/g, ' ').trim();
+      return /^[A-Za-zÀ-ÖØ-öø-ÿ ]{1,20}$/.test(n) ? n : '';
     }
 
-    function desenhar(compras) {
-      const dono = {};
-      for (const c of compras) for (const n of c.numeros) if (!dono[n]) dono[n] = c.nome;
+    function desenhar(nomes, estado, sorteado) {
+      const rodando = estado === 'ligado';
+      el('rifa').hidden = estado === 'desligado';
+      el('sem-rifa').hidden = estado !== 'desligado';
+      el('pix').hidden = !rodando || !CONFIG.pix;
+      el('zap').hidden = !rodando;
+      el('vencedor').hidden = estado !== 'sorteado';
+      if (estado === 'desligado') return;
 
-      const grade = document.getElementById('grade');
+      // Dono de cada número; nomes iguais (sem ligar para maiúsculas) viram uma pessoa só.
+      const dono = {};
+      const porNome = new Map();
+      nomes.forEach((bruto, i) => {
+        const nome = nomeValido(bruto);
+        if (!nome) return;
+        const chave = nome.toLocaleLowerCase('pt-BR');
+        if (!porNome.has(chave)) porNome.set(chave, { nome, numeros: [] });
+        porNome.get(chave).numeros.push(i + 1);
+        dono[i + 1] = porNome.get(chave).nome;
+      });
+
+      if (estado === 'sorteado') {
+        el('vencedor-numero').textContent = sorteado;
+        el('vencedor-nome').textContent = dono[sorteado] ? 'Quem ganhou: ' + dono[sorteado] : 'Esse número não foi vendido.';
+      }
+
+      const grade = el('grade');
       grade.textContent = '';
       for (let n = 1; n <= TOTAL; n++) {
         const d = document.createElement('div');
-        d.className = 'num' + (dono[n] ? ' comprado' : ' livre');
+        d.className = 'num' + (dono[n] ? ' comprado' : '') + (n === sorteado ? ' sorteado' : '');
         d.textContent = n;
-        d.title = dono[n] ? n + ': ' + dono[n] + ', toque para copiar a mensagem' : n + ': livre, toque para comprar';
-        const acao = dono[n] ? () => copiarVenda(n, dono[n]) : () => comprar(n);
-        d.setAttribute('role', 'button');
-        d.tabIndex = 0;
-        d.addEventListener('click', acao);
-        d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); acao(); } });
+        let acao = null;
+        if (dono[n]) {
+          d.title = n + ': ' + dono[n];
+          acao = () => copiarVenda(n, dono[n]);
+        } else {
+          d.title = n + ': livre';
+          if (rodando && CONFIG.whatsapp) acao = () => comprar(n);
+        }
+        if (acao) {
+          d.classList.add('toque');
+          d.setAttribute('role', 'button');
+          d.tabIndex = 0;
+          d.addEventListener('click', acao);
+          d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); acao(); } });
+        }
         grade.appendChild(d);
       }
 
-      document.getElementById('contagem').textContent =
-        Object.keys(dono).length + ' de ' + TOTAL + ' vendidos';
+      el('contagem').textContent = Object.keys(dono).length + ' de ' + TOTAL + ' vendidos';
 
-      const lista = document.getElementById('compradores');
+      const lista = el('compradores');
       lista.textContent = '';
-      if (!compras.length) {
+      if (!porNome.size) {
         const li = document.createElement('li');
         li.className = 'vazio';
-        li.textContent = 'Ainda ninguém. Escolha o seu número!';
+        li.textContent = rodando ? 'Ainda ninguém. Escolha o seu número!' : 'Ninguém comprou.';
         lista.appendChild(li);
         return;
       }
-      for (const c of compras) {
+      for (const c of porNome.values()) {
         const li = document.createElement('li');
         const b = document.createElement('b');
         b.textContent = c.nome;
-        li.append(b, ': ' + [...c.numeros].sort((a, b) => a - b).join(', '));
+        li.append(b, ': ' + c.numeros.join(', '));
         lista.appendChild(li);
       }
     }
 
-    desenhar(organizar(COMPRAS));
-
-    // Busca a planilha ao abrir e de novo a cada 20 segundos,
-    // para quem deixar a página aberta ver as vendas novas.
+    // Busca a planilha ao abrir e de novo a cada 20 segundos.
     let ultimo = '';
     function atualizar() {
-      fetch(PLANILHA + '&t=' + Date.now(), { cache: 'no-store' })
+      if (!CONFIG.planilha) return;
+      const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.planilha) +
+        '/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A101&t=' + Date.now();
+      fetch(url, { cache: 'no-store' })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(texto => {
           if (texto === ultimo) return;
           ultimo = texto;
-          // Cada linha do CSV é uma linha da planilha: linha 1 = número 1.
-          const linhas = texto.replace(/\r/g, '').split('\n').slice(0, TOTAL);
-          const compras = linhas.map((linha, i) => ({
-            nome: linha === '"-"' ? '' : linha.replace(/^"|"$/g, '').replace(/""/g, '"'),
-            numeros: [i + 1]
-          }));
-          desenhar(organizar(compras));
+          const celulas = texto.replace(/\r/g, '').split('\n')
+            .map(l => l === '"-"' ? '' : l.replace(/^"|"$/g, '').replace(/""/g, '"'));
+          const nomes = celulas.slice(0, TOTAL);
+          const controle = (celulas[TOTAL] || '').trim().toLowerCase();
+          let estado = 'ligado', sorteado = 0;
+          if (controle === 'desligado') estado = 'desligado';
+          else if (/^\d{1,3}$/.test(controle) && +controle >= 1 && +controle <= TOTAL) {
+            estado = 'sorteado'; sorteado = +controle;
+          }
+          desenhar(nomes, estado, sorteado);
         })
         .catch(() => {});
     }
-    atualizar();
-    setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+
+    function iniciar() {
+      document.title = CONFIG.titulo;
+      const tipo = CONFIG.pix_tipo ? ' (' + CONFIG.pix_tipo + ')' : '';
+      textoPixOriginal = 'Pix' + tipo + ': ' + (CONFIG.pix_mostrar || CONFIG.pix);
+      el('pix-texto').textContent = textoPixOriginal;
+      el('pix').setAttribute('aria-label', 'Copiar a chave ' + textoPixOriginal);
+      desenhar([], 'ligado', 0);
+      atualizar();
+      setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+    }
+
+    fetch('config.ini?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : '')
+      .then(lerIni)
+      .catch(() => {})
+      .finally(iniciar);
   </script>
 </body>
 </html>
