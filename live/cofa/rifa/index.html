@@ -193,7 +193,7 @@
       </div>
 
       <section class="top3" id="top3" hidden>
-        <h2>Top 3</h2>
+        <h2>Pódio</h2>
         <ul class="compradores" id="top3-lista"></ul>
       </section>
 
@@ -412,10 +412,10 @@
       // Ranking: quem tem mais números primeiro; no empate, quem tem o menor número.
       const todos = [...porNome.values()];
       const ranking = todos.slice().sort((a, b) => b.numeros.length - a.numeros.length);
-      // Estrela só para quem lidera sozinho, com 3 números ou mais.
+      // Estrela: pelo menos 2 pessoas, líder sozinho (sem empate) e com 2 números ou mais.
       const lider = ranking[0];
-      const estrela = lider.numeros.length >= 3 &&
-        (ranking.length === 1 || ranking[1].numeros.length < lider.numeros.length) ? lider : null;
+      const estrela = ranking.length >= 2 && lider.numeros.length >= 2 &&
+        ranking[1].numeros.length < lider.numeros.length ? lider : null;
       const item = (c, pos) => {
         const li = document.createElement('li');
         if (pos) {
@@ -431,7 +431,7 @@
         li.append(': ' + c.numeros.join(', '));
         return li;
       };
-      // Top 3 aparece quando há mais de 5 pessoas diferentes; esses 3 saem da lista de baixo.
+      // Pódio aparece quando há mais de 5 pessoas diferentes; esses 3 saem da lista de baixo.
       let topo = [];
       if (todos.length > 5) {
         topo = ranking.slice(0, 3);
