@@ -283,7 +283,7 @@
     // Número livre: abre o WhatsApp de vendas com a mensagem pronta.
     function comprar(n) {
       location.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g, '') + '?text=' +
-        encodeURIComponent('*Gostaria de comprar o número ' + n + ' da rifa.*');
+        encodeURIComponent('Gostaria de comprar o número *' + n + '* da rifa');
     }
     // Número vendido: copia a mensagem para mandar no grupo.
     function copiarVenda(n, nome) {
