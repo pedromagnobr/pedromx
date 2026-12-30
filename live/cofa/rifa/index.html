@@ -142,7 +142,8 @@
   <script>
     // As vendas vêm da planilha "Rifa Anandra", aba Vendas, coluna A:
     // a linha 1 é o número 1, a linha 100 é o número 100, e a célula tem o nome de quem comprou.
-    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/export?format=csv&gid=0&range=A1:A100';
+    // A página lê a aba oculta "Site", que copia a coluna A e põe "-" nas linhas vazias.
+    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A100';
 
     // Reserva: usada só se a planilha não abrir. Exemplo:
     // { nome: "Alexandre", numeros: [47, 48] },
@@ -215,7 +216,7 @@
           // Cada linha do CSV é uma linha da planilha: linha 1 = número 1.
           const linhas = texto.replace(/\r/g, '').split('\n').slice(0, TOTAL);
           const compras = linhas.map((linha, i) => ({
-            nome: linha.replace(/^"|"$/g, '').replace(/""/g, '"'),
+            nome: linha === '"-"' ? '' : linha.replace(/^"|"$/g, '').replace(/""/g, '"'),
             numeros: [i + 1]
           }));
           desenhar(organizar(compras));
