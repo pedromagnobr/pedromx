@@ -125,6 +125,14 @@
       border-bottom: 2px solid var(--ouro);
       padding-bottom: 6px;
     }
+    h2 small {
+      display: block;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: .8rem;
+      font-weight: 400;
+      color: #7b6655;
+      margin-top: 2px;
+    }
     .compradores { list-style: none; margin: 0; padding: 0; }
     .compradores li {
       background: var(--cartao);
@@ -193,12 +201,12 @@
       </div>
 
       <section class="top3" id="top3" hidden>
-        <h2>Pódio</h2>
+        <h2>Pódio<small>Quem mais comprou</small></h2>
         <ul class="compradores" id="top3-lista"></ul>
       </section>
 
       <section>
-        <h2 id="titulo-lista">Quem já comprou</h2>
+        <h2>Participantes<small id="titulo-lista">Quem já comprou</small></h2>
         <ul class="compradores" id="compradores"></ul>
       </section>
     </div>
