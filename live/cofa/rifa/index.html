@@ -155,8 +155,9 @@
     function organizar(lista) {
       const porNome = new Map();
       for (const { nome, numeros } of lista) {
-        const n = (nome || '').trim();
-        if (!n) continue;
+        // Só nomes de até 20 letras e espaços, sem números nem pontuação.
+        const n = (nome || '').replace(/\s+/g, ' ').trim();
+        if (!/^[A-Za-zÀ-ÖØ-öø-ÿ ]{1,20}$/.test(n)) continue;
         const chave = n.toLocaleLowerCase('pt-BR');
         if (!porNome.has(chave)) porNome.set(chave, { nome: n, numeros: [] });
         const atual = porNome.get(chave).numeros;
