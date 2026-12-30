@@ -86,7 +86,7 @@
     }
     .pix {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 14px;
+      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 8px;
       border: 2px solid var(--ouro); border-radius: 12px;
       background: var(--vinho); color: #fff;
       box-shadow: 0 2px 8px rgba(122, 21, 38, .25);
@@ -97,7 +97,7 @@
     .pix.ok { background: var(--livre); border-color: var(--livre); color: #fff; }
     .zap {
       display: flex; align-items: center; justify-content: center;
-      width: 100%; min-height: 48px; padding: 8px 12px; margin-top: 22px;
+      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 14px;
       border: 0; border-radius: 12px;
       background: #25d366; color: #fff;
       font: inherit; font-weight: 700; font-size: 1.05rem;
@@ -136,6 +136,7 @@
     <button class="pix" id="pix" type="button" aria-label="Copiar a chave Pix, CNPJ 55.774.647/0001-62">
       <span id="pix-texto">Copiar Pix (CNPJ): 55.774.647/0001-62</span>
     </button>
+    <button class="zap" id="zap" type="button">Compartilhar no WhatsApp</button>
 
     <header>
       <h1>RIFA ESPECIAL</h1>
@@ -162,7 +163,6 @@
       <img src="premio.jpg?v=3" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas" width="1199" height="1312">
     </section>
 
-    <button class="zap" id="zap" type="button">Compartilhar no WhatsApp</button>
   </main>
 
   <script>
