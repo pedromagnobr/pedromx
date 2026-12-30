@@ -140,36 +140,76 @@
   </main>
 
   <script>
-    // ===== COMPRAS: edite só esta lista =====
-    // Cada linha é uma pessoa e os números dela. Exemplo:
+    // As vendas vêm da planilha "Rifa Anandra" (aba Vendas: Nome | Números).
+    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:csv&headers=1&sheet=Vendas';
+
+    // Reserva: usada só se a planilha não abrir. Exemplo:
     // { nome: "Alexandre", numeros: [47, 48] },
     const COMPRAS = [
-      { nome: "Fulano", numeros: [3, 77, 100] },
     ];
-    // ========================================
 
     const TOTAL = 100;
-    const dono = {};
-    for (const c of COMPRAS) for (const n of c.numeros) dono[n] = c.nome;
 
-    const grade = document.getElementById('grade');
-    for (let n = 1; n <= TOTAL; n++) {
-      const d = document.createElement('div');
-      d.className = 'num' + (dono[n] ? ' comprado' : '');
-      d.textContent = n;
-      d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre';
-      grade.appendChild(d);
+    // Lê CSV simples, com campos entre aspas.
+    function lerCSV(texto) {
+      const linhas = [];
+      let linha = [], campo = '', aspas = false;
+      for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        if (aspas) {
+          if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+          else if (c === '"') aspas = false;
+          else campo += c;
+        } else if (c === '"') aspas = true;
+        else if (c === ',') { linha.push(campo); campo = ''; }
+        else if (c === '\n') { linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
+        else if (c !== '\r') campo += c;
+      }
+      if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+      return linhas;
     }
 
-    const vendidos = Object.keys(dono).length;
-    document.getElementById('contagem').textContent =
-      vendidos + ' de ' + TOTAL + ' vendidos';
+    // Junta linhas com o mesmo nome e pega só números de 1 a 100.
+    function organizar(lista) {
+      const porNome = new Map();
+      for (const { nome, numeros } of lista) {
+        const n = (nome || '').trim();
+        if (!n) continue;
+        const chave = n.toLocaleLowerCase('pt-BR');
+        if (!porNome.has(chave)) porNome.set(chave, { nome: n, numeros: [] });
+        const atual = porNome.get(chave).numeros;
+        for (const x of numeros) if (x >= 1 && x <= TOTAL && !atual.includes(x)) atual.push(x);
+      }
+      return [...porNome.values()].filter(c => c.numeros.length);
+    }
 
-    const lista = document.getElementById('compradores');
-    if (!COMPRAS.length) {
-      lista.innerHTML = '<li class="vazio">Ainda ninguém. Escolha o seu número!</li>';
-    } else {
-      for (const c of COMPRAS) {
+    function desenhar(compras) {
+      const dono = {};
+      for (const c of compras) for (const n of c.numeros) if (!dono[n]) dono[n] = c.nome;
+
+      const grade = document.getElementById('grade');
+      grade.textContent = '';
+      for (let n = 1; n <= TOTAL; n++) {
+        const d = document.createElement('div');
+        d.className = 'num' + (dono[n] ? ' comprado' : '');
+        d.textContent = n;
+        d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre';
+        grade.appendChild(d);
+      }
+
+      document.getElementById('contagem').textContent =
+        Object.keys(dono).length + ' de ' + TOTAL + ' vendidos';
+
+      const lista = document.getElementById('compradores');
+      lista.textContent = '';
+      if (!compras.length) {
+        const li = document.createElement('li');
+        li.className = 'vazio';
+        li.textContent = 'Ainda ninguém. Escolha o seu número!';
+        lista.appendChild(li);
+        return;
+      }
+      for (const c of compras) {
         const li = document.createElement('li');
         const b = document.createElement('b');
         b.textContent = c.nome;
@@ -177,6 +217,20 @@
         lista.appendChild(li);
       }
     }
+
+    desenhar(organizar(COMPRAS));
+
+    fetch(PLANILHA + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(texto => {
+        const linhas = lerCSV(texto).slice(1);
+        const compras = linhas.map(([nome, nums]) => ({
+          nome,
+          numeros: ((nums || '').match(/\d+/g) || []).map(Number)
+        }));
+        desenhar(organizar(compras));
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
