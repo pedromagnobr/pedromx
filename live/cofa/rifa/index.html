@@ -220,17 +220,27 @@
 
     desenhar(organizar(COMPRAS));
 
-    fetch(PLANILHA + '&t=' + Date.now(), { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(texto => {
-        const linhas = lerCSV(texto).slice(1);
-        const compras = linhas.map(([nome, nums]) => ({
-          nome,
-          numeros: ((nums || '').match(/\d+/g) || []).map(Number)
-        }));
-        desenhar(organizar(compras));
-      })
-      .catch(() => {});
+    // Busca a planilha ao abrir e de novo a cada 20 segundos,
+    // para quem deixar a página aberta ver as vendas novas.
+    let ultimo = '';
+    function atualizar() {
+      fetch(PLANILHA + '&t=' + Date.now(), { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(texto => {
+          if (texto === ultimo) return;
+          ultimo = texto;
+          const linhas = lerCSV(texto).slice(1);
+          const compras = linhas.map(([nome, nums]) => ({
+            nome,
+            numeros: ((nums || '').match(/\d+/g) || []).map(Number)
+          }));
+          desenhar(organizar(compras));
+        })
+        .catch(() => {});
+    }
+    atualizar();
+    setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
   </script>
 </body>
 </html>
