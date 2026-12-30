@@ -781,17 +781,37 @@
       }
       let y = 16;
       if (a.estado === 'sorteado') {
-        // Tela de vitória gigante: o número e quem ganhou ocupam o quadrado.
-        cartao();
-        c.fillStyle = '#fff'; c.font = '600 28px system-ui,sans-serif'; c.fillText('Número sorteado', W / 2, 70);
-        c.fillStyle = '#f3dc9a'; caber(String(s), '700', 230, 'Georgia,serif'); c.fillText(s, W / 2, 230);
+        // Tela de vitória: o número sorteado bem grande e, embaixo, até 6 pessoas (1º, 2º, 3º e as seguintes).
+        const lista = listaPopup().slice(0, 6), alt = 32;
+        const ch = (H - 32) - (lista.length ? lista.length * alt + 18 : 0), topo = 16;
+        caixa(c, 16, topo, W - 32, ch, 18, v('--ouro')); caixa(c, 19, topo + 3, W - 38, ch - 6, 15, v('--vinho'));
+        c.textAlign = 'center';
+        c.fillStyle = '#fff'; c.font = '600 ' + Math.round(Math.min(28, ch * .07)) + 'px system-ui,sans-serif';
+        c.fillText('Número sorteado', W / 2, topo + ch * .13);
+        c.fillStyle = '#f3dc9a'; caber(String(s), '700', Math.round(Math.min(230, ch * .48)), 'Georgia,serif'); c.fillText(s, W / 2, topo + ch * .45);
         c.fillStyle = '#fff';
-        if (a.dono[s]) {
-          c.font = '600 34px system-ui,sans-serif'; c.fillText('Parabéns,', W / 2, 400);
-          caber(a.dono[s] + '!', '800', 64, 'system-ui,sans-serif'); c.fillText(a.dono[s] + '!', W / 2, 470);
+        if (a.dono[s] && ch > 420) {
+          c.font = '600 34px system-ui,sans-serif'; c.fillText('Parabéns,', W / 2, topo + ch * .73);
+          caber(a.dono[s] + '!', '800', 64, 'system-ui,sans-serif'); c.fillText(a.dono[s] + '!', W / 2, topo + ch * .86);
         } else {
-          caber('Esse número', '700', 48, 'system-ui,sans-serif'); c.fillText('Esse número', W / 2, 410);
-          c.fillText('não foi vendido.', W / 2, 470);
+          const frase = a.dono[s] ? 'Parabéns, ' + a.dono[s] + '!' : 'Esse número não foi vendido.';
+          caber(frase, '700', Math.round(Math.min(44, ch * .12)), 'system-ui,sans-serif'); c.fillText(frase, W / 2, topo + ch * .82);
+        }
+        let ly = topo + ch + 12;
+        for (const l of lista) {
+          c.textAlign = 'left';
+          c.fillStyle = v('--cartao'); c.fillRect(16, ly, W - 32, alt - 1);
+          c.fillStyle = l.pos ? v('--ouro') : v('--comprado'); c.fillRect(16, ly, 5, alt - 1);
+          let x = 30;
+          if (l.pos) { c.fillStyle = v('--ouro'); c.font = '700 16px system-ui,sans-serif'; c.fillText(l.pos + 'º', x, ly + alt / 2); x += 30; }
+          c.fillStyle = v('--titulo'); c.font = '700 16px system-ui,sans-serif';
+          const nome = l.c.nome + (l.c === a.estrela ? ' ★' : '');
+          c.fillText(nome, x, ly + alt / 2); x += c.measureText(nome).width;
+          c.fillStyle = v('--texto'); c.font = '16px system-ui,sans-serif';
+          let nums = ': ' + l.c.numeros.join(', ');
+          while (x + c.measureText(nums).width > W - 24 && nums.length > 4) nums = nums.slice(0, -4) + '…';
+          c.fillText(nums, x, ly + alt / 2);
+          ly += alt;
         }
         confetesNaTela(c, a, s);
         return;
