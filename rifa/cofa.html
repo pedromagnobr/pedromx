@@ -36,6 +36,7 @@
       --titulo: #7a1526;
       --apagado: #7b6655;
       --credito: #9a8573;
+      --espera: #c08a00;
       color-scheme: light;
     }
     :root[data-tema=escuro] {
@@ -48,6 +49,7 @@
       --titulo: #f3dc9a;
       --apagado: #b9a594;
       --credito: #a8927f;
+      --espera: #f2c14e;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
@@ -125,6 +127,8 @@
     .tema:focus-visible, .flutuar:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
     .vivo { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .9rem; color: var(--livre); }
     .vivo i { width: 11px; height: 11px; border-radius: 50%; background: var(--livre); display: inline-block; animation: pular .9s ease-in-out infinite; }
+    .vivo.espera { color: var(--espera); }
+    .vivo.espera i { background: var(--espera); }
     .vivo.fim { color: var(--comprado); }
     .vivo.fim i { background: var(--comprado); animation: none; }
     @keyframes pular { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-6px); } }
@@ -631,10 +635,13 @@
       mostrarTema();
       if (tela) desenharTela();
     });
+    // Todos os números vendidos e ainda sem sorteio: bolinha amarela, "Aguardando sorteio".
+    const esperando = () => atual.estado === 'ligado' && Object.keys(atual.dono).length >= TOTAL;
     function atualizarBarra() {
       const fim = atual.estado === 'sorteado';
       el('vivo').classList.toggle('fim', fim);
-      el('vivo-texto').textContent = fim ? 'Rifa finalizada' : 'Em andamento';
+      el('vivo').classList.toggle('espera', esperando());
+      el('vivo-texto').textContent = fim ? 'Rifa finalizada' : esperando() ? 'Aguardando sorteio' : 'Em andamento';
     }
 
     // ---------- Pop-up ----------
@@ -821,7 +828,7 @@
         caixa(c, 98, y + 4, 16, 16, 4, v('--comprado')); c.fillStyle = v('--texto'); c.fillText('Comprado', 120, y + 12);
         c.textAlign = 'right'; c.font = '700 18px system-ui,sans-serif'; c.fillStyle = v('--titulo');
         c.fillText(Object.keys(a.dono).length + ' de ' + TOTAL + ' vendidos', W - 18, y + 12);
-        c.fillStyle = v('--livre');
+        c.fillStyle = esperando() ? v('--espera') : v('--livre');
         for (let k = 0; k < 3; k++) {
           const salto = calmo ? 0 : (Math.sin(performance.now() / 143 - k * 1.05) + 1) * 4;
           c.beginPath(); c.arc(W / 2 + (k - 1) * 14, y + 15 - salto, 4.5, 0, 7); c.fill();
