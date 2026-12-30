@@ -11,7 +11,7 @@
   <meta property="og:title" content="Rifa especial: bolsa Anandra">
   <meta property="og:description" content="Escolha seu número da sorte. R$ 15,00 por número.">
   <meta property="og:url" content="https://pedromx.com/live/cofa/rifa/">
-  <meta property="og:image" content="https://pedromx.com/live/cofa/rifa/premio.jpg">
+  <meta property="og:image" content="https://pedromx.com/live/cofa/rifa/premio.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <style>
@@ -84,6 +84,16 @@
       .grade { gap: 3px; padding: 5px; }
       .num { border-radius: 5px; }
     }
+    .pix {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 14px;
+      border: 2px solid var(--ouro); border-radius: 12px;
+      background: var(--cartao); color: var(--vinho);
+      font: inherit; font-weight: 700; font-size: 1rem;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .pix:active { transform: scale(.99); }
+    .pix.ok { background: var(--livre); border-color: var(--livre); color: #fff; }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -113,6 +123,10 @@
 </head>
 <body>
   <main>
+    <button class="pix" id="pix" type="button" aria-label="Copiar a chave Pix, CNPJ 55.774.647/0001-62">
+      <span id="pix-texto">Copiar Pix (CNPJ): 55.774.647/0001-62</span>
+    </button>
+
     <header>
       <h1>RIFA ESPECIAL</h1>
       <p>Bolsa Anandra em couro legítimo · R$ 15,00 por número</p>
@@ -135,7 +149,7 @@
 
     <section class="premio">
       <h2>Prêmio</h2>
-      <img src="premio.jpg" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas" width="1199" height="1312">
+      <img src="premio.jpg?v=2" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas. Pix (CNPJ) 55.774.647/0001-62" width="1199" height="1462">
     </section>
   </main>
 
@@ -149,6 +163,30 @@
     // { nome: "Alexandre", numeros: [47, 48] },
     const COMPRAS = [
     ];
+
+    // Botão do Pix: copia só os números do CNPJ.
+    const CHAVE_PIX = '55774647000162';
+    const botaoPix = document.getElementById('pix');
+    const textoPix = document.getElementById('pix-texto');
+    const textoOriginal = textoPix.textContent;
+    function copiarPix() {
+      const feito = () => {
+        botaoPix.classList.add('ok');
+        textoPix.textContent = 'Pix copiado!';
+        setTimeout(() => { botaoPix.classList.remove('ok'); textoPix.textContent = textoOriginal; }, 2000);
+      };
+      const reserva = () => {
+        const t = document.createElement('textarea');
+        t.value = CHAVE_PIX; t.setAttribute('readonly', '');
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); feito(); } finally { t.remove(); }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CHAVE_PIX).then(feito, reserva);
+      } else reserva();
+    }
+    botaoPix.addEventListener('click', copiarPix);
 
     const TOTAL = 100;
 
