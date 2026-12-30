@@ -76,7 +76,7 @@
       .num { border-radius: 5px; }
     }
     .pix {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
       width: 100%; min-height: 44px; padding: 6px 12px; margin: 0 0 8px;
       border: 2px solid var(--ouro); border-radius: 12px;
       background: var(--vinho); color: #fff;
@@ -130,8 +130,9 @@
 <body>
   <main>
     <button class="pix" id="pix" type="button" aria-label="Copiar a chave Pix, CNPJ 55.774.647/0001-62">
+      <span id="pix-copiar">Copiar</span>
       <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
-      <span id="pix-texto">Copiar Pix (CNPJ): 55.774.647/0001-62</span>
+      <span id="pix-texto">Pix (CNPJ): 55.774.647/0001-62</span>
     </button>
     <button class="zap" id="zap" type="button">
       <span>Compartilhar no</span>
@@ -193,9 +194,11 @@
     }
     function copiarPix() {
       copiarTexto(CHAVE_PIX, () => {
+        const copiar = document.getElementById('pix-copiar');
         botaoPix.classList.add('ok');
+        copiar.hidden = true;
         textoPix.textContent = 'Pix copiado!';
-        setTimeout(() => { botaoPix.classList.remove('ok'); textoPix.textContent = textoOriginal; }, 2000);
+        setTimeout(() => { botaoPix.classList.remove('ok'); copiar.hidden = false; textoPix.textContent = textoOriginal; }, 2000);
       });
     }
     botaoPix.addEventListener('click', copiarPix);
