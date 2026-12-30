@@ -95,6 +95,8 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
     }
     .zap:active { transform: scale(.99); }
+    .zap { gap: 6px; }
+    .icone { width: 20px; height: 20px; flex: none; }
     .aviso {
       position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
       background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
@@ -128,9 +130,14 @@
 <body>
   <main>
     <button class="pix" id="pix" type="button" aria-label="Copiar a chave Pix, CNPJ 55.774.647/0001-62">
+      <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
       <span id="pix-texto">Copiar Pix (CNPJ): 55.774.647/0001-62</span>
     </button>
-    <button class="zap" id="zap" type="button">Compartilhar no WhatsApp</button>
+    <button class="zap" id="zap" type="button">
+      <span>Compartilhar no</span>
+      <img class="icone" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="20" height="20">
+      <span>WhatsApp</span>
+    </button>
 
     <header class="arte">
       <img src="premio.jpg?v=3" alt="Rifa especial: bolsa Anandra em couro legítimo, R$ 15,00 por número" width="1199" height="1312">
@@ -214,7 +221,7 @@
     const ZAP_VENDAS = '5521996919197';
     function comprar(n) {
       window.location.href = 'https://wa.me/' + ZAP_VENDAS + '?text=' +
-        encodeURIComponent('Gostaria de comprar o número ' + n + ' da rifa');
+        encodeURIComponent('*Gostaria de comprar o número ' + n + ' da rifa.*');
     }
 
     // Tocar num número vendido copia a mensagem para mandar no grupo.
@@ -227,7 +234,7 @@
       avisoTempo = setTimeout(() => aviso.classList.remove('ver'), 2000);
     }
     function copiarVenda(n, nome) {
-      const msg = '✅ Número ' + n + ' da rifa foi vendido para ' + nome + '! Escolha o seu: https://pedromx.com/live/cofa/rifa/';
+      const msg = '✅ Número *' + n + '* da rifa foi vendido para *' + nome + '*.\nEscolha o seu: https://pedromx.com/live/cofa/rifa/';
       copiarTexto(msg, () => avisar('Mensagem copiada!'));
     }
 
