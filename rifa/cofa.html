@@ -105,14 +105,15 @@
     .cartaz.topo { margin: 0 0 14px; }
     .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
     .resumo {
-      display: flex; justify-content: space-between; align-items: center;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       gap: 8px;
       margin: 18px 2px 10px; font-size: .95rem;
     }
     .legenda { display: flex; gap: 14px; }
     .legenda span { display: inline-flex; align-items: center; gap: 6px; }
     .legenda i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
-    .contagem { font-weight: 700; color: var(--titulo); text-align: end; }
+    .contagem { font-weight: 700; color: var(--titulo); text-align: end; justify-self: end; }
+    .resumo .legenda { justify-self: start; }
     .resumo > * { white-space: nowrap; flex-shrink: 0; }
     .opcoes { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; flex-shrink: 1; }
     .tema, .flutuar {
@@ -127,7 +128,7 @@
     .vivo.fim { color: var(--comprado); }
     .vivo.fim i { background: var(--comprado); animation: none; }
     @keyframes pular { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-6px); } }
-    .resumo.fim { justify-content: center; }
+    .resumo.fim { display: flex; justify-content: center; }
     .resumo.fim .legenda, .resumo.fim .contagem { display: none; }
     .resumo.fim .opcoes { flex: none; }
     @media (max-width: 560px) {
