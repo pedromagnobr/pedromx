@@ -850,11 +850,15 @@
 
     // Busca a planilha ao abrir e de novo a cada 20 segundos.
     let ultimo = '';
+    let lendo = false; // não começa uma leitura nova enquanto a anterior não volta
     function atualizar() {
       if (!CONFIG.planilha) { if (!desenhado) desenhar([], 'ligado', 0); return; }
+      if (lendo) return;
+      lendo = true;
       const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.planilha) +
         '/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A101&t=' + Date.now();
       fetch(url, { cache: 'no-store' })
+        .finally(() => { lendo = false; })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(texto => {
           if (texto === ultimo) return;
@@ -886,13 +890,13 @@
       atualizar();
       // Com o pop-up aberto a página costuma ficar escondida atrás de outras janelas, e o navegador
       // atrasa os relógios dela. Um relógio num worker não é atrasado: enquanto o pop-up está aberto,
-      // ele mesmo consulta a planilha a cada 15 segundos.
+      // ele mesmo consulta a planilha a cada 3 segundos.
       setInterval(() => { if (!document.hidden && !popupAberto()) atualizar(); }, 20000);
       try {
-        const relogio = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 15000);'], { type: 'text/javascript' })));
+        const relogio = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 3000);'], { type: 'text/javascript' })));
         relogio.onmessage = () => { if (popupAberto()) atualizar(); };
       } catch (e) {
-        setInterval(() => { if (popupAberto()) atualizar(); }, 15000);
+        setInterval(() => { if (popupAberto()) atualizar(); }, 3000);
       }
       document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
     }
