@@ -135,6 +135,9 @@
       font-size: 1rem;
     }
     .compradores b { color: var(--vinho); }
+    .top3 { margin-bottom: 18px; }
+    .top3 li { border-left-color: var(--ouro); }
+    .top3 .pos { display: inline-block; min-width: 2.2em; font-weight: 700; color: var(--ouro); }
     .vazio { color: #7b6655; font-style: italic; }
     .credito {
       margin: 32px 0 0; text-align: center;
@@ -188,6 +191,11 @@
 
       <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
       </div>
+
+      <section class="top3" id="top3" hidden>
+        <h2>Top 3</h2>
+        <ul class="compradores" id="top3-lista"></ul>
+      </section>
 
       <section>
         <h2 id="titulo-lista">Quem já comprou</h2>
@@ -392,6 +400,8 @@
 
       const lista = el('compradores');
       lista.textContent = '';
+      el('top3-lista').textContent = '';
+      el('top3').hidden = true;
       if (!porNome.size) {
         const li = document.createElement('li');
         li.className = 'vazio';
@@ -399,12 +409,37 @@
         lista.appendChild(li);
         return;
       }
-      for (const c of porNome.values()) {
+      // Ranking: quem tem mais números primeiro; no empate, quem tem o menor número.
+      const todos = [...porNome.values()];
+      const ranking = todos.slice().sort((a, b) => b.numeros.length - a.numeros.length);
+      // Estrela só para quem lidera sozinho, com 3 números ou mais.
+      const lider = ranking[0];
+      const estrela = lider.numeros.length >= 3 &&
+        (ranking.length === 1 || ranking[1].numeros.length < lider.numeros.length) ? lider : null;
+      const item = (c, pos) => {
         const li = document.createElement('li');
+        if (pos) {
+          const p = document.createElement('span');
+          p.className = 'pos';
+          p.textContent = pos + 'º';
+          li.appendChild(p);
+        }
         const b = document.createElement('b');
         b.textContent = c.nome;
-        li.append(b, ': ' + c.numeros.join(', '));
-        lista.appendChild(li);
+        li.appendChild(b);
+        if (c === estrela) li.append(' ⭐');
+        li.append(': ' + c.numeros.join(', '));
+        return li;
+      };
+      // Top 3 aparece quando há mais de 5 pessoas diferentes; esses 3 saem da lista de baixo.
+      let topo = [];
+      if (todos.length > 5) {
+        topo = ranking.slice(0, 3);
+        topo.forEach((c, i) => el('top3-lista').appendChild(item(c, i + 1)));
+        el('top3').hidden = false;
+      }
+      for (const c of todos) {
+        if (!topo.includes(c)) lista.appendChild(item(c, 0));
       }
     }
 
