@@ -103,7 +103,7 @@
     }
     @keyframes girar { to { transform: rotate(360deg); } }
     .carregando[hidden] { display: none; }
-    .triste { font-size: 6rem; line-height: 1; margin-bottom: 12px; }
+    .triste { display: block; width: 6rem; height: 6rem; margin: 0 auto 12px; }
     .cartaz.topo { margin: 0 0 14px; }
     .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
     .resumo {
@@ -229,7 +229,8 @@
     .credito a { color: inherit; text-decoration: none; }
     .credito a:hover { text-decoration: underline; }
     #festa { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
-    #festa span { position: absolute; top: -3rem; font-size: 1.6rem; will-change: transform; animation: cair linear forwards; }
+    #festa img { position: absolute; top: -3rem; width: 1.6rem; height: auto; will-change: transform; animation: cair linear forwards; }
+    .emoji { height: 1.1em; width: auto; vertical-align: -.2em; }
     @keyframes cair {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
       85% { opacity: 1; }
@@ -320,7 +321,7 @@
     </div>
 
     <div class="cartaz fechado" id="sem-rifa" hidden>
-      <div class="triste" aria-hidden="true">😢</div>
+      <img class="triste" src="cofa/emoji/triste.png" alt="" width="96" height="96">
       <strong>Nenhuma rifa no momento</strong>
     </div>
     <footer class="credito" id="credito" hidden><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
@@ -431,21 +432,26 @@
       return /^[A-Za-zÀ-ÖØ-öø-ÿ ]{1,20}$/.test(n) ? n : '';
     }
 
+    // Emojis do Windows (Microsoft Fluent Emoji 3D, licença MIT em cofa/emoji/LICENSE.txt),
+    // como imagens, para todo aparelho ver igual.
+    const EMOJI_FESTA = [1, 2, 3, 4, 5, 6, 7].map(n => 'cofa/emoji/' + (n === 7 ? 'estrela' : 'festa-' + n) + '.png');
+    const carregarImg = src => { const i = new Image(); i.src = src; return i; };
+    const IMG_FESTA = EMOJI_FESTA.map(carregarImg), IMG_TRISTE = carregarImg('cofa/emoji/triste.png'), IMG_ESTRELA = carregarImg('cofa/emoji/estrela.png');
+    function estrelaEl() { const i = document.createElement('img'); i.className = 'emoji'; i.src = 'cofa/emoji/estrela.png'; i.alt = 'estrela'; return i; }
     // Chuva de emojis quando há vencedor (como neve em página de Natal).
     const festas = new Map();
     function festa(ligar) { festaEm(document, ligar); }
     function festaEm(doc, ligar) {
       const festaTimer = festas.get(doc);
       if (ligar && !festaTimer) {
-        const emojis = ['🎉', '🎊', '🥳', '✨', '🏆', '🎈', '⭐'];
         const soltar = () => {
           const caixa = doc.getElementById('festa');
           if (!caixa || caixa.childElementCount > 40) return;
-          const e = doc.createElement('span');
-          e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          const e = doc.createElement('img');
+          e.src = EMOJI_FESTA[Math.floor(Math.random() * EMOJI_FESTA.length)]; e.alt = '';
           const dur = 6 + Math.random() * 6;
           e.style.left = (Math.random() * 100) + 'vw';
-          e.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+          e.style.width = (1 + Math.random() * 1.2) + 'rem';
           e.style.animationDuration = dur + 's';
           e.style.setProperty('--deriva', ((Math.random() - 0.5) * 30) + 'vw');
           e.style.setProperty('--giro', ((Math.random() - 0.5) * 720) + 'deg');
@@ -581,7 +587,7 @@
         const b = document.createElement('b');
         b.textContent = c.nome;
         li.appendChild(b);
-        if (c === estrela) li.append(' ⭐');
+        if (c === estrela) li.append(' ', estrelaEl());
         li.append(': ' + c.numeros.join(', '));
         return li;
       };
@@ -670,7 +676,7 @@
     }
     function montarPopup() {
       const a = atual, s = a.sorteado;
-      if (a.estado === 'desligado') return '<div class="cartaz fechado"><div class="triste" aria-hidden="true">😢</div><strong>Nenhuma rifa no momento</strong></div>';
+      if (a.estado === 'desligado') return '<div class="cartaz fechado"><img class="triste" src="cofa/emoji/triste.png" alt=""><strong>Nenhuma rifa no momento</strong></div>';
       let h = '';
       if (a.estado === 'sorteado') {
         const ag = agradecimento();
@@ -685,7 +691,7 @@
         h += '</div>';
       }
       const lista = listaPopup().map(({ c, pos }) => '<li' + (pos ? ' class="destaque"><span class="pos">' + pos + 'º</span>' : '>') +
-        '<b>' + esc(c.nome) + '</b>' + (c === a.estrela ? ' ⭐' : '') + ': ' + c.numeros.join(', ') + '</li>');
+        '<b>' + esc(c.nome) + '</b>' + (c === a.estrela ? ' <img class="emoji" src="cofa/emoji/estrela.png" alt="estrela">' : '') + ': ' + c.numeros.join(', ') + '</li>');
       h += '<ul class="compradores colada">' + (lista.length ? lista.join('') :
         '<li class="vazio">' + (a.estado === 'sorteado' ? 'Ninguém comprou.' : 'Ainda ninguém. Escolha o seu número!') + '</li>') + '</ul>';
       return h + '<p class="credito">Pedro Azevedo • pedromx.com</p>';
@@ -757,12 +763,12 @@
     // Confetes caindo por cima, quando há vencedor.
     function confetesNaTela(c, a, s) {
       if (a.estado === 'sorteado' && a.dono[s] && !calmo) {
-        const agora = performance.now(), emojis = ['🎉', '🎊', '🥳', '✨', '🏆', '🎈', '⭐'];
-        if (confetes.length < 26 && Math.random() < .6) confetes.push({ x: Math.random() * W, y: -30, vy: 60 + Math.random() * 70, vx: (Math.random() - .5) * 30, e: emojis[Math.floor(Math.random() * emojis.length)], t: agora, r: Math.random() * 6 });
+        const agora = performance.now();
+        if (confetes.length < 26 && Math.random() < .6) confetes.push({ x: Math.random() * W, y: -30, vy: 60 + Math.random() * 70, vx: (Math.random() - .5) * 30, e: IMG_FESTA[Math.floor(Math.random() * IMG_FESTA.length)], t: agora, r: Math.random() * 6 });
         c.textAlign = 'center'; c.font = '26px system-ui,sans-serif';
         confetes = confetes.filter(f => {
           const dt = Math.min(1, (agora - f.t) / 1000); f.t = agora; f.y += f.vy * dt; f.x += f.vx * dt; f.r += dt * 2;
-          c.save(); c.translate(f.x, f.y); c.rotate(f.r); c.fillText(f.e, 0, 0); c.restore();
+          if (f.e.complete && f.e.naturalWidth) { c.save(); c.translate(f.x, f.y); c.rotate(f.r); c.drawImage(f.e, -15, -15, 30, 30); c.restore(); }
           return f.y < H + 30;
         });
       } else confetes = [];
@@ -780,7 +786,7 @@
       c.textAlign = 'center';
       if (a.estado === 'desligado') {
         cartao();
-        c.font = '190px system-ui,sans-serif'; c.fillText('😢', W / 2, 205);
+        if (IMG_TRISTE.complete && IMG_TRISTE.naturalWidth) c.drawImage(IMG_TRISTE, W / 2 - 95, 205 - 95, 190, 190);
         c.fillStyle = '#f3dc9a';
         caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('Nenhuma rifa', W / 2, 375);
         caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('no momento', W / 2, 450);
@@ -812,8 +818,9 @@
           let x = 30;
           if (l.pos) { c.fillStyle = v('--ouro'); c.font = '700 16px system-ui,sans-serif'; c.fillText(l.pos + 'º', x, ly + alt / 2); x += 30; }
           c.fillStyle = v('--titulo'); c.font = '700 16px system-ui,sans-serif';
-          const nome = l.c.nome + (l.c === a.estrela ? ' ★' : '');
+          const nome = l.c.nome;
           c.fillText(nome, x, ly + alt / 2); x += c.measureText(nome).width;
+          if (l.c === a.estrela && IMG_ESTRELA.complete && IMG_ESTRELA.naturalWidth) { c.drawImage(IMG_ESTRELA, x + 4, ly + alt / 2 - 9, 18, 18); x += 24; }
           c.fillStyle = v('--texto'); c.font = '16px system-ui,sans-serif';
           let nums = ': ' + l.c.numeros.join(', ');
           while (x + c.measureText(nums).width > W - 24 && nums.length > 4) nums = nums.slice(0, -4) + '…';
