@@ -70,6 +70,13 @@
       font-size: clamp(1.5rem, 7vw, 2rem); color: #f3dc9a;
     }
     .fechado { margin-top: 20vh; }
+    .carregando {
+      width: 44px; height: 44px; margin: 35vh auto 0;
+      border: 4px solid rgba(201, 162, 74, .3); border-top-color: var(--ouro);
+      border-radius: 50%; animation: girar .8s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .carregando[hidden] { display: none; }
     .triste { font-size: 6rem; line-height: 1; margin-bottom: 12px; }
     .cartaz.topo { margin: 0 0 14px; }
     .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
@@ -168,7 +175,8 @@
 </head>
 <body>
   <main>
-    <div id="rifa">
+    <div class="carregando" id="carregando" aria-label="Carregando a rifa"></div>
+    <div id="rifa" hidden>
       <button class="botao pix" id="pix" type="button" hidden>
         <span id="pix-copiar">Copiar</span>
         <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
@@ -354,7 +362,10 @@
       }
     }
 
+    let desenhado = false;
     function desenhar(nomes, estado, sorteado) {
+      desenhado = true;
+      el('carregando').hidden = true;
       const rodando = estado === 'ligado';
       el('rifa').hidden = estado === 'desligado';
       el('sem-rifa').hidden = estado !== 'desligado';
@@ -486,7 +497,7 @@
     // Busca a planilha ao abrir e de novo a cada 20 segundos.
     let ultimo = '';
     function atualizar() {
-      if (!CONFIG.planilha) return;
+      if (!CONFIG.planilha) { if (!desenhado) desenhar([], 'ligado', 0); return; }
       const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.planilha) +
         '/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A101&t=' + Date.now();
       fetch(url, { cache: 'no-store' })
@@ -505,7 +516,7 @@
           }
           desenhar(nomes, estado, sorteado);
         })
-        .catch(() => {});
+        .catch(() => { if (!desenhado) desenhar([], 'ligado', 0); });
     }
 
     function iniciar() {
@@ -514,7 +525,8 @@
       textoPixOriginal = 'Pix' + tipo + ': ' + (CONFIG.pix_mostrar || CONFIG.pix);
       el('pix-texto').textContent = textoPixOriginal;
       el('pix').setAttribute('aria-label', 'Copiar a chave ' + textoPixOriginal);
-      desenhar([], 'ligado', 0);
+      // Só mostra a página depois da primeira leitura da planilha,
+      // para não piscar a rifa ligada quando ela está desligada.
       atualizar();
       setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
