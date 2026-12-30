@@ -227,7 +227,7 @@
       <div class="triste" aria-hidden="true">😢</div>
       <strong>Nenhuma rifa no momento</strong>
     </div>
-    <footer class="credito"><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
+    <footer class="credito" id="credito" hidden><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
   </main>
   <div id="festa" aria-hidden="true"></div>
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
@@ -369,6 +369,7 @@
       const rodando = estado === 'ligado';
       el('rifa').hidden = estado === 'desligado';
       el('sem-rifa').hidden = estado !== 'desligado';
+      el('credito').hidden = estado === 'desligado';
       el('pix').hidden = !rodando || !CONFIG.pix;
       el('zap').hidden = !rodando;
       el('vencedor').hidden = estado !== 'sorteado';
