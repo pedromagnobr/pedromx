@@ -69,8 +69,10 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.5rem, 7vw, 2rem); color: #f3dc9a;
     }
-    .fechado { margin-top: 30vh; }
+    .fechado { margin-top: 20vh; }
+    .triste { font-size: 6rem; line-height: 1; margin-bottom: 12px; }
     .cartaz.topo { margin: 0 0 14px; }
+    .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
     .resumo {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 8px;
@@ -181,6 +183,7 @@
         <p>Número sorteado</p>
         <strong id="vencedor-numero"></strong>
         <p id="vencedor-nome"></p>
+        <p class="agradece" id="vencedor-agradece" hidden></p>
       </div>
 
       <header class="arte">
@@ -206,12 +209,13 @@
       </section>
 
       <section>
-        <h2>Participantes<small id="titulo-lista">Quem já comprou</small></h2>
+        <h2><span id="titulo-principal">Participantes</span><small id="titulo-lista">Quem já comprou</small></h2>
         <ul class="compradores" id="compradores"></ul>
       </section>
     </div>
 
     <div class="cartaz fechado" id="sem-rifa" hidden>
+      <div class="triste" aria-hidden="true">😢</div>
       <strong>Nenhuma rifa no momento.</strong>
     </div>
     <footer class="credito"><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
@@ -357,6 +361,7 @@
       el('zap').hidden = !rodando;
       el('vencedor').hidden = estado !== 'sorteado';
       el('tabela').hidden = estado === 'sorteado';
+      el('titulo-principal').textContent = estado === 'sorteado' ? 'Contribuintes' : 'Participantes';
       el('titulo-lista').textContent = estado === 'sorteado' ? 'Quem participou' : 'Quem já comprou';
       if (estado === 'desligado') { festa(false); return; }
 
@@ -375,7 +380,15 @@
       if (estado === 'sorteado') {
         el('vencedor-numero').textContent = sorteado;
         festa(!!dono[sorteado]);
-        el('vencedor-nome').textContent = dono[sorteado] ? 'Parabéns! Participante vencedor: ' + dono[sorteado] : 'Esse número não foi vendido.';
+        const vn = el('vencedor-nome');
+        vn.textContent = '';
+        if (dono[sorteado]) {
+          const b = document.createElement('b');
+          b.textContent = dono[sorteado];
+          vn.append('Parabéns, ', b, '!');
+        } else {
+          vn.textContent = 'Esse número não foi vendido.';
+        }
       } else {
         festa(false);
       }
@@ -410,6 +423,7 @@
       lista.textContent = '';
       el('top3-lista').textContent = '';
       el('top3').hidden = true;
+      el('vencedor-agradece').hidden = true;
       if (!porNome.size) {
         const li = document.createElement('li');
         li.className = 'vazio';
@@ -439,6 +453,19 @@
         li.append(': ' + c.numeros.join(', '));
         return li;
       };
+      // Depois do sorteio: uma lista só (Contribuintes), em ordem de quem mais comprou,
+      // com 1º, 2º e 3º, e o agradecimento a quem mais comprou (todos, se houver empate).
+      if (estado === 'sorteado') {
+        ranking.forEach((c, i) => lista.appendChild(item(c, i < 3 ? i + 1 : 0)));
+        const maiores = ranking.filter(c => c.numeros.length === lider.numeros.length).map(c => c.nome);
+        const nomesTexto = maiores.length > 1
+          ? maiores.slice(0, -1).join(', ') + ' e ' + maiores[maiores.length - 1]
+          : maiores[0];
+        const ag = el('vencedor-agradece');
+        ag.textContent = 'Um agradecimento especial a: ' + nomesTexto;
+        ag.hidden = false;
+        return;
+      }
       // Pódio aparece quando há mais de 5 pessoas diferentes; esses 3 saem da lista de baixo.
       let topo = [];
       if (todos.length > 5) {
