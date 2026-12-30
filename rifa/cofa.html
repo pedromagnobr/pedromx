@@ -11,7 +11,7 @@
   <meta property="og:title" content="Rifa da Casa">
   <meta property="og:description" content="Escolha seu número da sorte.">
   <meta property="og:url" content="https://pedromx.com/rifa/cofa">
-  <meta property="og:image" content="https://pedromx.com/rifa/cofa/rifa.png">
+  <meta property="og:image" content="https://pedromx.com/rifa/cofa/rifa.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="cofa/favicon.ico?v=3" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="cofa/icone-32.png?v=3">
@@ -280,7 +280,7 @@
       </div>
 
       <header class="arte">
-        <img src="cofa/rifa.png" alt="Arte da rifa">
+        <img src="cofa/rifa.png?v=2" alt="Arte da rifa">
       </header>
 
 
@@ -621,7 +621,7 @@
     function mostrarTema() {
       el('tema').innerHTML = escuro() ? SOL : LUA;
       el('tema').setAttribute('aria-label', escuro() ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
-      if (janelaDoc) janelaDoc.document.documentElement.dataset.tema = document.documentElement.dataset.tema;
+      if (janelaDoc) janelaDoc.document.body.style.background = getComputedStyle(document.documentElement).getPropertyValue('--fundo');
     }
     el('tema').addEventListener('click', () => {
       const t = escuro() ? 'claro' : 'escuro';
@@ -683,14 +683,10 @@
       return h + '<p class="credito">Pedro Azevedo • pedromx.com</p>';
     }
     function atualizarPopup() {
-      const vitoria = atual.estado === 'sorteado' && !!atual.dono[atual.sorteado];
-      if (janelaDoc) {
-        janelaDoc.document.getElementById('pip').innerHTML = montarPopup();
-        festaEm(janelaDoc.document, vitoria);
-      }
       if (tela) desenharTela();
     }
     async function abrirPopup() {
+      prepararTela();
       if (temDoc) {
         try { await abrirJanela(); return; } catch (e) {}
       }
@@ -699,37 +695,48 @@
       }
       avisar('Este navegador não abriu o pop-up.');
     }
+    // Computador: uma janela de verdade com a mesma imagem quadrada do celular, que cresce com a janela.
     async function abrirJanela() {
       if (janelaDoc) { janelaDoc.focus(); return; }
-      const w = await documentPictureInPicture.requestWindow({ width: 380, height: 620 });
-      w.document.head.innerHTML = '<meta charset="utf-8"><style>' + document.querySelector('style').textContent + '</style>';
-      w.document.title = CONFIG.titulo;
-      w.document.documentElement.dataset.tema = document.documentElement.dataset.tema;
-      w.document.body.innerHTML = '<div class="pip" id="pip"></div><div id="festa" aria-hidden="true"></div>';
+      const w = await documentPictureInPicture.requestWindow({ width: 440, height: 466 });
       janelaDoc = w;
-      w.addEventListener('pagehide', () => { clearInterval(festas.get(w.document)); festas.delete(w.document); janelaDoc = null; });
-      atualizarPopup();
+      const d = w.document;
+      d.title = CONFIG.titulo;
+      const estilo = d.createElement('style');
+      estilo.textContent = 'html,body{margin:0;height:100%;background:' + getComputedStyle(document.documentElement).getPropertyValue('--fundo') +
+        '}body{display:grid;place-items:center;overflow:hidden}canvas{width:100vw;height:100vh;object-fit:contain;display:block}';
+      d.head.appendChild(estilo);
+      d.body.appendChild(tela);
+      ritmo(100);
+      w.addEventListener('pagehide', () => { janelaDoc = null; if (!emVideo) ritmo(1000); });
+      desenharTela();
     }
 
-    // Celular: a grade é desenhada num canvas, que vira um vídeo ao vivo.
-    const W = 540, H = 800;
+    // A grade é desenhada num canvas quadrado; no celular ele vira um vídeo ao vivo.
+    const W = 540, H = 572, ESCALA = 2;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function prepararVideo() {
-      if (video || !temVideo) return;
-      tela = document.createElement('canvas'); tela.width = W; tela.height = H;
+    let emVideo = false;
+    // Fora do pop-up redesenha devagar, só para deixar o vídeo pronto; dentro, rápido para as animações.
+    function ritmo(ms) { clearInterval(desenhoTimer); desenhoTimer = setInterval(desenharTela, ms); }
+    function prepararTela() {
+      if (tela) return;
+      tela = document.createElement('canvas'); tela.width = W * ESCALA; tela.height = H * ESCALA;
       desenharTela();
+      ritmo(1000);
+      setInterval(() => { paginaLista++; }, 4000);
+    }
+    function prepararVideo() {
+      if (!temVideo) return;
+      prepararTela();
+      if (video) return;
       video = document.createElement('video');
       video.muted = true; video.playsInline = true; video.autoplay = true;
       video.srcObject = tela.captureStream(12);
       video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0';
       document.body.appendChild(video);
       video.play().catch(() => {});
-      // Fora do pop-up redesenha devagar, só para o vídeo ficar pronto; dentro, rápido para as animações.
-      const ritmo = ms => { clearInterval(desenhoTimer); desenhoTimer = setInterval(desenharTela, ms); };
-      ritmo(1000);
-      video.addEventListener('enterpictureinpicture', () => ritmo(100));
-      video.addEventListener('leavepictureinpicture', () => ritmo(1000));
-      setInterval(() => { paginaLista++; }, 4000);
+      video.addEventListener('enterpictureinpicture', () => { emVideo = true; ritmo(100); });
+      video.addEventListener('leavepictureinpicture', () => { emVideo = false; if (!janelaDoc) ritmo(1000); });
     }
     async function abrirVideo() {
       prepararVideo();
@@ -740,6 +747,7 @@
     function desenharTela() {
       if (!tela) return;
       const c = tela.getContext('2d'), a = atual, s = a.sorteado;
+      c.setTransform(ESCALA, 0, 0, ESCALA, 0, 0);
       const st = getComputedStyle(document.documentElement), v = n => st.getPropertyValue(n).trim();
       c.fillStyle = v('--fundo'); c.fillRect(0, 0, W, H);
       c.textBaseline = 'middle';
@@ -793,12 +801,13 @@
           c.fillStyle = '#fff'; c.fillText(n, x + cel / 2, yy + cel / 2 + 1);
         }
         y += gw + 18;
+        return;
       }
       // Lista colada (1º, 2º, 3º e os demais) abaixo de uma linha dourada, em páginas que trocam a cada 4 segundos.
       const linhas = listaPopup();
       c.fillStyle = v('--ouro'); c.fillRect(16, y - 6, W - 32, 2);
       y += 4;
-      const alt = 32, cabem = Math.max(1, Math.floor((H - y - 34) / alt));
+      const alt = 32, cabem = Math.max(1, Math.floor((H - y - 22) / alt));
       const paginas = Math.max(1, Math.ceil(linhas.length / cabem));
       const pg = paginaLista % paginas;
       if (!linhas.length) {
@@ -822,9 +831,7 @@
         c.fillText(nums, x, y + alt / 2);
         y += alt;
       }
-      c.textAlign = 'center'; c.fillStyle = v('--credito'); c.font = '14px system-ui,sans-serif';
-      c.fillText('Pedro Azevedo • pedromx.com', W / 2, H - 14);
-      if (paginas > 1) { c.textAlign = 'right'; c.fillStyle = v('--apagado'); c.font = '13px system-ui,sans-serif'; c.fillText((pg + 1) + '/' + paginas, W - 18, H - 14); }
+      if (paginas > 1) { c.textAlign = 'right'; c.fillStyle = v('--apagado'); c.font = '13px system-ui,sans-serif'; c.fillText((pg + 1) + '/' + paginas, W - 18, H - 10); }
       // Confetes caindo por cima, quando há vencedor.
       if (a.estado === 'sorteado' && a.dono[s] && !calmo) {
         const agora = performance.now(), emojis = ['🎉', '🎊', '🥳', '✨', '🏆', '🎈', '⭐'];
