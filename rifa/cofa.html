@@ -686,8 +686,10 @@
     function atualizarPopup() {
       if (tela) desenharTela();
     }
+    const popupAberto = () => !!janelaDoc || emVideo;
     async function abrirPopup() {
       prepararTela();
+      atualizar();
       if (temDoc) {
         try { await abrirJanela(); return; } catch (e) {}
       }
@@ -882,7 +884,8 @@
       // Só mostra a página depois da primeira leitura da planilha,
       // para não piscar a rifa ligada quando ela está desligada.
       atualizar();
-      setInterval(() => { if (!document.hidden) atualizar(); }, 20000);
+      // Com o pop-up aberto a página costuma ficar escondida atrás de outras janelas; a leitura continua mesmo assim.
+      setInterval(() => { if (!document.hidden || popupAberto()) atualizar(); }, 20000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
     }
 
