@@ -95,6 +95,15 @@
     }
     .pix:active { transform: scale(.99); }
     .pix.ok { background: var(--livre); border-color: var(--livre); color: #fff; }
+    .zap {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 48px; padding: 8px 12px; margin-top: 22px;
+      border: 0; border-radius: 12px;
+      background: #25d366; color: #fff;
+      font: inherit; font-weight: 700; font-size: 1.05rem;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .zap:active { transform: scale(.99); }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -152,6 +161,8 @@
       <h2>Prêmio</h2>
       <img src="premio.jpg?v=3" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas" width="1199" height="1312">
     </section>
+
+    <button class="zap" id="zap" type="button">Compartilhar no WhatsApp</button>
   </main>
 
   <script>
@@ -188,6 +199,23 @@
       } else reserva();
     }
     botaoPix.addEventListener('click', copiarPix);
+
+    // Botão do WhatsApp: manda a arte 3:4 com o link da rifa.
+    const LINK_RIFA = 'https://pedromx.com/live/cofa/rifa/';
+    const TEXTO_ZAP = 'Rifa especial: bolsa Anandra em couro legítimo, R$ 15,00 por número. Escolha o seu: ' + LINK_RIFA;
+    let arteZap = null;
+    fetch('compartilhar.jpg?v=1')
+      .then(r => r.ok ? r.blob() : null)
+      .then(b => { if (b) arteZap = new File([b], 'rifa-anandra.jpg', { type: 'image/jpeg' }); })
+      .catch(() => {});
+    document.getElementById('zap').addEventListener('click', () => {
+      const comArte = arteZap && navigator.canShare && navigator.canShare({ files: [arteZap] });
+      if (comArte) {
+        navigator.share({ files: [arteZap], text: TEXTO_ZAP }).catch(() => {});
+      } else {
+        window.location.href = 'https://wa.me/?text=' + encodeURIComponent(TEXTO_ZAP);
+      }
+    });
 
     const TOTAL = 100;
 
