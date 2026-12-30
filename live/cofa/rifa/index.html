@@ -140,8 +140,9 @@
   </main>
 
   <script>
-    // As vendas vêm da planilha "Rifa Anandra" (aba Vendas: Nome | Números).
-    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:csv&headers=1&sheet=Vendas';
+    // As vendas vêm da planilha "Rifa Anandra", aba Vendas, coluna A:
+    // a linha 1 é o número 1, a linha 100 é o número 100, e a célula tem o nome de quem comprou.
+    const PLANILHA = 'https://docs.google.com/spreadsheets/d/1JwZHcFm1hqf6cOw9bBbMAZMAvIQpd5g-dMwM6Lt7ZFQ/gviz/tq?tqx=out:json&headers=0&sheet=Vendas&range=A1:A100';
 
     // Reserva: usada só se a planilha não abrir. Exemplo:
     // { nome: "Alexandre", numeros: [47, 48] },
@@ -149,25 +150,6 @@
     ];
 
     const TOTAL = 100;
-
-    // Lê CSV simples, com campos entre aspas.
-    function lerCSV(texto) {
-      const linhas = [];
-      let linha = [], campo = '', aspas = false;
-      for (let i = 0; i < texto.length; i++) {
-        const c = texto[i];
-        if (aspas) {
-          if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
-          else if (c === '"') aspas = false;
-          else campo += c;
-        } else if (c === '"') aspas = true;
-        else if (c === ',') { linha.push(campo); campo = ''; }
-        else if (c === '\n') { linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
-        else if (c !== '\r') campo += c;
-      }
-      if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
-      return linhas;
-    }
 
     // Junta linhas com o mesmo nome e pega só números de 1 a 100.
     function organizar(lista) {
@@ -229,11 +211,14 @@
         .then(texto => {
           if (texto === ultimo) return;
           ultimo = texto;
-          const linhas = lerCSV(texto).slice(1);
-          const compras = linhas.map(([nome, nums]) => ({
-            nome,
-            numeros: ((nums || '').match(/\d+/g) || []).map(Number)
-          }));
+          // Resposta em JSON do Google: tirar o que vem antes e depois do objeto.
+          const dados = JSON.parse(texto.slice(texto.indexOf('{'), texto.lastIndexOf('}') + 1));
+          const linhas = (dados.table && dados.table.rows) || [];
+          const compras = linhas.map((linha, i) => {
+            const cel = linha && linha.c && linha.c[0];
+            const nome = cel ? String(cel.v == null ? (cel.f || '') : cel.v) : '';
+            return { nome, numeros: [i + 1] };
+          });
           desenhar(organizar(compras));
         })
         .catch(() => {});
