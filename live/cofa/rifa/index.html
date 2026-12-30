@@ -32,22 +32,11 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     main { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
-    header {
-      background: var(--vinho);
-      color: #fff;
+    header.arte img {
+      width: 100%; height: auto; display: block;
+      border-radius: 14px;
       border: 2px solid var(--ouro);
-      border-radius: 18px;
-      padding: 18px 16px;
-      text-align: center;
     }
-    header h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.6rem, 7vw, 2.2rem);
-      letter-spacing: .04em;
-      color: #f3dc9a;
-    }
-    header p { margin: 6px 0 0; font-size: 1.05rem; }
     .resumo {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 8px;
@@ -77,6 +66,8 @@
       user-select: none;
     }
     .num.comprado { background: var(--comprado); }
+    .num.livre { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .num.livre:active { transform: scale(.94); }
     .num { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     /* Celulares pequenos: mais espaço para cada quadrado */
     @media (max-width: 400px) {
@@ -124,11 +115,6 @@
     }
     .compradores b { color: var(--vinho); }
     .vazio { color: #7b6655; font-style: italic; }
-    .premio img {
-      width: 100%; height: auto; display: block;
-      border-radius: 14px;
-      border: 2px solid var(--ouro);
-    }
   </style>
 </head>
 <body>
@@ -138,9 +124,8 @@
     </button>
     <button class="zap" id="zap" type="button">Compartilhar no WhatsApp</button>
 
-    <header>
-      <h1>RIFA ESPECIAL</h1>
-      <p>Bolsa Anandra em couro legítimo · R$ 15,00 por número</p>
+    <header class="arte">
+      <img src="premio.jpg?v=3" alt="Rifa especial: bolsa Anandra em couro legítimo, R$ 15,00 por número" width="1199" height="1312">
     </header>
 
     <div class="resumo">
@@ -158,10 +143,6 @@
       <ul class="compradores" id="compradores"></ul>
     </section>
 
-    <section class="premio">
-      <h2>Prêmio</h2>
-      <img src="premio.jpg?v=3" alt="Prêmio: bolsa Anandra em couro legítimo, com franjas" width="1199" height="1312">
-    </section>
 
   </main>
 
@@ -217,6 +198,13 @@
       }
     });
 
+    // Tocar num número livre abre o WhatsApp do Pedro com a mensagem pronta.
+    const ZAP_VENDAS = '5521996919197';
+    function comprar(n) {
+      window.location.href = 'https://wa.me/' + ZAP_VENDAS + '?text=' +
+        encodeURIComponent('Gostaria de comprar o número ' + n + ' da rifa');
+    }
+
     const TOTAL = 100;
 
     // Junta linhas com o mesmo nome e pega só números de 1 a 100.
@@ -242,9 +230,15 @@
       grade.textContent = '';
       for (let n = 1; n <= TOTAL; n++) {
         const d = document.createElement('div');
-        d.className = 'num' + (dono[n] ? ' comprado' : '');
+        d.className = 'num' + (dono[n] ? ' comprado' : ' livre');
         d.textContent = n;
-        d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre';
+        d.title = dono[n] ? n + ': ' + dono[n] : n + ': livre, toque para comprar';
+        if (!dono[n]) {
+          d.setAttribute('role', 'button');
+          d.tabIndex = 0;
+          d.addEventListener('click', () => comprar(n));
+          d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comprar(n); } });
+        }
         grade.appendChild(d);
       }
 
