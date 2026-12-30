@@ -473,6 +473,12 @@
         ranking.forEach((c, i) => lista.appendChild(item(c, i < 3 ? i + 1 : 0)));
         const maiores = ranking.filter(c => c.numeros.length === lider.numeros.length).map(c => c.nome);
         const ag = el('vencedor-agradece');
+        // Se quem ganhou também é quem mais comprou, o agradecimento vai para todos.
+        if (dono[sorteado] && maiores.includes(dono[sorteado])) {
+          ag.textContent = 'Um agradecimento especial a todos que participaram';
+          ag.hidden = false;
+          return;
+        }
         ag.textContent = 'Um agradecimento especial a: ';
         maiores.forEach((nome, i) => {
           if (i > 0) ag.append(i === maiores.length - 1 ? ' e ' : ', ');
