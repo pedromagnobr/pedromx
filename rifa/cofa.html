@@ -127,6 +127,7 @@
        e o da direita ganham o mesmo espaço da bolinha, ficando simétricos em volta do texto. */
     .opcoes .tema { grid-column: 1; justify-self: end; margin-right: calc(var(--bola) + var(--vao)); }
     .opcoes .vivo { grid-column: 2; }
+    .flutuar:disabled { opacity: .35; cursor: default; pointer-events: none; }
     .opcoes .flutuar { grid-column: 3; justify-self: start; margin-left: calc(var(--bola) + var(--vao)); }
     .tema, .flutuar {
       width: 36px; height: 36px; padding: 0; display: grid; place-items: center;
@@ -135,8 +136,8 @@
     }
     .tema svg, .flutuar svg { width: 18px; height: 18px; }
     .tema:focus-visible, .flutuar:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
-    .resumo { --bola: 11px; --vao: 7px; }
-    .vivo { position: relative; display: inline-flex; align-items: center; font-weight: 700; font-size: .9rem; color: var(--livre); }
+    .resumo { --bola: 16px; --vao: 10px; }
+    .vivo { position: relative; display: inline-flex; align-items: center; font-weight: 700; font-size: 1.35rem; color: var(--livre); }
     .vivo i {
       position: absolute; right: calc(100% + var(--vao)); top: 50%; margin-top: calc(var(--bola) / -2);
       width: var(--bola); height: var(--bola); border-radius: 50%; background: var(--livre); display: block; animation: pular .9s ease-in-out infinite;
@@ -153,7 +154,7 @@
       .resumo { font-size: .82rem; gap: 6px; }
       .legenda { flex-direction: column; gap: 4px; }
       .opcoes { gap: 6px; }
-      .vivo { font-size: .8rem; }
+      .vivo { font-size: 1.2rem; }
       .resumo .contagem { white-space: normal; max-width: 5.5em; }
     }
     @media (max-width: 480px) {
@@ -161,8 +162,8 @@
       .opcoes { gap: 4px; }
       .tema, .flutuar { width: 30px; height: 30px; }
       .tema svg, .flutuar svg { width: 15px; height: 15px; }
-      .vivo { font-size: .75rem; }
-      .resumo { --bola: 9px; --vao: 5px; }
+      .vivo { font-size: 1.125rem; }
+      .resumo { --bola: 13px; --vao: 8px; }
       .legenda i { width: 12px; height: 12px; }
     }
     .grade {
@@ -330,7 +331,7 @@
         <div class="opcoes" id="opcoes">
           <button class="tema" id="tema" type="button" aria-label="Mudar para o modo escuro"></button>
           <span class="vivo" id="vivo"><i></i><span id="vivo-texto">Em andamento</span></span>
-          <button class="flutuar" id="abrir" type="button" aria-label="Abrir pop-up" title="Abrir pop-up" hidden>
+          <button class="flutuar" id="abrir" type="button" aria-label="Abrir pop-up" title="Abrir pop-up">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>
           </button>
         </div>
@@ -717,7 +718,12 @@
     let janelaDoc = null, video = null, tela = null, paginaLista = 0, desenhoTimer = null, confetes = [];
     const temDoc = 'documentPictureInPicture' in window;
     const temVideo = !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
-    el('abrir').hidden = !temDoc && !temVideo;
+    // Sem pop-up no aparelho (ex.: TV), o botão aparece apagado e não clica.
+    if (!temDoc && !temVideo) {
+      el('abrir').disabled = true;
+      el('abrir').title = 'Pop-up indisponível neste aparelho';
+      el('abrir').setAttribute('aria-label', 'Pop-up indisponível neste aparelho');
+    }
     el('abrir').addEventListener('click', abrirPopup);
 
     // Agradecimento a quem mais comprou (todos, se houver empate), igual ao da página.
