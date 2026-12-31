@@ -167,21 +167,17 @@
       .resumo { --bola: 13px; --vao: 8px; }
       .legenda i { width: 12px; height: 12px; }
     }
+    /* Celular estreito: o status vai para uma linha só dele, no centro, e a legenda
+       e a contagem ficam na linha de baixo, para nada encostar. */
     @media (max-width: 420px) {
-      .resumo { font-size: .68rem; gap: 4px; --bola: 10px; --vao: 6px; }
-      .vivo { font-size: 1rem; }
-      .opcoes { gap: 2px; }
-      .tema, .flutuar { width: 28px; height: 28px; }
-      .tema svg, .flutuar svg { width: 14px; height: 14px; }
-      .legenda span { gap: 4px; }
-      .legenda i { width: 10px; height: 10px; }
-    }
-    @media (max-width: 380px) {
-      .resumo { font-size: .62rem; gap: 3px; --bola: 9px; --vao: 5px; }
-      .vivo { font-size: .92rem; }
-      .tema, .flutuar { width: 26px; height: 26px; }
-      .tema svg, .flutuar svg { width: 13px; height: 13px; }
-      .legenda i { width: 9px; height: 9px; }
+      .resumo {
+        grid-template-columns: 1fr 1fr; grid-template-areas: "op op" "leg cnt";
+        row-gap: 8px; font-size: .78rem; --bola: 13px; --vao: 8px;
+      }
+      .opcoes { grid-area: op; justify-self: center; gap: 4px; }
+      .vivo { font-size: 1.2rem; }
+      .legenda { grid-area: leg; flex-direction: row; gap: 10px; }
+      .resumo .contagem { grid-area: cnt; max-width: none; white-space: nowrap; }
     }
     .grade {
       display: grid;
