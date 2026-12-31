@@ -103,6 +103,12 @@
     }
     @keyframes girar { to { transform: rotate(360deg); } }
     .carregando[hidden] { display: none; }
+    .credito .criar {
+      display: flex; align-items: center; justify-content: center;
+      width: fit-content; min-height: 44px; margin: 0 auto 12px; padding: 6px 20px;
+      border: 2px solid var(--ouro); border-radius: 12px;
+      color: var(--titulo); font-size: 1rem; font-weight: 700; text-decoration: none;
+    }
     .triste { display: block; width: 6rem; height: 6rem; margin: 0 auto 12px; }
     .cartaz.topo { margin: 0 0 14px; }
     .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
@@ -369,7 +375,7 @@
       <img class="triste" src="cofa/emoji/triste.png" alt="" width="96" height="96">
       <strong>Nenhuma rifa no momento</strong>
     </div>
-    <footer class="credito" id="credito" hidden><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
+    <footer class="credito" id="credito" hidden><a class="criar" href="/rifa">Crie sua própria rifa</a><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
   </main>
   <div id="festa" aria-hidden="true"></div>
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
