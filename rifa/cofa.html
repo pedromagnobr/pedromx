@@ -124,10 +124,10 @@
     /* "Em andamento" fica sempre no centro: os botões ficam em colunas iguais dos dois lados. */
     .opcoes { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
     /* A bolinha fica fora do centro: o texto é que fica no meio, e o botão da esquerda
-       ganha a largura da bolinha a mais, para ficar à mesma distância que o da direita. */
+       e o da direita ganham o mesmo espaço da bolinha, ficando simétricos em volta do texto. */
     .opcoes .tema { grid-column: 1; justify-self: end; margin-right: calc(var(--bola) + var(--vao)); }
     .opcoes .vivo { grid-column: 2; }
-    .opcoes .flutuar { grid-column: 3; justify-self: start; }
+    .opcoes .flutuar { grid-column: 3; justify-self: start; margin-left: calc(var(--bola) + var(--vao)); }
     .tema, .flutuar {
       width: 36px; height: 36px; padding: 0; display: grid; place-items: center;
       border-radius: 50%; border: 2px solid var(--ouro);
