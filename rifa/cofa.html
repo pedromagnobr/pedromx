@@ -123,7 +123,9 @@
     .resumo > * { white-space: nowrap; flex-shrink: 0; }
     /* "Em andamento" fica sempre no centro: os botões ficam em colunas iguais dos dois lados. */
     .opcoes { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
-    .opcoes .tema { grid-column: 1; justify-self: end; }
+    /* A bolinha fica fora do centro: o texto é que fica no meio, e o botão da esquerda
+       ganha a largura da bolinha a mais, para ficar à mesma distância que o da direita. */
+    .opcoes .tema { grid-column: 1; justify-self: end; margin-right: calc(var(--bola) + var(--vao)); }
     .opcoes .vivo { grid-column: 2; }
     .opcoes .flutuar { grid-column: 3; justify-self: start; }
     .tema, .flutuar {
@@ -133,8 +135,12 @@
     }
     .tema svg, .flutuar svg { width: 18px; height: 18px; }
     .tema:focus-visible, .flutuar:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
-    .vivo { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .9rem; color: var(--livre); }
-    .vivo i { width: 11px; height: 11px; border-radius: 50%; background: var(--livre); display: inline-block; animation: pular .9s ease-in-out infinite; }
+    .resumo { --bola: 11px; --vao: 7px; }
+    .vivo { position: relative; display: inline-flex; align-items: center; font-weight: 700; font-size: .9rem; color: var(--livre); }
+    .vivo i {
+      position: absolute; right: calc(100% + var(--vao)); top: 50%; margin-top: calc(var(--bola) / -2);
+      width: var(--bola); height: var(--bola); border-radius: 50%; background: var(--livre); display: block; animation: pular .9s ease-in-out infinite;
+    }
     .vivo.espera { color: var(--espera); }
     .vivo.espera i { background: var(--espera); }
     .vivo.fim { color: var(--comprado); }
@@ -155,8 +161,8 @@
       .opcoes { gap: 4px; }
       .tema, .flutuar { width: 30px; height: 30px; }
       .tema svg, .flutuar svg { width: 15px; height: 15px; }
-      .vivo { font-size: .75rem; gap: 5px; }
-      .vivo i { width: 9px; height: 9px; }
+      .vivo { font-size: .75rem; }
+      .resumo { --bola: 9px; --vao: 5px; }
       .legenda i { width: 12px; height: 12px; }
     }
     .grade {
