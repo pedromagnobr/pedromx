@@ -9,7 +9,16 @@
        Em /rifa/..., ele fica igual à página da rifa desligada; no resto do site, avisa que a página não existe. -->
   <script>
     const ehRifa = /^\/rifa\//i.test(location.pathname);
-    if (ehRifa) document.title = 'Rifa';
+    if (ehRifa) {
+      // Título: "Rifa" + o nome do endereço, com a primeira letra maiúscula. Ícone: a estrelinha das rifas.
+      let nome = location.pathname.split('/')[2] || '';
+      try { nome = decodeURIComponent(nome); } catch (e) {}
+      nome = nome.replace(/\.html$/i, '').replace(/^rifa-+(?=.)/i, '').replace(/-+/g, ' ').trim();
+      document.title = ('Rifa ' + nome.charAt(0).toLocaleUpperCase('pt-BR') + nome.slice(1)).trim();
+      const icone = document.createElement('link');
+      icone.rel = 'icon'; icone.href = '/rifa/cofa/favicon.ico?v=3';
+      document.head.appendChild(icone);
+    }
     // Mesmo modo claro/escuro escolhido na página da rifa.
     try {
       const m = document.cookie.match(/(?:^|; )rifa_tema=(claro|escuro)/);

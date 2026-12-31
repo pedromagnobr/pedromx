@@ -50,6 +50,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 .nums button[aria-pressed=true]{background:#7a1526;box-shadow:0 0 0 2px var(--gold)}
 .mini{min-height:44px;padding:4px 14px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--title);font:inherit;font-weight:650;cursor:pointer}
 .fone{max-width:430px;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#f6ebdc;color:#3b2418}
+.aba{display:flex;justify-content:center;align-items:center;gap:8px;background:#e6d6c1;padding:9px 16px 0;font-weight:700}.aba span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .url{background:#e6d6c1;padding:9px 16px;font-size:14px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg{padding:14px 10px 18px}.pg .b{min-height:44px;margin-bottom:8px;background:#7a1526}.pg .b.zap{background:#187a3e;border-color:#187a3e;margin-bottom:12px}
 .pg canvas{border:2px solid #c9a24a}
@@ -73,8 +74,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 <div class="f"><label class="t" for="email">E-mail da sua conta Google</label><input id="email" type="email" inputmode="email" placeholder="nome@gmail.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"><p class="h">A resposta do pedido chega por aqui, e é esta conta que vai controlar a rifa. O e-mail não aparece na página.</p><p class="e" id="email-e" hidden></p></div>
 </section>
 <section><h2>A rifa</h2>
-<div class="f"><label class="t" for="titulo">Nome da rifa</label><input id="titulo" maxlength="40" placeholder="Rifa da Casa" autocomplete="off"><p class="e" id="titulo-e" hidden></p></div>
-<div class="f"><label class="t" for="tenancy">Endereço da página</label><div class="addr"><label for="tenancy">pedromx.com/rifa/</label><input id="tenancy" maxlength="30" placeholder="nome" autocapitalize="none" autocomplete="off" spellcheck="false"></div><p class="h">Letras minúsculas, números e hífen.</p><p class="e" id="tenancy-e" hidden></p></div>
+<div class="f"><label class="t" for="tenancy">Endereço da página</label><div class="addr"><label for="tenancy">pedromx.com/rifa/</label><input id="tenancy" maxlength="30" placeholder="nome" autocapitalize="none" autocomplete="off" spellcheck="false"></div><p class="h">Letras minúsculas, números e hífen. O título da página será “Rifa” mais este nome.</p><p class="e" id="tenancy-e" hidden></p></div>
 <div class="f"><label class="t" for="mensagem">Mensagem ao compartilhar</label><textarea id="mensagem" maxlength="300" placeholder="Participe da nossa rifa! Escolha seu número da sorte:"></textarea><p class="h">O link da rifa entra sozinho no fim, junto com a imagem escolhida abaixo.</p><p class="e" id="mensagem-e" hidden></p></div>
 <div class="f"><label class="t" for="whatsapp">WhatsApp que recebe os pedidos</label><input id="whatsapp" type="tel" inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel-national"><p class="e" id="whatsapp-e" hidden></p></div>
 <div class="f"><label class="t" for="compra">Mensagem de quem escolhe um número</label><textarea id="compra" maxlength="200">Gostaria de comprar o número *{número}* da rifa</textarea><p class="h">O {número} vira o número escolhido. Entre asteriscos, o texto fica em negrito.</p><p class="e" id="compra-e" hidden></p><button class="mini" id="inserir" type="button">Inserir {número}</button></div>
@@ -101,7 +101,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 <p class="h" id="amostra">Imagem, chave e texto de exemplo até você preencher.</p>
 </div>
 <div><section><h2>Como fica a página da rifa</h2>
-<div class="fone"><div class="url" id="pg-url"></div><div class="pg">
+<div class="fone"><div class="aba"><img src="/rifa/cofa/icone-32.png?v=3" alt="" width="18" height="18"><span id="pg-aba"></span></div><div class="url" id="pg-url"></div><div class="pg">
 <button class="b" id="botao" type="button"></button><button class="b zap" id="pg-zap" type="button">Compartilhar no WhatsApp</button>
 <canvas id="pg-arte" width="1080" height="1080" role="img" aria-label="Imagem da rifa"></canvas>
 <div class="st"><span><i></i>Livre<i class="v"></i>Comprado</span><b id="pg-n"></b></div>
@@ -219,11 +219,13 @@ function zap(el,t){
   el.textContent='';const re=/\*([^*\n]+)\*|_([^_\n]+)_|~([^~\n]+)~|(https:\/\/\S+)/g;let i=0,m;
   while(m=re.exec(t)){el.append(t.slice(i,m.index));const k=m[1]?'b':m[2]?'i':m[3]?'s':'a',n=document.createElement(k);n.textContent=m[1]||m[2]||m[3]||m[4];el.append(n);i=re.lastIndex}
   el.append(t.slice(i))}
+// Título da página: "Rifa" + o nome do endereço, com a primeira letra maiúscula.
+function tituloDe(t){const n=t.replace(/^rifa-+(?=.)/,'').replace(/-+/g,' ');return'Rifa '+n.charAt(0).toUpperCase()+n.slice(1)}
 function mensagens(){
   const t=$('tenancy').value.replace(/^-+|-+$/g,'')||'nome';
   zap($('z-share'),(limpo($('mensagem').value)||$('mensagem').placeholder)+' https://pedromx.com/rifa/'+t);
   zap($('z-compra'),limpo($('compra').value).replace(TOKEN,num)||' ');
-  zap($('pg-msg'),limpo($('compra').value).replace(TOKEN,tocado)||' ');$('pg-url').textContent='pedromx.com/rifa/'+t;
+  zap($('pg-msg'),limpo($('compra').value).replace(TOKEN,tocado)||' ');$('pg-aba').textContent=tituloDe(t);$('pg-url').textContent='pedromx.com/rifa/'+t;
   document.querySelectorAll('#cem button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===tocado));
   const h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});document.querySelectorAll('.msg time').forEach(e=>e.textContent=h);
   document.querySelectorAll('#nums button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===num))}
@@ -240,7 +242,6 @@ $('botao').onclick=()=>{$('botao').textContent='Pix copiado!';setTimeout(pintar,
 $('inserir').onclick=()=>{const c=$('compra');c.focus();c.setRangeText('{número}',c.selectionStart,c.selectionEnd,'end');c.dispatchEvent(new Event('input',{bubbles:true}))};
 const REGRAS={
   email:()=>mail.test($('email').value.trim())?'':'Informe o e-mail completo da sua conta Google.',
-  titulo:()=>limpo($('titulo').value)?'':'Dê um nome para a rifa.',
   tenancy:()=>{const v=$('tenancy').value.replace(/^-+|-+$/g,'');return v.length<3?'Use pelo menos 3 letras ou números.':OCUPADOS.includes(v)?'Este endereço já está em uso. Escolha outro.':''},
   mensagem:()=>limpo($('mensagem').value)?'':'Escreva a mensagem que vai junto com a imagem.',
   compra:()=>$('compra').value.search(TOKEN)>=0?'':'Deixe o {número} no texto, para você saber qual foi escolhido.',
@@ -277,7 +278,7 @@ $('form').addEventListener('submit',e=>{
   if(ruim.length){$(ruim[0]).focus();$(ruim[0]+'-e').scrollIntoView({block:'center'});return}
   const p=ler($('tipo').value,$('chave').value),t=$('tenancy').value.replace(/^-+|-+$/g,''),z=nac($('whatsapp').value);
   prot=prot||protocolo();pintar();
-  ini=['; Protocolo '+prot+' · pedromx.com/rifa/'+t,'[rifa]','titulo = '+limpo($('titulo').value),'whatsapp = 55'+z,'pix = '+p.copia,'pix_tipo = '+p.tipo,'pix_mostrar = '+mostrar(p,ver()),'compartilhar = '+limpo($('mensagem').value),'comprar = '+limpo($('compra').value).replace(TOKEN,'{numero}'),'planilha = ',''].join('\n');
+  ini=['; Protocolo '+prot+' · pedromx.com/rifa/'+t,'[rifa]','titulo = '+tituloDe(t),'whatsapp = 55'+z,'pix = '+p.copia,'pix_tipo = '+p.tipo,'pix_mostrar = '+mostrar(p,ver()),'compartilhar = '+limpo($('mensagem').value),'comprar = '+limpo($('compra').value).replace(TOKEN,'{numero}'),'planilha = ',''].join('\n');
   $('prot').textContent=prot;$('fim-t').textContent='Este é um protocolo de exemplo. O pedido de pedromx.com/rifa/'+t+' ainda não foi enviado, porque a página está em testes.';
   $('tela').hidden=true;$('fim').hidden=false;$('aviso').textContent='';scrollTo(0,0);$('fim').focus()});
 $('novo').onclick=()=>{$('fim').hidden=true;$('tela').hidden=false;scrollTo(0,0)};
