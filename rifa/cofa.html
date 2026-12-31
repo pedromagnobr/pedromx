@@ -198,6 +198,21 @@
       z-index: 60; max-width: 92vw; text-align: center;
     }
     .aviso.ver { opacity: 1; }
+    /* Agradecimento que sobe na tela quando alguém compra com a página aberta. */
+    .obrigado {
+      position: fixed; left: 50%; bottom: 90px; z-index: 70;
+      background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
+      padding: 12px 20px; border-radius: 16px; font-size: 1.05rem; text-align: center;
+      max-width: 90vw; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+      animation: subir 3.6s ease-out forwards;
+    }
+    .obrigado b { color: var(--ouro); }
+    @keyframes subir {
+      0% { transform: translate(-50%, 40px); opacity: 0; }
+      12% { transform: translate(-50%, 0); opacity: 1; }
+      75% { transform: translate(-50%, -40px); opacity: 1; }
+      100% { transform: translate(-50%, -90px); opacity: 0; }
+    }
     section { margin-top: 26px; }
     h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -268,6 +283,8 @@
     @media (prefers-reduced-motion: reduce) {
       #festa { display: none; }
       .vivo i, .pontos i, .num.agora { animation: none; }
+      .obrigado { animation: aparecer 3.6s linear forwards; }
+      @keyframes aparecer { 0%, 100% { opacity: 0; transform: translateX(-50%); } 10%, 85% { opacity: 1; transform: translateX(-50%); } }
     }
   </style>
 </head>
@@ -475,6 +492,32 @@
       }
     }
 
+    // Fila de agradecimentos: um de cada vez, subindo na tela.
+    const filaObrigado = [];
+    let mostrandoObrigado = false;
+    function agradecer(nome) {
+      filaObrigado.push(nome);
+      if (!mostrandoObrigado) proximoObrigado();
+    }
+    function proximoObrigado() {
+      const nome = filaObrigado.shift();
+      if (!nome) { mostrandoObrigado = false; return; }
+      mostrandoObrigado = true;
+      const d = document.createElement('div');
+      d.className = 'obrigado';
+      d.setAttribute('role', 'status');
+      const b = document.createElement('b');
+      b.textContent = nome;
+      const fe = document.createElement('img');
+      fe.className = 'emoji'; fe.src = EMOJI_FESTA[0]; fe.alt = '';
+      d.append('Obrigado, ', b, ', por participar! ', fe);
+      let feito = false;
+      const fim = () => { if (feito) return; feito = true; d.remove(); proximoObrigado(); };
+      d.addEventListener('animationend', fim);
+      setTimeout(fim, 4200);
+      document.body.appendChild(d);
+    }
+
     let desenhado = false;
     let atual = { estado: 'ligado', sorteado: 0, dono: {}, todos: [], ranking: [], estrela: null };
     let donosAntes = null; // para piscar os números vendidos desde a última leitura
@@ -521,6 +564,10 @@
       }
       const novos = donosAntes ? Object.keys(dono).filter(n => !donosAntes[n]).map(Number) : [];
       donosAntes = dono;
+      // Quem comprou enquanto a página estava aberta ganha um "obrigado" na tela.
+      if (rodando && novos.length) {
+        [...new Set(novos.map(n => dono[n]))].forEach(agradecer);
+      }
 
       if (estado === 'sorteado') {
         el('vencedor-numero').textContent = sorteado;
