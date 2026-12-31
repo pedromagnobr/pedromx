@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rifa da Casa</title>
+  <meta name="description" content="Escolha seu número da sorte.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7a1526">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rifa da Casa">
+  <meta property="og:description" content="Escolha seu número da sorte.">
+  <meta property="og:url" content="https://pedromx.com/rifa/cofa">
+  <meta property="og:image" content="https://pedromx.com/rifa/cofa/rifa.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="cofa/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="cofa/icone-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="cofa/icone-192.png?v=3">
+  <link rel="apple-touch-icon" href="cofa/apple-touch-icon.png?v=3">
+  <script>
+    // Modo claro/escuro: o claro é o padrão; a escolha fica num cookie por 1 ano.
+    try {
+      const m = document.cookie.match(/(?:^|; )rifa_tema=(claro|escuro)/);
+      document.documentElement.dataset.tema = m ? m[1] : 'claro';
+    } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  </script>
+  <style>
+    :root {
+      --fundo: #f6ebdc;
+      --cartao: #fffaf3;
+      --vinho: #7a1526;
+      --ouro: #c9a24a;
+      --texto: #3b2418;
+      --livre: #2e9e5b;
+      --comprado: #d7263d;
+      --titulo: #7a1526;
+      --apagado: #7b6655;
+      --credito: #9a8573;
+      --espera: #c08a00;
+      color-scheme: light;
+    }
+    :root[data-tema=escuro] {
+      --fundo: #1b1012;
+      --cartao: #2a1a1d;
+      --vinho: #8f1c30;
+      --texto: #f1e4d4;
+      --livre: #2f9a5a;
+      --comprado: #d23045;
+      --titulo: #f3dc9a;
+      --apagado: #b9a594;
+      --credito: #a8927f;
+      --espera: #f2c14e;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: background .3s, color .3s;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
+    header.arte img {
+      width: 100%; height: auto; display: block;
+      border-radius: 14px;
+      border: 2px solid var(--ouro);
+    }
+    .botao {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; min-height: 44px; padding: 6px 12px;
+      border-radius: 12px; color: #fff;
+      font: inherit; font-weight: 700; font-size: 1.05rem;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .botao:active { transform: scale(.99); }
+    .pix {
+      margin: 0 0 8px;
+      border: 2px solid var(--ouro);
+      background: var(--vinho);
+      box-shadow: 0 2px 8px rgba(122, 21, 38, .25);
+    }
+    .pix.ok { background: var(--livre); border-color: var(--livre); }
+    .zap { margin: 0 0 14px; border: 0; background: #25d366; }
+    .icone { width: 20px; height: 20px; flex: none; }
+    .cartaz {
+      margin: 18px 0 0; padding: 18px 16px; text-align: center;
+      background: var(--vinho); color: #fff;
+      border: 2px solid var(--ouro); border-radius: 14px;
+    }
+    .cartaz p { margin: 0; font-size: 1.05rem; }
+    .cartaz strong {
+      display: block; margin: 4px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 7vw, 2rem); color: #f3dc9a;
+    }
+    .fechado { margin-top: 20vh; }
+    .carregando {
+      width: 44px; height: 44px; margin: 35vh auto 0;
+      border: 4px solid rgba(201, 162, 74, .3); border-top-color: var(--ouro);
+      border-radius: 50%; animation: girar .8s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    .carregando[hidden] { display: none; }
+    .triste { display: block; width: 6rem; height: 6rem; margin: 0 auto 12px; }
+    .cartaz.topo { margin: 0 0 14px; }
+    .cartaz .agradece { margin-top: 8px; font-size: .9rem; opacity: .9; }
+    /* Tela de vencedor da página: número 3x, parabéns 2x, "Número sorteado" 1,5x. */
+    #vencedor > p:first-child { font-size: 1.575rem; }
+    #vencedor-numero { font-size: clamp(4.5rem, 21vw, 6rem); line-height: 1; margin: 8px 0; }
+    #vencedor-nome { font-size: 2.1rem; line-height: 1.2; }
+    .resumo {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+      gap: 8px;
+      margin: 18px 2px 10px; font-size: .95rem;
+    }
+    .legenda { display: flex; flex-direction: column; gap: 4px; }
+    .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+    .legenda i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+    .contagem { font-weight: 700; color: var(--titulo); text-align: end; justify-self: end; }
+    .resumo .contagem { white-space: normal; max-width: 6em; }
+    .resumo .legenda { justify-self: start; }
+    .resumo > * { white-space: nowrap; flex-shrink: 0; }
+    /* "Em andamento" fica sempre no centro: os botões ficam em colunas iguais dos dois lados. */
+    .opcoes { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+    /* A bolinha fica fora do centro: o texto é que fica no meio, e o botão da esquerda
+       e o da direita ganham o mesmo espaço da bolinha, ficando simétricos em volta do texto. */
+    .opcoes .tema { grid-column: 1; justify-self: end; margin-right: calc(var(--bola) + var(--vao)); }
+    .opcoes .vivo { grid-column: 2; }
+    .flutuar:disabled { opacity: .35; cursor: default; pointer-events: none; }
+    .opcoes .flutuar { grid-column: 3; justify-self: start; margin-left: calc(var(--bola) + var(--vao)); }
+    .tema, .flutuar {
+      width: 36px; height: 36px; padding: 0; display: grid; place-items: center;
+      border-radius: 50%; border: 2px solid var(--ouro);
+      background: var(--cartao); color: var(--titulo); cursor: pointer;
+    }
+    .tema svg, .flutuar svg { width: 18px; height: 18px; }
+    .tema:focus-visible, .flutuar:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+    .resumo { --bola: 16px; --vao: 10px; }
+    .vivo { position: relative; display: inline-flex; align-items: center; font-weight: 700; font-size: 1.35rem; color: var(--livre); }
+    .vivo i {
+      position: absolute; right: calc(100% + var(--vao)); top: 50%; margin-top: calc(var(--bola) / -2);
+      width: var(--bola); height: var(--bola); border-radius: 50%; background: var(--livre); display: block; animation: pular .9s ease-in-out infinite;
+    }
+    .vivo.espera { color: var(--espera); }
+    .vivo.espera i { background: var(--espera); }
+    .vivo.fim { color: var(--comprado); }
+    .vivo.fim i { background: var(--comprado); animation: none; }
+    @keyframes pular { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-6px); } }
+    .resumo.fim { display: flex; justify-content: center; }
+    .resumo.fim .legenda, .resumo.fim .contagem { display: none; }
+    .resumo.fim .opcoes { flex: none; }
+    @media (max-width: 560px) {
+      .resumo { font-size: .82rem; gap: 6px; }
+      .legenda { flex-direction: column; gap: 4px; }
+      .opcoes { gap: 6px; }
+      .vivo { font-size: 1.2rem; }
+      .resumo .contagem { white-space: normal; max-width: 5.5em; }
+    }
+    @media (max-width: 480px) {
+      .resumo { font-size: .75rem; }
+      .opcoes { gap: 4px; }
+      .tema, .flutuar { width: 30px; height: 30px; }
+      .tema svg, .flutuar svg { width: 15px; height: 15px; }
+      .vivo { font-size: 1.125rem; }
+      .resumo { --bola: 13px; --vao: 8px; }
+      .legenda i { width: 12px; height: 12px; }
+    }
+    /* Celular estreito: o status vai para uma linha só dele, no centro, e a legenda
+       e a contagem ficam na linha de baixo, para nada encostar. */
+    @media (max-width: 420px) {
+      .resumo {
+        grid-template-columns: 1fr 1fr; grid-template-areas: "op op" "leg cnt";
+        row-gap: 8px; font-size: .78rem; --bola: 13px; --vao: 8px;
+      }
+      .opcoes { grid-area: op; justify-self: center; gap: 4px; }
+      .vivo { font-size: 1.2rem; }
+      .legenda { grid-area: leg; flex-direction: row; gap: 10px; }
+      .resumo .contagem { grid-area: cnt; max-width: none; white-space: nowrap; }
+    }
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      background: var(--cartao);
+      border: 2px solid var(--ouro);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .num {
+      aspect-ratio: 1;
+      display: grid; place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(.8rem, 3.6vw, 1.05rem);
+      letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+      background: var(--livre);
+      user-select: none;
+    }
+    .num.comprado { background: var(--comprado); }
+    .num.agora { animation: pulso 1.2s ease-out 2; }
+    @keyframes pulso { 50% { transform: scale(1.18); box-shadow: 0 0 0 4px var(--ouro); } }
+    .num.sorteado { background: var(--ouro); color: var(--vinho); outline: 3px solid var(--vinho); }
+    .num.toque { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .num.toque:active { transform: scale(.94); }
+    @media (max-width: 400px) {
+      main { padding: 14px 8px 32px; }
+      .grade { gap: 3px; padding: 5px; }
+      .num { border-radius: 5px; }
+    }
+    .aviso {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+      z-index: 60; max-width: 92vw; text-align: center;
+    }
+    .aviso.ver { opacity: 1; }
+    /* Agradecimento que sobe na tela quando alguém compra com a página aberta. */
+    .obrigado {
+      position: fixed; left: 50%; bottom: 90px; z-index: 70;
+      background: var(--vinho); color: #fff; border: 2px solid var(--ouro);
+      padding: 12px 20px; border-radius: 16px; font-size: 1.05rem; text-align: center;
+      max-width: 90vw; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+      animation: subir 3.6s ease-out forwards;
+    }
+    .obrigado b { color: var(--ouro); }
+    @keyframes subir {
+      0% { transform: translate(-50%, 40px); opacity: 0; }
+      12% { transform: translate(-50%, 0); opacity: 1; }
+      75% { transform: translate(-50%, -40px); opacity: 1; }
+      100% { transform: translate(-50%, -90px); opacity: 0; }
+    }
+    section { margin-top: 26px; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--titulo);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      border-bottom: 2px solid var(--ouro);
+      padding-bottom: 6px;
+    }
+    h2 small {
+      display: block;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: .8rem;
+      font-weight: 400;
+      color: var(--apagado);
+      margin-top: 2px;
+    }
+    .compradores { list-style: none; margin: 0; padding: 0; }
+    .compradores li {
+      background: var(--cartao);
+      border-left: 5px solid var(--comprado);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .compradores b { color: var(--titulo); }
+    .top3 { margin-bottom: 18px; }
+    .top3 li { border-left-color: var(--ouro); }
+    .compradores li.destaque { border-left-color: var(--ouro); }
+    .pos { display: inline-block; min-width: 2em; margin-right: .5em; font-weight: 700; color: var(--ouro); }
+    .vazio { color: var(--apagado); font-style: italic; }
+    .credito {
+      margin: 32px 0 0; text-align: center;
+      font-size: .8rem; color: var(--credito);
+    }
+    .credito a { color: inherit; text-decoration: none; }
+    .credito a:hover { text-decoration: underline; }
+    #festa { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+    #festa img { position: absolute; top: -3rem; width: 1.6rem; height: auto; will-change: transform; animation: cair linear forwards; }
+    .emoji { height: 1.1em; width: auto; vertical-align: -.2em; }
+    @keyframes cair {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate3d(var(--deriva), 110vh, 0) rotate(var(--giro)); opacity: 0; }
+    }
+    /* Pop-up (janela flutuante) */
+    .pip { padding: 8px 10px 14px; }
+    .pip .resumo { display: grid; grid-template-columns: 1fr auto 1fr; margin: 2px 0 8px; font-size: .82rem; }
+    .pip .legenda { gap: 10px; flex-direction: row; }
+    .pip .legenda i { width: 12px; height: 12px; }
+    .pip .contagem { justify-self: end; white-space: nowrap; max-width: none; }
+    .pip .grade { gap: 3px; padding: 5px; border-radius: 10px; }
+    .pip .num { border-radius: 5px; font-size: clamp(.6rem, 3.2vw, .95rem); }
+    .pip .cartaz { margin: 0 0 8px; padding: 12px 10px; }
+    .pip .cartaz strong { font-size: 1.8rem; }
+    .pip .fechado { margin-top: 30%; }
+    .pip .credito { margin: 18px 0 4px; }
+    .pontos { display: inline-flex; gap: 4px; padding: 6px 0; }
+    .pontos i { width: 7px; height: 7px; border-radius: 50%; background: var(--livre); animation: pular .9s ease-in-out infinite; }
+    .pontos i:nth-child(2) { animation-delay: .15s; }
+    .pontos i:nth-child(3) { animation-delay: .3s; }
+    .colada { margin-top: 12px; border-top: 2px solid var(--ouro); padding-top: 10px; }
+    .colada li { margin: 0; border-radius: 0; padding: 6px 9px; font-size: .88rem; border-bottom: 1px solid var(--fundo); }
+    .colada li:first-child { border-radius: 8px 8px 0 0; }
+    .colada li:last-child { border-radius: 0 0 8px 8px; border-bottom: 0; }
+    .colada li:only-child { border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      #festa { display: none; }
+      .vivo i, .pontos i, .num.agora { animation: none; }
+      .obrigado { animation: aparecer 3.6s linear forwards; }
+      @keyframes aparecer { 0%, 100% { opacity: 0; transform: translateX(-50%); } 10%, 85% { opacity: 1; transform: translateX(-50%); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="carregando" id="carregando" aria-label="Carregando a rifa"></div>
+    <div id="rifa" hidden>
+      <button class="botao pix" id="pix" type="button" hidden>
+        <span id="pix-copiar">Copiar</span>
+        <img class="icone" src="https://cdn.simpleicons.org/pix/ffffff" alt="" width="20" height="20">
+        <span id="pix-texto"></span>
+      </button>
+      <button class="botao zap" id="zap" type="button" hidden>
+        <span>Compartilhar no</span>
+        <img class="icone" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="20" height="20">
+        <span>WhatsApp</span>
+      </button>
+
+      <div class="cartaz topo" id="vencedor" hidden>
+        <p>Número sorteado</p>
+        <strong id="vencedor-numero"></strong>
+        <p id="vencedor-nome"></p>
+        <p class="agradece" id="vencedor-agradece" hidden></p>
+      </div>
+
+      <header class="arte">
+        <img src="cofa/rifa.png?v=2" alt="Arte da rifa">
+      </header>
+
+
+      <div id="tabela">
+      <div class="resumo" id="resumo">
+        <div class="legenda">
+          <span><i style="background:var(--livre)"></i>Livre</span>
+          <span><i style="background:var(--comprado)"></i>Comprado</span>
+        </div>
+        <div class="opcoes" id="opcoes">
+          <button class="tema" id="tema" type="button" aria-label="Mudar para o modo escuro"></button>
+          <span class="vivo" id="vivo"><i></i><span id="vivo-texto">Em andamento</span></span>
+          <button class="flutuar" id="abrir" type="button" aria-label="Abrir pop-up" title="Abrir pop-up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="contagem" id="contagem"></div>
+      </div>
+
+      <div class="grade" id="grade" aria-label="Números da rifa de 1 a 100"></div>
+      </div>
+
+      <section class="top3" id="top3" hidden>
+        <h2>Pódio<small>Quem mais comprou</small></h2>
+        <ul class="compradores" id="top3-lista"></ul>
+      </section>
+
+      <section>
+        <h2><span id="titulo-principal">Participantes</span><small id="titulo-lista">Quem já comprou</small></h2>
+        <ul class="compradores" id="compradores"></ul>
+      </section>
+    </div>
+
+    <div class="cartaz fechado" id="sem-rifa" hidden>
+      <img class="triste" src="cofa/emoji/triste.png" alt="" width="96" height="96">
+      <strong>Nenhuma rifa no momento</strong>
+    </div>
+    <footer class="credito" id="credito" hidden><a href="https://www.instagram.com/pedromagnobr/" target="_blank" rel="noopener">Pedro Azevedo</a> • <a href="https://pedromx.com">pedromx.com</a></footer>
+  </main>
+  <div id="festa" aria-hidden="true"></div>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script>
+    // Tudo o que muda de uma rifa para outra fica em cofa/config.ini.
+    // As artes ficam na pasta cofa/: rifa.png (a da página) e compartilhar.png (a que vai no WhatsApp).
+    //
+    // A planilha tem só a coluna A:
+    // linhas 1 a 100 = os números da rifa, com o nome de quem comprou;
+    // linha 101 = controle: "ligado" (rifa rodando), "desligado" (sem rifa)
+    // ou um número de 1 a 100 (o número sorteado).
+    // A página lê a aba oculta "Site", que copia a coluna A e põe "-" nas linhas vazias.
+
+    const TOTAL = 100;
+    const LINK_RIFA = location.origin + location.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+    const CONFIG = {
+      titulo: 'Rifa da Casa',
+      whatsapp: '',
+      pix: '',
+      pix_tipo: 'Pix',
+      pix_mostrar: '',
+      compartilhar: 'Escolha o seu número da rifa:',
+      planilha: ''
+    };
+
+    function lerIni(texto) {
+      for (const linha of texto.split(/\r?\n/)) {
+        const l = linha.trim();
+        if (!l || l[0] === ';' || l[0] === '#' || l[0] === '[') continue;
+        const i = l.indexOf('=');
+        if (i < 1) continue;
+        CONFIG[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
+      }
+    }
+
+    const el = id => document.getElementById(id);
+    const aviso = el('aviso');
+    let avisoTempo = null;
+    function avisar(texto) {
+      aviso.textContent = texto;
+      aviso.classList.add('ver');
+      clearTimeout(avisoTempo);
+      avisoTempo = setTimeout(() => aviso.classList.remove('ver'), 2000);
+    }
+
+    // Copia um texto e chama feito() quando der certo.
+    function copiarTexto(texto, feito) {
+      const reserva = () => {
+        const t = document.createElement('textarea');
+        t.value = texto; t.setAttribute('readonly', '');
+        t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { if (document.execCommand('copy')) feito(); } finally { t.remove(); }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(feito, reserva);
+      } else reserva();
+    }
+
+    // Botão do Pix
+    let textoPixOriginal = '';
+    el('pix').addEventListener('click', () => {
+      copiarTexto(CONFIG.pix, () => {
+        el('pix').classList.add('ok');
+        el('pix-copiar').hidden = true;
+        el('pix-texto').textContent = 'Pix copiado!';
+        setTimeout(() => {
+          el('pix').classList.remove('ok');
+          el('pix-copiar').hidden = false;
+          el('pix-texto').textContent = textoPixOriginal;
+        }, 2000);
+      });
+    });
+
+    // Botão do WhatsApp: manda a arte compartilhar.png com o texto e o link.
+    let arteZap = null;
+    fetch('cofa/compartilhar.png?t=' + Date.now())
+      .then(r => r.ok ? r.blob() : null)
+      .then(b => { if (b) arteZap = new File([b], 'rifa.png', { type: 'image/png' }); })
+      .catch(() => {});
+    el('zap').addEventListener('click', () => {
+      const texto = CONFIG.compartilhar + ' ' + LINK_RIFA;
+      if (arteZap && navigator.canShare && navigator.canShare({ files: [arteZap] })) {
+        navigator.share({ files: [arteZap], text: texto }).catch(() => {});
+      } else {
+        location.href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+      }
+    });
+
+    // Número livre: abre o WhatsApp de vendas com a mensagem pronta.
+    function comprar(n) {
+      location.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g, '') + '?text=' +
+        encodeURIComponent('Gostaria de comprar o número *' + n + '* da rifa');
+    }
+    // Número vendido: copia a mensagem para mandar no grupo.
+    function copiarVenda(n, nome) {
+      const msg = '✅ Número *' + n + '* da rifa foi vendido para *' + nome + '*.\nEscolha o seu: ' + LINK_RIFA;
+      copiarTexto(msg, () => avisar('Mensagem copiada!'));
+    }
+
+    // Só nomes de até 20 letras e espaços, sem números nem pontuação.
+    function nomeValido(nome) {
+      const n = (nome || '').replace(/\s+/g, ' ').trim();
+      return /^[A-Za-zÀ-ÖØ-öø-ÿ ]{1,20}$/.test(n) ? n : '';
+    }
+
+    // Emojis do Windows (Microsoft Fluent Emoji 3D, licença MIT em cofa/emoji/LICENSE.txt),
+    // como imagens, para todo aparelho ver igual.
+    const EMOJI_FESTA = [1, 2, 3, 4, 5, 6, 7].map(n => 'cofa/emoji/' + (n === 7 ? 'estrela' : 'festa-' + n) + '.png');
+    const carregarImg = src => { const i = new Image(); i.src = src; return i; };
+    const IMG_FESTA = EMOJI_FESTA.map(carregarImg), IMG_TRISTE = carregarImg('cofa/emoji/triste.png'), IMG_ESTRELA = carregarImg('cofa/emoji/estrela.png');
+    function estrelaEl() { const i = document.createElement('img'); i.className = 'emoji'; i.src = 'cofa/emoji/estrela.png'; i.alt = 'estrela'; return i; }
+    // Chuva de emojis quando há vencedor (como neve em página de Natal).
+    const festas = new Map();
+    function festa(ligar) { festaEm(document, ligar); }
+    function festaEm(doc, ligar) {
+      const festaTimer = festas.get(doc);
+      if (ligar && !festaTimer) {
+        const soltar = () => {
+          const caixa = doc.getElementById('festa');
+          if (!caixa || caixa.childElementCount > 40) return;
+          const e = doc.createElement('img');
+          e.src = EMOJI_FESTA[Math.floor(Math.random() * EMOJI_FESTA.length)]; e.alt = '';
+          const dur = 6 + Math.random() * 6;
+          e.style.left = (Math.random() * 100) + 'vw';
+          e.style.width = (1 + Math.random() * 1.2) + 'rem';
+          e.style.animationDuration = dur + 's';
+          e.style.setProperty('--deriva', ((Math.random() - 0.5) * 30) + 'vw');
+          e.style.setProperty('--giro', ((Math.random() - 0.5) * 720) + 'deg');
+          e.addEventListener('animationend', () => e.remove());
+          caixa.appendChild(e);
+        };
+        for (let i = 0; i < 8; i++) setTimeout(soltar, i * 250);
+        festas.set(doc, setInterval(soltar, 450));
+      } else if (!ligar && festaTimer) {
+        clearInterval(festaTimer); festas.delete(doc);
+        const caixa = doc.getElementById('festa');
+        if (caixa) caixa.textContent = '';
+      }
+    }
+
+    // Fila de agradecimentos: um de cada vez, subindo na tela.
+    const filaObrigado = [];
+    let obrigadoAtual = null; // o mesmo obrigado também aparece no pop-up
+    let mostrandoObrigado = false;
+    function agradecer(nome) {
+      filaObrigado.push(nome);
+      if (!mostrandoObrigado) proximoObrigado();
+    }
+    function proximoObrigado() {
+      const nome = filaObrigado.shift();
+      if (!nome) { mostrandoObrigado = false; return; }
+      mostrandoObrigado = true;
+      obrigadoAtual = { nome, t0: performance.now() };
+      const d = document.createElement('div');
+      d.className = 'obrigado';
+      d.setAttribute('role', 'status');
+      const b = document.createElement('b');
+      b.textContent = nome;
+      const fe = document.createElement('img');
+      fe.className = 'emoji'; fe.src = EMOJI_FESTA[0]; fe.alt = '';
+      d.append('Obrigado, ', b, ', por participar! ', fe);
+      let feito = false;
+      const fim = () => { if (feito) return; feito = true; d.remove(); obrigadoAtual = null; proximoObrigado(); };
+      d.addEventListener('animationend', fim);
+      setTimeout(fim, 4200);
+      document.body.appendChild(d);
+    }
+
+    let desenhado = false;
+    let atual = { estado: 'ligado', sorteado: 0, dono: {}, todos: [], ranking: [], estrela: null };
+    let donosAntes = null; // para piscar os números vendidos desde a última leitura
+    function desenhar(nomes, estado, sorteado) {
+      desenharPagina(nomes, estado, sorteado);
+      atualizarBarra();
+      atualizarPopup();
+    }
+    function desenharPagina(nomes, estado, sorteado) {
+      desenhado = true;
+      atual = { estado, sorteado, dono: {}, todos: [], ranking: [], estrela: null };
+      el('carregando').hidden = true;
+      const rodando = estado === 'ligado';
+      el('rifa').hidden = estado === 'desligado';
+      el('sem-rifa').hidden = estado !== 'desligado';
+      el('credito').hidden = estado === 'desligado';
+      el('pix').hidden = !rodando || !CONFIG.pix;
+      el('zap').hidden = !rodando;
+      el('vencedor').hidden = estado !== 'sorteado';
+      el('tabela').hidden = false;
+      el('resumo').classList.toggle('fim', estado === 'sorteado');
+      el('grade').hidden = estado === 'sorteado';
+      el('titulo-principal').textContent = estado === 'sorteado' ? 'Contribuintes' : 'Participantes';
+      el('titulo-lista').textContent = estado === 'sorteado' ? 'Quem participou' : 'Quem já comprou';
+      if (estado === 'desligado') { festa(false); return; }
+
+      // Dono de cada número; nomes iguais (sem ligar para maiúsculas) viram uma pessoa só.
+      const dono = {};
+      const porNome = new Map();
+      nomes.forEach((bruto, i) => {
+        const nome = nomeValido(bruto);
+        if (!nome) return;
+        const chave = nome.toLocaleLowerCase('pt-BR');
+        if (!porNome.has(chave)) porNome.set(chave, { nome, numeros: [] });
+        porNome.get(chave).numeros.push(i + 1);
+        dono[i + 1] = porNome.get(chave).nome;
+      });
+      {
+        const todos = [...porNome.values()];
+        const ranking = todos.slice().sort((a, b) => b.numeros.length - a.numeros.length);
+        const l = ranking[0];
+        const estrela = ranking.length >= 2 && l.numeros.length >= 2 && ranking[1].numeros.length < l.numeros.length ? l : null;
+        atual = { estado, sorteado, dono, todos, ranking, estrela };
+      }
+      const novos = donosAntes ? Object.keys(dono).filter(n => !donosAntes[n]).map(Number) : [];
+      donosAntes = dono;
+      // Quem comprou enquanto a página estava aberta ganha um "obrigado" na tela.
+      if (rodando && novos.length) {
+        [...new Set(novos.map(n => dono[n]))].forEach(agradecer);
+      }
+
+      if (estado === 'sorteado') {
+        el('vencedor-numero').textContent = sorteado;
+        festa(!!dono[sorteado]);
+        const vn = el('vencedor-nome');
+        vn.textContent = '';
+        if (dono[sorteado]) {
+          const b = document.createElement('b');
+          b.textContent = dono[sorteado];
+          vn.append('Parabéns, ', b, '!');
+        } else {
+          vn.textContent = 'Esse número não foi vendido.';
+        }
+      } else {
+        festa(false);
+      }
+
+      const grade = el('grade');
+      grade.textContent = '';
+      for (let n = 1; n <= TOTAL; n++) {
+        const d = document.createElement('div');
+        d.className = 'num' + (dono[n] ? ' comprado' : '') + (n === sorteado ? ' sorteado' : '') + (novos.includes(n) ? ' agora' : '');
+        d.textContent = n;
+        let acao = null;
+        if (dono[n]) {
+          d.title = n + ': ' + dono[n];
+          acao = () => copiarVenda(n, dono[n]);
+        } else {
+          d.title = n + ': livre';
+          if (rodando && CONFIG.whatsapp) acao = () => comprar(n);
+        }
+        if (acao) {
+          d.classList.add('toque');
+          d.setAttribute('role', 'button');
+          d.tabIndex = 0;
+          d.addEventListener('click', acao);
+          d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); acao(); } });
+        }
+        grade.appendChild(d);
+      }
+
+      el('contagem').textContent = Object.keys(dono).length + ' de ' + TOTAL + ' vendidos';
+
+      const lista = el('compradores');
+      lista.textContent = '';
+      el('top3-lista').textContent = '';
+      el('top3').hidden = true;
+      el('vencedor-agradece').hidden = true;
+      if (!porNome.size) {
+        const li = document.createElement('li');
+        li.className = 'vazio';
+        li.textContent = rodando ? 'Ainda ninguém. Escolha o seu número!' : 'Ninguém comprou.';
+        lista.appendChild(li);
+        return;
+      }
+      // Ranking: quem tem mais números primeiro; no empate, quem tem o menor número.
+      const todos = [...porNome.values()];
+      const ranking = todos.slice().sort((a, b) => b.numeros.length - a.numeros.length);
+      // Estrela: pelo menos 2 pessoas, líder sozinho (sem empate) e com 2 números ou mais.
+      const lider = ranking[0];
+      const estrela = ranking.length >= 2 && lider.numeros.length >= 2 &&
+        ranking[1].numeros.length < lider.numeros.length ? lider : null;
+      const item = (c, pos) => {
+        const li = document.createElement('li');
+        if (pos) {
+          li.classList.add('destaque');
+          const p = document.createElement('span');
+          p.className = 'pos';
+          p.textContent = pos + 'º';
+          li.appendChild(p);
+        }
+        const b = document.createElement('b');
+        b.textContent = c.nome;
+        li.appendChild(b);
+        if (c === estrela) li.append(' ', estrelaEl());
+        li.append(': ' + c.numeros.join(', '));
+        return li;
+      };
+      // Depois do sorteio: uma lista só (Contribuintes), em ordem de quem mais comprou,
+      // com 1º, 2º e 3º, e o agradecimento a quem mais comprou (todos, se houver empate).
+      if (estado === 'sorteado') {
+        ranking.forEach((c, i) => lista.appendChild(item(c, i < 3 ? i + 1 : 0)));
+        const maiores = ranking.filter(c => c.numeros.length === lider.numeros.length).map(c => c.nome);
+        const ag = el('vencedor-agradece');
+        // Se quem ganhou também é quem mais comprou, o agradecimento vai para todos.
+        if (dono[sorteado] && maiores.includes(dono[sorteado])) {
+          ag.textContent = 'Um agradecimento especial a todos que participaram';
+          ag.hidden = false;
+          return;
+        }
+        ag.textContent = 'Um agradecimento especial a: ';
+        maiores.forEach((nome, i) => {
+          if (i > 0) ag.append(i === maiores.length - 1 ? ' e ' : ', ');
+          const b = document.createElement('b');
+          b.textContent = nome;
+          ag.append(b);
+        });
+        ag.hidden = false;
+        return;
+      }
+      // Pódio aparece quando há mais de 5 pessoas diferentes; esses 3 saem da lista de baixo.
+      let topo = [];
+      if (todos.length > 5) {
+        topo = ranking.slice(0, 3);
+        topo.forEach((c, i) => el('top3-lista').appendChild(item(c, i + 1)));
+        el('top3').hidden = false;
+      }
+      for (const c of todos) {
+        if (!topo.includes(c)) lista.appendChild(item(c, 0));
+      }
+    }
+
+    // ---------- Barra: modo claro/escuro, "Em andamento" e pop-up ----------
+    const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    const escuro = () => document.documentElement.dataset.tema === 'escuro';
+    function mostrarTema() {
+      el('tema').innerHTML = escuro() ? SOL : LUA;
+      el('tema').setAttribute('aria-label', escuro() ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+      if (janelaDoc) janelaDoc.document.body.style.background = getComputedStyle(document.documentElement).getPropertyValue('--fundo');
+    }
+    el('tema').addEventListener('click', () => {
+      const t = escuro() ? 'claro' : 'escuro';
+      document.documentElement.dataset.tema = t;
+      try { document.cookie = 'rifa_tema=' + t + '; max-age=31536000; path=/; SameSite=Lax; Secure'; } catch (e) {}
+      mostrarTema();
+      if (tela) desenharTela();
+    });
+    // Todos os números vendidos e ainda sem sorteio: bolinha amarela, "Aguardando sorteio".
+    const esperando = () => atual.estado === 'ligado' && Object.keys(atual.dono).length >= TOTAL;
+    function atualizarBarra() {
+      const fim = atual.estado === 'sorteado';
+      el('vivo').classList.toggle('fim', fim);
+      el('vivo').classList.toggle('espera', esperando());
+      el('vivo-texto').textContent = fim ? 'Rifa finalizada' : esperando() ? 'Aguardando sorteio' : 'Em andamento';
+    }
+
+    // ---------- Pop-up ----------
+    // No computador (Chrome/Edge) abre uma janela de verdade; no celular a grade vira um vídeo que flutua.
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let janelaDoc = null, video = null, tela = null, paginaLista = 0, desenhoTimer = null, confetes = [];
+    const temDoc = 'documentPictureInPicture' in window;
+    const temVideo = !!document.pictureInPictureEnabled && !!HTMLCanvasElement.prototype.captureStream;
+    // Sem pop-up no aparelho (ex.: TV), o botão aparece apagado e não clica.
+    if (!temDoc && !temVideo) {
+      el('abrir').disabled = true;
+      el('abrir').title = 'Pop-up indisponível neste aparelho';
+      el('abrir').setAttribute('aria-label', 'Pop-up indisponível neste aparelho');
+    }
+    el('abrir').addEventListener('click', abrirPopup);
+
+    // Agradecimento a quem mais comprou (todos, se houver empate), igual ao da página.
+    function agradecimento() {
+      const r = atual.ranking;
+      if (!r.length) return null;
+      const maiores = r.filter(c => c.numeros.length === r[0].numeros.length).map(c => c.nome);
+      if (atual.dono[atual.sorteado] && maiores.includes(atual.dono[atual.sorteado])) return ['Um agradecimento especial a todos que participaram'];
+      const partes = ['Um agradecimento especial a: '];
+      maiores.forEach((n, i) => { if (i) partes.push(i === maiores.length - 1 ? ' e ' : ', '); partes.push({ b: n }); });
+      return partes;
+    }
+    // Lista do pop-up: 1º, 2º, 3º e os demais, colados.
+    function listaPopup() {
+      const top = atual.ranking.slice(0, 3);
+      return top.map((c, i) => ({ c, pos: i + 1 })).concat(atual.todos.filter(c => !top.includes(c)).map(c => ({ c, pos: 0 })));
+    }
+    function montarPopup() {
+      const a = atual, s = a.sorteado;
+      if (a.estado === 'desligado') return '<div class="cartaz fechado"><img class="triste" src="cofa/emoji/triste.png" alt=""><strong>Nenhuma rifa no momento</strong></div>';
+      let h = '';
+      if (a.estado === 'sorteado') {
+        const ag = agradecimento();
+        h += '<div class="cartaz"><p>Número sorteado</p><strong>' + s + '</strong><p>' +
+          (a.dono[s] ? 'Parabéns, <b>' + esc(a.dono[s]) + '</b>!' : 'Esse número não foi vendido.') + '</p>' +
+          (ag ? '<p class="agradece">' + ag.map(t => t.b ? '<b>' + esc(t.b) + '</b>' : esc(t)).join('') + '</p>' : '') + '</div>';
+      } else {
+        h += '<div class="resumo"><div class="legenda"><span><i style="background:var(--livre)"></i>Livre</span><span><i style="background:var(--comprado)"></i>Comprado</span></div>' +
+          '<span class="pontos" role="img" aria-label="Em andamento"><i></i><i></i><i></i></span>' +
+          '<span class="contagem">' + Object.keys(a.dono).length + ' de ' + TOTAL + ' vendidos</span></div><div class="grade">';
+        for (let n = 1; n <= TOTAL; n++) h += '<div class="num' + (a.dono[n] ? ' comprado' : '') + '">' + n + '</div>';
+        h += '</div>';
+      }
+      const lista = listaPopup().map(({ c, pos }) => '<li' + (pos ? ' class="destaque"><span class="pos">' + pos + 'º</span>' : '>') +
+        '<b>' + esc(c.nome) + '</b>' + (c === a.estrela ? ' <img class="emoji" src="cofa/emoji/estrela.png" alt="estrela">' : '') + ': ' + c.numeros.join(', ') + '</li>');
+      h += '<ul class="compradores colada">' + (lista.length ? lista.join('') :
+        '<li class="vazio">' + (a.estado === 'sorteado' ? 'Ninguém comprou.' : 'Ainda ninguém. Escolha o seu número!') + '</li>') + '</ul>';
+      return h + '<p class="credito">Pedro Azevedo • pedromx.com</p>';
+    }
+    function atualizarPopup() {
+      if (tela) desenharTela();
+    }
+    const popupAberto = () => !!janelaDoc || emVideo;
+    async function abrirPopup() {
+      prepararTela();
+      atualizar();
+      if (temDoc) {
+        try { await abrirJanela(); return; } catch (e) {}
+      }
+      if (temVideo) {
+        try { await abrirVideo(); return; } catch (e) {}
+      }
+      avisar('Este navegador não abriu o pop-up.');
+    }
+    // Computador: uma janela de verdade com a mesma imagem quadrada do celular, que cresce com a janela.
+    async function abrirJanela() {
+      if (janelaDoc) { janelaDoc.focus(); return; }
+      const w = await documentPictureInPicture.requestWindow({ width: 440, height: 466 });
+      janelaDoc = w;
+      const d = w.document;
+      d.title = CONFIG.titulo;
+      const estilo = d.createElement('style');
+      estilo.textContent = 'html,body{margin:0;height:100%;background:' + getComputedStyle(document.documentElement).getPropertyValue('--fundo') +
+        '}body{display:grid;place-items:center;overflow:hidden}canvas{width:100vw;height:100vh;object-fit:contain;display:block}';
+      d.head.appendChild(estilo);
+      d.body.appendChild(tela);
+      ritmo(100);
+      w.addEventListener('pagehide', () => { janelaDoc = null; if (!emVideo) ritmo(1000); });
+      desenharTela();
+    }
+
+    // A grade é desenhada num canvas quadrado; no celular ele vira um vídeo ao vivo.
+    const W = 540, H = 572, ESCALA = 2;
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let emVideo = false;
+    // Fora do pop-up redesenha devagar, só para deixar o vídeo pronto; dentro, rápido para as animações.
+    function ritmo(ms) { clearInterval(desenhoTimer); desenhoTimer = setInterval(desenharTela, ms); }
+    function prepararTela() {
+      if (tela) return;
+      tela = document.createElement('canvas'); tela.width = W * ESCALA; tela.height = H * ESCALA;
+      desenharTela();
+      ritmo(1000);
+      setInterval(() => { paginaLista++; }, 4000);
+    }
+    function prepararVideo() {
+      if (!temVideo) return;
+      prepararTela();
+      if (video) return;
+      video = document.createElement('video');
+      video.muted = true; video.playsInline = true; video.autoplay = true;
+      video.srcObject = tela.captureStream(12);
+      video.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0';
+      document.body.appendChild(video);
+      video.play().catch(() => {});
+      video.addEventListener('enterpictureinpicture', () => { emVideo = true; ritmo(100); });
+      video.addEventListener('leavepictureinpicture', () => { emVideo = false; if (!janelaDoc) ritmo(1000); });
+    }
+    async function abrirVideo() {
+      prepararVideo();
+      if (video.paused) await video.play();
+      await video.requestPictureInPicture();
+    }
+    // O obrigado no pop-up: sobe e some como o da página, por cima da grade.
+    function obrigadoNaTela(c, v) {
+      if (!obrigadoAtual) return;
+      const p = Math.min(1, (performance.now() - obrigadoAtual.t0) / 3600);
+      if (p >= 1) return;
+      let dy, alfa;
+      if (calmo) { dy = 0; alfa = p < .1 ? p / .1 : p > .85 ? (1 - p) / .15 : 1; }
+      else if (p < .12) { dy = 40 * (1 - p / .12); alfa = p / .12; }
+      else if (p < .75) { dy = -40 * (p - .12) / .63; alfa = 1; }
+      else { dy = -40 - 50 * (p - .75) / .25; alfa = 1 - (p - .75) / .25; }
+      const partes = [['Obrigado, ', '#fff'], [obrigadoAtual.nome, v('--ouro')], [', por participar!', '#fff']];
+      let t = 24, larg;
+      do { c.font = '700 ' + t + 'px system-ui,sans-serif'; larg = partes.reduce((n, [x]) => n + c.measureText(x).width, 0) + t * 1.3; t -= 1; } while (t > 12 && larg > W - 80);
+      t += 1;
+      const bw = larg + 40, bh = t * 2.4, bx = (W - bw) / 2, by = H - 150 - bh / 2 + dy;
+      c.save(); c.globalAlpha = Math.max(0, alfa);
+      caixa(c, bx - 3, by - 3, bw + 6, bh + 6, 18, v('--ouro')); caixa(c, bx, by, bw, bh, 15, v('--vinho'));
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      let x = bx + 20;
+      for (const [texto, cor] of partes) { c.fillStyle = cor; c.fillText(texto, x, by + bh / 2 + 1); x += c.measureText(texto).width; }
+      if (IMG_FESTA[0].complete && IMG_FESTA[0].naturalWidth) c.drawImage(IMG_FESTA[0], x + t * .2, by + bh / 2 - t * .55, t * 1.1, t * 1.1);
+      c.restore();
+    }
+    function caixa(c, x, y, w, h, r, cor) { c.fillStyle = cor; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
+    // Confetes caindo por cima, quando há vencedor.
+    function confetesNaTela(c, a, s) {
+      if (a.estado === 'sorteado' && a.dono[s] && !calmo) {
+        const agora = performance.now();
+        if (confetes.length < 26 && Math.random() < .6) confetes.push({ x: Math.random() * W, y: -30, vy: 60 + Math.random() * 70, vx: (Math.random() - .5) * 30, e: IMG_FESTA[Math.floor(Math.random() * IMG_FESTA.length)], t: agora, r: Math.random() * 6 });
+        c.textAlign = 'center'; c.font = '26px system-ui,sans-serif';
+        confetes = confetes.filter(f => {
+          const dt = Math.min(1, (agora - f.t) / 1000); f.t = agora; f.y += f.vy * dt; f.x += f.vx * dt; f.r += dt * 2;
+          if (f.e.complete && f.e.naturalWidth) { c.save(); c.translate(f.x, f.y); c.rotate(f.r); c.drawImage(f.e, -15, -15, 30, 30); c.restore(); }
+          return f.y < H + 30;
+        });
+      } else confetes = [];
+    }
+    function desenharTela() {
+      if (!tela) return;
+      const c = tela.getContext('2d'), a = atual, s = a.sorteado;
+      c.setTransform(ESCALA, 0, 0, ESCALA, 0, 0);
+      const st = getComputedStyle(document.documentElement), v = n => st.getPropertyValue(n).trim();
+      c.fillStyle = v('--fundo'); c.fillRect(0, 0, W, H);
+      c.textBaseline = 'middle';
+      // Cartão que ocupa o quadrado inteiro, com margem igual nos quatro lados.
+      const cartao = () => { caixa(c, 16, 16, W - 32, H - 32, 18, v('--ouro')); caixa(c, 19, 19, W - 38, H - 38, 15, v('--vinho')); };
+      const caber = (texto, peso, max, fonte) => { let t = max; do { c.font = peso + ' ' + t + 'px ' + fonte; t -= 2; } while (t > 12 && c.measureText(texto).width > W - 90); };
+      c.textAlign = 'center';
+      if (a.estado === 'desligado') {
+        cartao();
+        if (IMG_TRISTE.complete && IMG_TRISTE.naturalWidth) c.drawImage(IMG_TRISTE, W / 2 - 95, 205 - 95, 190, 190);
+        c.fillStyle = '#f3dc9a';
+        caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('Nenhuma rifa', W / 2, 375);
+        caber('Nenhuma rifa', '700', 64, 'Georgia,serif'); c.fillText('no momento', W / 2, 450);
+        return;
+      }
+      let y = 16;
+      if (a.estado === 'sorteado') {
+        // Tela de vitória: o número sorteado bem grande e, embaixo, até 6 pessoas (1º, 2º, 3º e as seguintes).
+        const lista = listaPopup().slice(0, 6), alt = 32;
+        const ch = (H - 32) - (lista.length ? lista.length * alt + 18 : 0), topo = 16;
+        caixa(c, 16, topo, W - 32, ch, 18, v('--ouro')); caixa(c, 19, topo + 3, W - 38, ch - 6, 15, v('--vinho'));
+        c.textAlign = 'center';
+        c.fillStyle = '#fff'; c.font = '600 ' + Math.round(Math.min(28, ch * .07)) + 'px system-ui,sans-serif';
+        c.fillText('Número sorteado', W / 2, topo + ch * .13);
+        c.fillStyle = '#f3dc9a'; caber(String(s), '700', Math.round(Math.min(230, ch * .48)), 'Georgia,serif'); c.fillText(s, W / 2, topo + ch * .45);
+        c.fillStyle = '#fff';
+        if (a.dono[s] && ch > 420) {
+          c.font = '600 34px system-ui,sans-serif'; c.fillText('Parabéns,', W / 2, topo + ch * .73);
+          caber(a.dono[s] + '!', '800', 64, 'system-ui,sans-serif'); c.fillText(a.dono[s] + '!', W / 2, topo + ch * .86);
+        } else {
+          const frase = a.dono[s] ? 'Parabéns, ' + a.dono[s] + '!' : 'Esse número não foi vendido.';
+          caber(frase, '700', Math.round(Math.min(44, ch * .12)), 'system-ui,sans-serif'); c.fillText(frase, W / 2, topo + ch * .82);
+        }
+        let ly = topo + ch + 12;
+        for (const l of lista) {
+          c.textAlign = 'left';
+          c.fillStyle = v('--cartao'); c.fillRect(16, ly, W - 32, alt - 1);
+          c.fillStyle = l.pos ? v('--ouro') : v('--comprado'); c.fillRect(16, ly, 5, alt - 1);
+          let x = 30;
+          if (l.pos) { c.fillStyle = v('--ouro'); c.font = '700 16px system-ui,sans-serif'; c.fillText(l.pos + 'º', x, ly + alt / 2); x += 30; }
+          c.fillStyle = v('--titulo'); c.font = '700 16px system-ui,sans-serif';
+          const nome = l.c.nome;
+          c.fillText(nome, x, ly + alt / 2); x += c.measureText(nome).width;
+          if (l.c === a.estrela && IMG_ESTRELA.complete && IMG_ESTRELA.naturalWidth) { c.drawImage(IMG_ESTRELA, x + 4, ly + alt / 2 - 9, 18, 18); x += 24; }
+          c.fillStyle = v('--texto'); c.font = '16px system-ui,sans-serif';
+          let nums = ': ' + l.c.numeros.join(', ');
+          while (x + c.measureText(nums).width > W - 24 && nums.length > 4) nums = nums.slice(0, -4) + '…';
+          c.fillText(nums, x, ly + alt / 2);
+          ly += alt;
+        }
+        confetesNaTela(c, a, s);
+        return;
+      } else {
+        c.textAlign = 'left'; c.font = '17px system-ui,sans-serif';
+        caixa(c, 18, y + 4, 16, 16, 4, v('--livre')); c.fillStyle = v('--texto'); c.fillText('Livre', 40, y + 12);
+        caixa(c, 98, y + 4, 16, 16, 4, v('--comprado')); c.fillStyle = v('--texto'); c.fillText('Comprado', 120, y + 12);
+        c.textAlign = 'right'; c.font = '700 18px system-ui,sans-serif'; c.fillStyle = v('--titulo');
+        c.fillText(Object.keys(a.dono).length + ' de ' + TOTAL + ' vendidos', W - 18, y + 12);
+        if (esperando()) {
+          // Todos vendidos, esperando o sorteio: uma ampulheta amarela girando.
+          const giro = calmo ? 0 : (performance.now() / 1000) * Math.PI;
+          c.save(); c.translate(W / 2, y + 13); c.rotate(giro);
+          c.fillStyle = v('--espera'); c.strokeStyle = v('--espera'); c.lineWidth = 2.5; c.lineJoin = 'round';
+          c.fillRect(-9, -12, 18, 3); c.fillRect(-9, 9, 18, 3);
+          c.beginPath(); c.moveTo(-7, -9); c.lineTo(7, -9); c.lineTo(1.5, 0); c.lineTo(7, 9); c.lineTo(-7, 9); c.lineTo(-1.5, 0); c.closePath(); c.stroke();
+          c.beginPath(); c.moveTo(-4, -6); c.lineTo(4, -6); c.lineTo(0, -1); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(0, 3); c.lineTo(5, 8); c.lineTo(-5, 8); c.closePath(); c.fill();
+          c.restore();
+        } else {
+          c.fillStyle = v('--livre');
+          for (let k = 0; k < 3; k++) {
+            const salto = calmo ? 0 : (Math.sin(performance.now() / 143 - k * 1.05) + 1) * 4;
+            c.beginPath(); c.arc(W / 2 + (k - 1) * 14, y + 15 - salto, 4.5, 0, 7); c.fill();
+          }
+        }
+        y += 32;
+        const gx = 16, gw = W - 32, pad = 8, gap = 5, cel = (gw - pad * 2 - gap * 9) / 10;
+        caixa(c, gx, y, gw, gw, 14, v('--ouro')); caixa(c, gx + 2, y + 2, gw - 4, gw - 4, 12, v('--cartao'));
+        c.textAlign = 'center'; c.font = '700 19px system-ui,sans-serif';
+        for (let n = 1; n <= TOTAL; n++) {
+          const i = n - 1, x = gx + pad + (i % 10) * (cel + gap), yy = y + pad + Math.floor(i / 10) * (cel + gap);
+          caixa(c, x, yy, cel, cel, 7, a.dono[n] ? v('--comprado') : v('--livre'));
+          c.fillStyle = '#fff'; c.fillText(n, x + cel / 2, yy + cel / 2 + 1);
+        }
+        y += gw + 18;
+        obrigadoNaTela(c, v);
+        return;
+      }
+      // Lista colada (1º, 2º, 3º e os demais) abaixo de uma linha dourada, em páginas que trocam a cada 4 segundos.
+      const linhas = listaPopup();
+      c.fillStyle = v('--ouro'); c.fillRect(16, y - 6, W - 32, 2);
+      y += 4;
+      const alt = 32, cabem = Math.max(1, Math.floor((H - y - 22) / alt));
+      const paginas = Math.max(1, Math.ceil(linhas.length / cabem));
+      const pg = paginaLista % paginas;
+      if (!linhas.length) {
+        c.fillStyle = v('--cartao'); c.fillRect(16, y, W - 32, alt - 1);
+        c.fillStyle = v('--comprado'); c.fillRect(16, y, 5, alt - 1);
+        c.textAlign = 'left'; c.fillStyle = v('--apagado'); c.font = 'italic 16px system-ui,sans-serif';
+        c.fillText(a.estado === 'sorteado' ? 'Ninguém comprou.' : 'Ainda ninguém. Escolha o seu número!', 30, y + alt / 2);
+      }
+      for (const l of linhas.slice(pg * cabem, pg * cabem + cabem)) {
+        c.textAlign = 'left';
+        c.fillStyle = v('--cartao'); c.fillRect(16, y, W - 32, alt - 1);
+        c.fillStyle = l.pos ? v('--ouro') : v('--comprado'); c.fillRect(16, y, 5, alt - 1);
+        let x = 30;
+        if (l.pos) { c.fillStyle = v('--ouro'); c.font = '700 16px system-ui,sans-serif'; c.fillText(l.pos + 'º', x, y + alt / 2); x += 30; }
+        c.fillStyle = v('--titulo'); c.font = '700 16px system-ui,sans-serif';
+        const nome = l.c.nome + (l.c === a.estrela ? ' ★' : '');
+        c.fillText(nome, x, y + alt / 2); x += c.measureText(nome).width;
+        c.fillStyle = v('--texto'); c.font = '16px system-ui,sans-serif';
+        let nums = ': ' + l.c.numeros.join(', ');
+        while (x + c.measureText(nums).width > W - 24 && nums.length > 4) nums = nums.slice(0, -4) + '…';
+        c.fillText(nums, x, y + alt / 2);
+        y += alt;
+      }
+      if (paginas > 1) { c.textAlign = 'right'; c.fillStyle = v('--apagado'); c.font = '13px system-ui,sans-serif'; c.fillText((pg + 1) + '/' + paginas, W - 18, H - 10); }
+      confetesNaTela(c, a, s);
+    }
+
+    // Busca a planilha ao abrir e de novo a cada 20 segundos.
+    let ultimo = '';
+    let lendo = false; // não começa uma leitura nova enquanto a anterior não volta
+    function atualizar() {
+      return; // teste
+      if (lendo) return;
+      lendo = true;
+      const url = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(CONFIG.planilha) +
+        '/gviz/tq?tqx=out:csv&headers=0&sheet=Site&range=A1:A101&t=' + Date.now();
+      fetch(url, { cache: 'no-store' })
+        .finally(() => { lendo = false; })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(texto => {
+          if (texto === ultimo) return;
+          ultimo = texto;
+          const celulas = texto.replace(/\r/g, '').split('\n')
+            .map(l => l === '"-"' ? '' : l.replace(/^"|"$/g, '').replace(/""/g, '"'));
+          const nomes = celulas.slice(0, TOTAL);
+          const controle = (celulas[TOTAL] || '').trim().toLowerCase();
+          let estado = 'ligado', sorteado = 0;
+          if (controle === 'desligado') estado = 'desligado';
+          else if (/^\d{1,3}$/.test(controle) && +controle >= 1 && +controle <= TOTAL) {
+            estado = 'sorteado'; sorteado = +controle;
+          }
+          desenhar(nomes, estado, sorteado);
+        })
+        .catch(() => { if (!desenhado) desenhar([], 'ligado', 0); });
+    }
+
+    function iniciar() {
+      document.title = CONFIG.titulo;
+      mostrarTema();
+      prepararVideo();
+      const tipo = CONFIG.pix_tipo ? ' (' + CONFIG.pix_tipo + ')' : '';
+      textoPixOriginal = 'Pix' + tipo + ': ' + (CONFIG.pix_mostrar || CONFIG.pix);
+      el('pix-texto').textContent = textoPixOriginal;
+      el('pix').setAttribute('aria-label', 'Copiar a chave ' + textoPixOriginal);
+      // Só mostra a página depois da primeira leitura da planilha,
+      // para não piscar a rifa ligada quando ela está desligada.
+      atualizar();
+      // Com o pop-up aberto a página costuma ficar escondida atrás de outras janelas, e o navegador
+      // atrasa os relógios dela. Um relógio num worker não é atrasado: enquanto o pop-up está aberto,
+      // ele mesmo consulta a planilha a cada 3 segundos.
+      setInterval(() => { if (!document.hidden && !popupAberto()) atualizar(); }, 20000);
+      try {
+        const relogio = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 3000);'], { type: 'text/javascript' })));
+        relogio.onmessage = () => { if (popupAberto()) atualizar(); };
+      } catch (e) {
+        setInterval(() => { if (popupAberto()) atualizar(); }, 3000);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizar(); });
+    }
+
+    fetch('cofa/config.ini?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : '')
+      .then(lerIni)
+      .catch(() => {})
+      .finally(iniciar);
+    // TESTE TEMPORÁRIO: dados de mentira, sem planilha; mostra a imagem do pop-up na página.
+    setTimeout(() => {
+      const nomes = Array(100).fill('');
+      nomes[3] = 'Ana'; nomes[9] = 'Bruno';
+      desenhar(nomes.slice(), 'ligado', 0);
+      prepararTela(); tela.style.cssText = 'position:fixed;top:0;left:0;width:540px;height:572px;z-index:99;border:3px solid #000';
+      document.body.appendChild(tela); ritmo(100);
+      setTimeout(() => { nomes[20] = 'Carla Teste'; desenhar(nomes.slice(), 'ligado', 0); }, 2000);
+    }, 1200);
+  </script>
+</body>
+</html>
