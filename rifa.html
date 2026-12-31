@@ -49,7 +49,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 .nums button{min-height:44px;border:0;border-radius:8px;background:#247a48;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .nums button[aria-pressed=true]{background:#7a1526;box-shadow:0 0 0 2px var(--gold)}
 .mini{min-height:44px;padding:4px 14px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--title);font:inherit;font-weight:650;cursor:pointer}
-.fone{max-width:430px;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#f6ebdc;color:#3b2418}
+.fone{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#f6ebdc;color:#3b2418}
 .aba{display:flex;justify-content:center;align-items:center;gap:8px;background:#e6d6c1;padding:9px 16px 0;font-weight:700}.aba span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .url{background:#e6d6c1;padding:9px 16px;font-size:14px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg{padding:14px 10px 18px}.pg .b{min-height:44px;margin-bottom:8px;background:#7a1526}.pg .b.zap{background:#187a3e;border-color:#187a3e;margin-bottom:12px}
@@ -60,8 +60,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 .cem button{aspect-ratio:1;border:0;border-radius:6px;padding:0;background:#247a48;color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
 .cem .v{background:#c91f35;cursor:default}.cem [aria-pressed=true]{background:#c9a24a;color:#5b0d1a;outline:3px solid #7a1526}
 .pg h3{font:700 20px Georgia,serif;color:#7a1526;margin:18px 0 6px}.pg ul{list-style:none;margin:0;padding:0;background:#fffaf3;border-radius:10px}.pg li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px}.pg li+li{border-top:1px solid #ecdcc6}
-.pg .cr{text-align:center;font-size:14px;color:#75604f;margin:18px 0 0}.pg .chat{margin:10px 0 0}
-.criar{display:block;width:fit-content;margin:0 auto 12px;padding:8px 20px;border:2px solid #c9a24a;border-radius:12px;color:#7a1526;font-size:16px;font-weight:700}
+.pg .chat{margin:10px 0 0}
 .lei{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}.lei p{margin:0 0 10px}.lei p:last-child{margin:0}
 .proto{font-size:14px;color:var(--sub);text-align:center;margin:28px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -108,7 +107,7 @@ canvas{width:100%;height:auto;display:block;border-radius:14px}
 <div class="st"><span><i></i>Livre<i class="v"></i>Comprado</span><b id="pg-n"></b></div>
 <div class="cem" id="cem" role="group" aria-label="Números de 1 a 100"></div>
 <div class="chat" id="pg-chat" hidden><div class="msg" aria-live="polite"><p id="pg-msg"></p><time></time></div></div>
-<h3>Participantes</h3><ul id="pg-l"></ul><p class="cr"><span class="criar">Crie sua própria rifa</span>Pedro Azevedo • pedromx.com</p></div></div>
+<h3>Participantes</h3><ul id="pg-l"></ul></div></div>
 <p class="h">Toque num número verde para ver o pedido no WhatsApp. Os participantes são de exemplo.</p></section>
 <section><h2>Responsabilidade pela rifa</h2><div class="lei">
 <p>O pedromx.com fornece <b>somente a tecnologia</b> da página. Não organiza a rifa, não vende números, não recebe o dinheiro das vendas, não garante o sorteio e não entrega o prêmio.</p>
