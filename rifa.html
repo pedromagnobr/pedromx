@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar rifa</title>
+<meta name="description" content="Solicite a página da sua rifa em pedromx.com.">
+<meta name="theme-color" content="#7a1526">
+<meta property="og:title" content="Solicitar rifa">
+<meta property="og:url" content="https://pedromx.com/rifa">
+<link rel="canonical" href="https://pedromx.com/rifa">
+<link rel="icon" href="/rifa/cofa/favicon.ico?v=3">
+<link rel="apple-touch-icon" href="/rifa/cofa/apple-touch-icon.png?v=3">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#f6ebdc;--card:#fffaf3;--ink:#3b2418;--sub:#75604f;--title:#7a1526;--wine:#7a1526;--gold:#c9a24a;--err:#b3152c;--ok:#1d7a43;--line:#a88f72}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1012;--card:#2a1a1d;--ink:#f1e4d4;--sub:#b9a594;--title:#f3dc9a;--wine:#8f1c30;--err:#ff8b98;--ok:#6fd696;--line:#80685c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1012;--card:#2a1a1d;--ink:#f1e4d4;--sub:#b9a594;--title:#f3dc9a;--wine:#8f1c30;--err:#ff8b98;--ok:#6fd696;--line:#80685c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--title);line-height:1.1;margin:0}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(32px,8vw,44px)}h2{font-size:23px;margin-bottom:14px}
+.lead{margin:8px 0 24px;color:var(--sub);max-width:60ch}
+.grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,1fr) 380px}.see{grid-column:2;grid-row:1/3;position:sticky;top:20px;align-self:start}.grid{grid-template-rows:auto 1fr;row-gap:0}}
+section{margin-bottom:32px}
+.f{margin-bottom:18px}label.t,legend{display:block;font-weight:650;margin-bottom:5px;padding:0}
+fieldset{border:0;margin:0 0 18px;padding:0}
+input:not([type=radio],[type=checkbox],[type=file]),textarea,select{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:88px;resize:vertical;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.h,.e,.n{font-size:14px;margin:5px 0 0;color:var(--sub);overflow-wrap:anywhere}.e{color:var(--err);font-weight:600}.n{color:var(--ok)}
+[aria-invalid=true]{border-color:var(--err)!important;border-width:2px!important}
+.addr{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding-left:12px}
+.addr label{flex:none;align-self:stretch;display:flex;align-items:center;margin-left:-12px;padding-left:12px;cursor:text;color:var(--sub);white-space:nowrap}.addr input{border:0!important;background:none!important;padding-left:1px!important;outline:0!important}.addr:focus-within{outline:3px solid var(--gold);outline-offset:2px}.addr:has([aria-invalid=true]){border:2px solid var(--err)}
+.o{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.o input{width:20px;height:20px;flex:none;accent-color:var(--title);margin:0}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--gold);background:var(--wine);color:#fff;font:inherit;font-weight:700;cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.b.alt{background:none;color:var(--title)}
+.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within .b{outline:3px solid var(--gold);outline-offset:2px}
+canvas{width:100%;height:auto;display:block;border-radius:14px}
+.done{background:var(--wine);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:26px 18px;text-align:center;max-width:560px;margin:0 auto}
+.done h2{color:#f3dc9a}.done strong{display:block;font:700 clamp(34px,10vw,48px)/1.1 Georgia,serif;letter-spacing:.04em;margin:12px 0}
+.done p{margin:0 0 16px;overflow-wrap:anywhere}.done .b{margin-top:10px}.done .b.alt{color:#f3dc9a}
+.chat{background:#e9ddcf;border-radius:14px;padding:14px 12px 14px 28px;color:#111b21}
+.msg{position:relative;background:#d9fdd3;border-radius:12px 0 12px 12px;padding:5px;box-shadow:0 1px 1px rgba(0,0,0,.18);width:fit-content;max-width:100%;margin-left:auto}
+.msg::after{content:"";position:absolute;top:0;right:-9px;width:10px;height:13px;background:#d9fdd3;clip-path:polygon(0 0,100% 0,0 100%)}
+.msg canvas{border-radius:8px}.msg p{margin:0;padding:5px 6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg p a{color:#027eb5;text-decoration:none}
+.msg time{display:block;text-align:right;font-size:13px;color:#54656f;padding:0 6px 2px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.nums button{min-height:44px;border:0;border-radius:8px;background:#247a48;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.nums button[aria-pressed=true]{background:#7a1526;box-shadow:0 0 0 2px var(--gold)}
+.mini{min-height:44px;padding:4px 14px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--title);font:inherit;font-weight:650;cursor:pointer}
+.fone{max-width:430px;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#f6ebdc;color:#3b2418}
+.url{background:#e6d6c1;padding:9px 16px;font-size:14px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{padding:14px 10px 18px}.pg .b{min-height:44px;margin-bottom:8px;background:#7a1526}.pg .b.zap{background:#187a3e;border-color:#187a3e;margin-bottom:12px}
+.pg canvas{border:2px solid #c9a24a}
+.st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;margin:12px 2px 8px}.st b{color:#7a1526}
+.st i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#247a48;margin-right:5px}.st i.v{background:#c91f35;margin-left:10px}
+.cem{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;background:#fffaf3;border:2px solid #c9a24a;border-radius:14px;padding:6px}
+.cem button{aspect-ratio:1;border:0;border-radius:6px;padding:0;background:#247a48;color:#fff;font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+.cem .v{background:#c91f35;cursor:default}.cem [aria-pressed=true]{background:#c9a24a;color:#5b0d1a;outline:3px solid #7a1526}
+.pg h3{font:700 20px Georgia,serif;color:#7a1526;margin:18px 0 6px}.pg ul{list-style:none;margin:0;padding:0;background:#fffaf3;border-radius:10px}.pg li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px}.pg li+li{border-top:1px solid #ecdcc6}
+.pg .cr{text-align:center;font-size:14px;color:#75604f;margin:18px 0 0}.pg .chat{margin:10px 0 0}
+.lei{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}.lei p{margin:0 0 10px}.lei p:last-child{margin:0}
+.proto{font-size:14px;color:var(--sub);text-align:center;margin:28px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<div id="tela">
+<h1>Solicitar rifa</h1>
+<p class="lead">Preencha os dados, envie a imagem e confira como ela vai ficar no WhatsApp. No fim, você recebe um protocolo.</p>
+<p class="lei" style="margin-bottom:24px"><b>Página em testes.</b> Você pode preencher e ver as prévias, mas o pedido ainda não é enviado. Nada do que você preencher sai do seu aparelho.</p>
+<form id="form" novalidate class="grid"><div>
+<section><h2>Você</h2>
+<div class="f"><label class="t" for="email">E-mail da sua conta Google</label><input id="email" type="email" inputmode="email" placeholder="nome@gmail.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"><p class="h">A resposta do pedido chega por aqui, e é esta conta que vai controlar a rifa. O e-mail não aparece na página.</p><p class="e" id="email-e" hidden></p></div>
+</section>
+<section><h2>A rifa</h2>
+<div class="f"><label class="t" for="titulo">Nome da rifa</label><input id="titulo" maxlength="40" placeholder="Rifa da Casa" autocomplete="off"><p class="e" id="titulo-e" hidden></p></div>
+<div class="f"><label class="t" for="tenancy">Endereço da página</label><div class="addr"><label for="tenancy">pedromx.com/rifa/</label><input id="tenancy" maxlength="30" placeholder="nome" autocapitalize="none" autocomplete="off" spellcheck="false"></div><p class="h">Letras minúsculas, números e hífen.</p><p class="e" id="tenancy-e" hidden></p></div>
+<div class="f"><label class="t" for="mensagem">Mensagem ao compartilhar</label><textarea id="mensagem" maxlength="300" placeholder="Participe da nossa rifa! Escolha seu número da sorte:"></textarea><p class="h">O link da rifa entra sozinho no fim, junto com a imagem escolhida abaixo.</p><p class="e" id="mensagem-e" hidden></p></div>
+<div class="f"><label class="t" for="whatsapp">WhatsApp que recebe os pedidos</label><input id="whatsapp" type="tel" inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel-national"><p class="e" id="whatsapp-e" hidden></p></div>
+<div class="f"><label class="t" for="compra">Mensagem de quem escolhe um número</label><textarea id="compra" maxlength="200">Gostaria de comprar o número *{número}* da rifa</textarea><p class="h">O {número} vira o número escolhido. Entre asteriscos, o texto fica em negrito.</p><p class="e" id="compra-e" hidden></p><button class="mini" id="inserir" type="button">Inserir {número}</button></div>
+<div class="f"><p class="t" style="margin:0;font-weight:650" id="nums-t">Toque num número para ver a mensagem</p><div class="nums" id="nums" role="group" aria-labelledby="nums-t"></div>
+<div class="chat"><div class="msg" aria-live="polite"><p id="z-compra"></p><time></time></div></div></div>
+</section>
+<section><h2>O Pix</h2>
+<div class="f"><label class="t" for="tipo">Tipo</label><select id="tipo"><option>CPF</option><option>CNPJ</option><option value="celular">Celular</option><option value="e-mail">E-mail</option><option value="aleatória">Chave aleatória</option><option value="cola">Pix copia e cola</option></select></div>
+<div class="f"><label class="t" for="chave" id="chave-t">Chave</label><textarea id="chave" rows="1" style="min-height:46px" autocapitalize="none" autocomplete="off" spellcheck="false"></textarea><p class="e" id="chave-e" hidden></p><p class="n" id="chave-n" hidden></p></div>
+<fieldset><legend>Como a chave aparece na página</legend>
+<label class="o"><input type="radio" name="ver" id="ver-tudo" value="tudo" checked>Completa</label>
+<label class="o"><input type="radio" name="ver" id="ver-parte" value="parte">Só uma parte</label>
+<label class="o"><input type="radio" name="ver" id="ver-nada" value="nada">Escondida, só com o botão de copiar</label>
+<p class="h">O botão sempre copia a chave inteira, e ela sempre aparece completa na imagem de compartilhar.</p></fieldset>
+</section>
+<section><h2>A imagem</h2>
+<div class="f up"><label class="b alt" for="arquivo" id="arquivo-t">Escolher imagem</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp"><p class="h">Quadrada (1:1) ou em pé (3:4), com pelo menos 1080 pixels de largura.</p><p class="e" id="arquivo-e" hidden></p><p class="n" id="arquivo-n" hidden></p></div>
+<fieldset id="cortes" hidden><legend>Formato</legend>
+<label class="o"><input type="radio" name="fmt" id="fmt-1" value="1">1:1, com o Pix preenchendo embaixo</label>
+<label class="o"><input type="radio" name="fmt" id="fmt-3" value="3">3:4, reduzida sobre o fundo desfocado</label></fieldset>
+</section>
+</div>
+<div class="see"><h2>Como fica no WhatsApp</h2><div class="chat"><div class="msg"><canvas id="arte" width="1080" height="1440" role="img" aria-label="Prévia da imagem de compartilhar"></canvas><p id="z-share"></p><time></time></div></div>
+<p class="h" id="amostra">Imagem, chave e texto de exemplo até você preencher.</p>
+</div>
+<div><section><h2>Como fica a página da rifa</h2>
+<div class="fone"><div class="url" id="pg-url"></div><div class="pg">
+<button class="b" id="botao" type="button"></button><button class="b zap" id="pg-zap" type="button">Compartilhar no WhatsApp</button>
+<canvas id="pg-arte" width="1080" height="1080" role="img" aria-label="Imagem da rifa"></canvas>
+<div class="st"><span><i></i>Livre<i class="v"></i>Comprado</span><b id="pg-n"></b></div>
+<div class="cem" id="cem" role="group" aria-label="Números de 1 a 100"></div>
+<div class="chat" id="pg-chat" hidden><div class="msg" aria-live="polite"><p id="pg-msg"></p><time></time></div></div>
+<h3>Participantes</h3><ul id="pg-l"></ul><p class="cr">Pedro Azevedo • pedromx.com</p></div></div>
+<p class="h">Toque num número verde para ver o pedido no WhatsApp. Os participantes são de exemplo.</p></section>
+<section><h2>Responsabilidade pela rifa</h2><div class="lei">
+<p>O pedromx.com fornece <b>somente a tecnologia</b> da página. Não organiza a rifa, não vende números, não recebe o dinheiro das vendas, não garante o sorteio e não entrega o prêmio.</p>
+<p>Quem solicita é o organizador e responde por tudo: ter as autorizações exigidas por lei, pagar os impostos, fazer o sorteio, entregar o prêmio e atender os participantes.</p>
+<p>No Brasil, a regra geral proíbe rifas com venda de números; a exceção são entidades beneficentes, dentro de regras próprias. Verifique a sua situação antes de solicitar. A aprovação deste pedido não é uma autorização legal.</p></div>
+<div class="f"><label class="o"><input type="checkbox" id="lei">Li e assumo toda a responsabilidade legal pela rifa.</label><p class="e" id="lei-e" hidden></p></div></section>
+<div class="f"><label class="o"><input type="checkbox" id="aceite">Entendo que o WhatsApp e a chave Pix ficam públicos na página da rifa.</label><p class="e" id="aceite-e" hidden></p></div>
+<p class="h" style="margin:0 0 14px">O pedido passa por aprovação. Se houver algum valor a pagar, você fica sabendo por e-mail antes de a página ser criada.</p>
+<button class="b" type="submit">Solicitar rifa</button>
+</div>
+</form></div>
+<div id="fim" class="done" hidden tabindex="-1"><h2>Teste concluído</h2><strong id="prot"></strong><p id="fim-t"></p>
+<button class="b" id="copiar" type="button">Copiar protocolo</button>
+<button class="b alt" id="b-arte" type="button">Baixar compartilhar.png</button>
+<button class="b alt" id="b-rifa" type="button">Baixar rifa.png</button>
+<button class="b alt" id="b-ini" type="button">Baixar config.ini</button>
+<button class="b alt" id="novo" type="button">Voltar e editar</button><p id="aviso" role="status" style="margin:14px 0 0"></p></div>
+<p class="proto">Pedro Azevedo • pedromx.com</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),dig=s=>s.replace(/\D/g,'');
+const OCUPADOS=['cofa','tenancy','index','api','admin'];
+let img=null,prot='',ini='';
+
+// ---- Pix ----
+const dv=(s,p)=>{const r=[...s].reduce((a,c,i)=>a+(c.charCodeAt(0)-48)*p[i],0)%11;return r<2?0:11-r};
+const cpfOk=c=>/^\d{11}$/.test(c)&&!/^(\d)\1+$/.test(c)&&dv(c.slice(0,9),[10,9,8,7,6,5,4,3,2])==c[9]&&dv(c.slice(0,10),[11,10,9,8,7,6,5,4,3,2])==c[10];
+// Aceita também o CNPJ com letras.
+const cnpjOk=c=>/^[A-Z0-9]{12}\d\d$/.test(c)&&!/^(.)\1+$/.test(c)&&dv(c.slice(0,12),[5,4,3,2,9,8,7,6,5,4,3,2])==c[12]&&dv(c.slice(0,13),[6,5,4,3,2,9,8,7,6,5,4,3,2])==c[13];
+const nac=s=>{let d=dig(s);if(d.length>11&&d.startsWith('55'))d=d.slice(2);return d};
+const celOk=d=>/^[1-9]{2}9\d{8}$/.test(d);
+const crc=s=>{let c=0xffff;for(const b of new TextEncoder().encode(s)){c^=b<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xffff}return c.toString(16).toUpperCase().padStart(4,'0')};
+const tlv=s=>{const o={};let i=0;while(i<s.length){const n=+s.slice(i+2,i+4);if(!/^\d{4}$/.test(s.slice(i,i+4))||i+4+n>s.length)return null;o[s.slice(i,i+2)]=s.slice(i+4,i+4+n);i+=4+n}return o};
+const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// copia: o que o botão copia · chave: sem pontuação, para a arte · bonito: com pontuação, para a página
+function ler(tipo,v){
+  v=v.trim();if(!v)return{erro:'Informe a chave Pix.'};
+  if(tipo==='CPF'){const c=dig(v);return cpfOk(c)?{tipo,copia:c,chave:c,bonito:c.replace(/(...)(...)(...)(..)/,'$1.$2.$3-$4')}:{erro:'Este CPF não confere.'}}
+  if(tipo==='CNPJ'){const c=v.toUpperCase().replace(/[^A-Z0-9]/g,'');return cnpjOk(c)?{tipo,copia:c,chave:c,bonito:c.replace(/(..)(...)(...)(....)(..)/,'$1.$2.$3/$4-$5')}:{erro:'Este CNPJ não confere.'}}
+  if(tipo==='celular'){const d=nac(v);return celOk(d)?{tipo,copia:'+55'+d,chave:d,bonito:d.replace(/(..)(.....)(....)/,'($1) $2-$3')}:{erro:'Use DDD e celular com 9 dígitos.'}}
+  if(tipo==='e-mail'){v=v.toLowerCase();return mail.test(v)?{tipo,copia:v,chave:v,bonito:v}:{erro:'Este e-mail não parece completo.'}}
+  if(tipo==='aleatória'){v=v.toLowerCase();return uuid.test(v)?{tipo,copia:v,chave:v,bonito:v}:{erro:'A chave aleatória tem 32 letras e números, com 4 hifens.'}}
+  v=v.replace(/[\r\n]+/g,'');const t=tlv(v);
+  if(!t||t['00']!=='01'||!t['63'])return{erro:'O código copia e cola está incompleto.'};
+  if(crc(v.slice(0,-4))!==t['63'].toUpperCase())return{erro:'O código copia e cola foi alterado ou cortado. Copie de novo no banco.'};
+  let k='';for(let i=26;i<52;i++){const s=t[i]&&tlv(t[i]);if(s&&(s['00']||'').toLowerCase()==='br.gov.bcb.pix')k=s['01']||''}
+  if(!k)return{erro:'Este código é de cobrança única e vence. Gere um código com a sua chave.'};
+  const q=/^\+55/.test(k)?'celular':k.includes('@')?'e-mail':uuid.test(k.toLowerCase())?'aleatória':k.length===11?'CPF':'CNPJ';
+  const r=ler(q,k);if(r.erro)return{erro:'A chave dentro do código não é válida.'};
+  return{...r,copia:v,nota:'Chave encontrada no código: '+r.bonito+(t['54']?'. O código já traz o valor de R$ '+(+t['54']).toFixed(2).replace('.',',')+'.':'.')};
+}
+const rot=t=>t==='celular'?'Celular':t==='e-mail'?'E-mail':t==='aleatória'?'Aleatória':t;
+function mostrar(p,m){
+  if(m==='nada')return'chave oculta';if(m==='tudo')return p.bonito;
+  if(p.tipo==='e-mail'){const[a,b]=p.chave.split('@');return a.slice(0,2)+'•••@'+b}
+  return p.chave.slice(0,3)+'•••••'+p.chave.slice(-2);
+}
+const ver=()=>document.querySelector('[name=ver]:checked').value;
+
+// ---- Arte 3:4 (1080 x 1440) ----
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function exemplo(){
+  const c=cv(1080,1080),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1080);
+  g.addColorStop(0,'#f7dfb4');g.addColorStop(1,'#e3a86f');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.fillStyle='#c98550';x.fillRect(0,800,1080,280);
+  x.fillStyle='rgba(70,20,10,.25)';x.beginPath();x.ellipse(560,885,340,38,0,0,7);x.fill();
+  x.fillStyle='#8f1c30';x.fillRect(270,480,540,400);x.fillStyle='#74142a';x.fillRect(650,480,160,400);
+  x.fillStyle='#a92740';x.fillRect(235,400,610,110);x.fillStyle='#8f1c30';x.fillRect(660,400,185,110);
+  x.fillStyle='#e0b95a';x.fillRect(495,400,90,480);
+  x.strokeStyle='#e0b95a';x.lineWidth=36;for(const s of[-1,1]){x.beginPath();x.moveTo(540,398);x.bezierCurveTo(540+s*70,190,540+s*300,220,540+s*215,335);x.quadraticCurveTo(540+s*150,395,540,398);x.stroke()}
+  return c;
+}
+const amostra=exemplo();
+function recorte(f,r){const w=f.naturalWidth||f.width,h=f.naturalHeight||f.height;let cw=w,ch=w/r;if(ch>h){ch=h;cw=h*r}return[(w-cw)/2,(h-ch)/2,cw,ch]}
+// Desfoque por redução e ampliação: funciona também no Safari, que não tem ctx.filter em versões antigas.
+function fundo(x,f,s){
+  let c=cv(270,360),q=c.getContext('2d');q.imageSmoothingQuality='high';
+  const k=recorte({width:s[2],height:s[3]},.75);q.drawImage(f,s[0]+k[0],s[1]+k[1],k[2],k[3],0,0,270,360);
+  for(const w of[90,30,15,30,60,120,240,480]){const n=cv(w,w*4/3),y=n.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(c,0,0,n.width,n.height);c=n}
+  x.imageSmoothingQuality='high';x.drawImage(c,-40,-53,1160,1546);x.fillStyle='rgba(255,246,232,.3)';x.fillRect(0,0,1080,1440);
+}
+function caixa(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function pintar(){
+  const x=$('arte').getContext('2d'),f=img||amostra,um=!img||$('fmt-1').checked,p=ler($('tipo').value,$('chave').value);
+  const s=recorte(f,um?1:.75);x.clearRect(0,0,1080,1440);fundo(x,f,s);x.imageSmoothingQuality='high';
+  let y=1200;
+  if(um){x.drawImage(f,...s,0,0,1080,1080);x.fillStyle='#c9a24a';x.fillRect(0,1080,1080,6);y=1130}
+  else{const h=1110,w=h*.75,a=(1080-w)/2,b=45;x.save();x.shadowColor='rgba(40,10,10,.4)';x.shadowBlur=30;x.fillStyle='#c9a24a';caixa(x,a-6,b-6,w+12,h+12,30);x.fill();x.restore();x.save();caixa(x,a,b,w,h,24);x.clip();x.drawImage(f,...s,a,b,w,h);x.restore()}
+  const alt=um?190:160;caixa(x,43,y,994,alt,30);x.fillStyle='#7a1526';x.fill();x.lineWidth=6;x.strokeStyle='#c9a24a';x.stroke();
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f3dc9a';x.font='700 44px Georgia,"Times New Roman",serif';
+  x.fillText('Pix ('+(p.erro?'CPF':rot(p.tipo))+')',540,y+alt*.29);
+  const k=p.erro?'00000000000':p.chave;let z=72;do x.font='700 '+z+'px "DejaVu Sans",Verdana,system-ui,sans-serif';while(x.measureText(k).width>930&&--z>18);
+  x.fillStyle='#fff';x.fillText(k,540,y+alt*.68);
+  x.font='700 32px Georgia,"Times New Roman",serif';const cy=um?1382:1402,cr='Pedro Azevedo · pedromx.com',cw=x.measureText(cr).width;
+  caixa(x,540-cw/2-24,cy-27,cw+48,54,27);x.fillStyle='rgba(255,250,243,.88)';x.fill();x.fillStyle='#7a1526';x.fillText(cr,540,cy);
+  const c=$('pg-arte');c.height=um?1080:1440;c.getContext('2d').drawImage(f,...s,0,0,1080,c.height);
+  $('botao').textContent='Copiar Pix ('+(p.erro?'CPF':rot(p.tipo))+'): '+(p.erro?'000.000.000-00':mostrar(p,ver()));
+  $('amostra').hidden=!!img&&!p.erro;
+  $('chave-n').hidden=!p.nota;$('chave-n').textContent=p.nota||'';
+}
+
+// ---- Campos ----
+const limpo=s=>s.replace(/\s+/g,' ').trim();
+const TOKEN=/\{n[uú]mero\}/gi;let num=7;
+// Texto do WhatsApp: *negrito*, _itálico_, ~riscado~ e links. Só cria nós de texto.
+function zap(el,t){
+  el.textContent='';const re=/\*([^*\n]+)\*|_([^_\n]+)_|~([^~\n]+)~|(https:\/\/\S+)/g;let i=0,m;
+  while(m=re.exec(t)){el.append(t.slice(i,m.index));const k=m[1]?'b':m[2]?'i':m[3]?'s':'a',n=document.createElement(k);n.textContent=m[1]||m[2]||m[3]||m[4];el.append(n);i=re.lastIndex}
+  el.append(t.slice(i))}
+function mensagens(){
+  const t=$('tenancy').value.replace(/^-+|-+$/g,'')||'nome';
+  zap($('z-share'),(limpo($('mensagem').value)||$('mensagem').placeholder)+' https://pedromx.com/rifa/'+t);
+  zap($('z-compra'),limpo($('compra').value).replace(TOKEN,num)||' ');
+  zap($('pg-msg'),limpo($('compra').value).replace(TOKEN,tocado)||' ');$('pg-url').textContent='pedromx.com/rifa/'+t;
+  document.querySelectorAll('#cem button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===tocado));
+  const h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});document.querySelectorAll('.msg time').forEach(e=>e.textContent=h);
+  document.querySelectorAll('#nums button').forEach(b=>b.setAttribute('aria-pressed',+b.textContent===num))}
+$('nums').innerHTML=Array.from({length:10},(_,i)=>`<button type="button">${i+1}</button>`).join('');
+$('nums').addEventListener('click',e=>{const b=e.target.closest('button');if(b){num=+b.textContent;mensagens()}});
+const GENTE={'Ana Souza':[3,28,64],'Bruno Lima':[12,47],'Carla Dias':[81]},DONO={};for(const g in GENTE)GENTE[g].forEach(n=>DONO[n]=g);
+$('cem').innerHTML=Array.from({length:100},(_,i)=>`<button type="button"${DONO[i+1]?` class="v" disabled aria-label="${i+1}, comprado"`:''}>${i+1}</button>`).join('');
+$('pg-l').innerHTML=Object.entries(GENTE).map(([g,n])=>`<li><b>${g}</b><span>${n.join(', ')}</span></li>`).join('');
+$('pg-n').textContent=Object.keys(DONO).length+' de 100 vendidos';
+let tocado=0;
+$('cem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;num=tocado=+b.textContent;$('pg-chat').hidden=false;mensagens();$('pg-chat').scrollIntoView({block:'nearest'})});
+$('pg-zap').onclick=()=>$('z-share').closest('.chat').scrollIntoView({block:'center'});
+$('botao').onclick=()=>{$('botao').textContent='Pix copiado!';setTimeout(pintar,1500)};
+$('inserir').onclick=()=>{const c=$('compra');c.focus();c.setRangeText('{número}',c.selectionStart,c.selectionEnd,'end');c.dispatchEvent(new Event('input',{bubbles:true}))};
+const REGRAS={
+  email:()=>mail.test($('email').value.trim())?'':'Informe o e-mail completo da sua conta Google.',
+  titulo:()=>limpo($('titulo').value)?'':'Dê um nome para a rifa.',
+  tenancy:()=>{const v=$('tenancy').value.replace(/^-+|-+$/g,'');return v.length<3?'Use pelo menos 3 letras ou números.':OCUPADOS.includes(v)?'Este endereço já está em uso. Escolha outro.':''},
+  mensagem:()=>limpo($('mensagem').value)?'':'Escreva a mensagem que vai junto com a imagem.',
+  compra:()=>$('compra').value.search(TOKEN)>=0?'':'Deixe o {número} no texto, para você saber qual foi escolhido.',
+  whatsapp:()=>/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(nac($('whatsapp').value))?'':'Informe o DDD e o número.',
+  chave:()=>ler($('tipo').value,$('chave').value).erro||'',
+  arquivo:()=>img?'':'Escolha uma imagem.',
+  lei:()=>$('lei').checked?'':'Marque para continuar.',
+  aceite:()=>$('aceite').checked?'':'Marque para continuar.'};
+const tocou=new Set();
+function checar(id){const m=REGRAS[id]();$(id+'-e').textContent=m;$(id+'-e').hidden=!m;$(id).setAttribute('aria-invalid',!!m);$(id).setAttribute('aria-describedby',id+'-e');return !m}
+for(const id in REGRAS){if(id==='arquivo')continue;$(id).addEventListener('change',()=>{if($(id).value){tocou.add(id);checar(id)}});$(id).addEventListener('input',()=>tocou.has(id)&&checar(id))}
+$('tenancy').addEventListener('input',e=>{const v=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s_]+/g,'-').replace(/[^a-z0-9-]/g,'').replace(/-{2,}/g,'-');if(v!==e.target.value)e.target.value=v});
+for(const i of['tenancy','mensagem','compra'])$(i).addEventListener('input',mensagens);
+const DICA={CPF:'000.000.000-00',CNPJ:'00.000.000/0000-00',celular:'(21) 99999-9999','e-mail':'nome@exemplo.com','aleatória':'Cole a chave aleatória',cola:'Cole o código que começa com 000201'};
+function trocar(){const t=$('tipo').value;$('chave').placeholder=DICA[t];$('chave-t').textContent=t==='cola'?'Código copia e cola':'Chave';$('chave').rows=t==='cola'?4:1;if(tocou.has('chave'))checar('chave');pintar()}
+$('tipo').addEventListener('change',trocar);$('chave').addEventListener('input',()=>{if($('tipo').value!=='cola'&&/^\s*000201/.test($('chave').value)){$('tipo').value='cola';trocar()}pintar()});
+document.querySelectorAll('[name=ver],[name=fmt]').forEach(r=>r.addEventListener('change',()=>{pintar();nota()}));
+function nota(){
+  if(!img)return;const r=img.naturalWidth/img.naturalHeight,a=$('fmt-1').checked?1:.75,m=[];
+  if(Math.abs(r/a-1)>.02)m.push('A imagem não é '+(a===1?'1:1':'3:4')+', então as sobras foram cortadas.');
+  if(img.naturalWidth<1080)m.push('Ela tem '+img.naturalWidth+' pixels de largura e pode ficar sem nitidez.');
+  $('arquivo-n').textContent=m.join(' ');$('arquivo-n').hidden=!m.length}
+$('arquivo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const falha=t=>{$('arquivo-e').textContent=t;$('arquivo-e').hidden=false};
+  if(f.size>15e6)return falha('A imagem passa de 15 MB. Escolha uma menor.');
+  const i=new Image(),u=URL.createObjectURL(f);
+  i.onload=()=>{img=i;const r=i.naturalWidth/i.naturalHeight;$(r>.866?'fmt-1':'fmt-3').checked=true;$('cortes').hidden=false;$('arquivo-t').textContent='Trocar imagem';checar('arquivo');nota();pintar()};
+  i.onerror=()=>{URL.revokeObjectURL(u);falha('Não consegui abrir esta imagem. Use JPG, PNG ou WebP.')};i.src=u});
+
+// ---- Envio (por enquanto só na tela) ----
+function protocolo(){const d=new Date(),n=crypto.getRandomValues(new Uint32Array(1))[0]%10000;return[d.getFullYear()%100,d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('')+String(n).padStart(4,'0')}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const ruim=Object.keys(REGRAS).filter(i=>{tocou.add(i);return!checar(i)});
+  if(ruim.length){$(ruim[0]).focus();$(ruim[0]+'-e').scrollIntoView({block:'center'});return}
+  const p=ler($('tipo').value,$('chave').value),t=$('tenancy').value.replace(/^-+|-+$/g,''),z=nac($('whatsapp').value);
+  prot=prot||protocolo();pintar();
+  ini=['; Protocolo '+prot+' · pedromx.com/rifa/'+t,'[rifa]','titulo = '+limpo($('titulo').value),'whatsapp = 55'+z,'pix = '+p.copia,'pix_tipo = '+p.tipo,'pix_mostrar = '+mostrar(p,ver()),'compartilhar = '+limpo($('mensagem').value),'comprar = '+limpo($('compra').value).replace(TOKEN,'{numero}'),'planilha = ',''].join('\n');
+  $('prot').textContent=prot;$('fim-t').textContent='Este é um protocolo de exemplo. O pedido de pedromx.com/rifa/'+t+' ainda não foi enviado, porque a página está em testes.';
+  $('tela').hidden=true;$('fim').hidden=false;$('aviso').textContent='';scrollTo(0,0);$('fim').focus()});
+$('novo').onclick=()=>{$('fim').hidden=true;$('tela').hidden=false;scrollTo(0,0)};
+$('copiar').onclick=()=>navigator.clipboard.writeText(prot).then(()=>$('aviso').textContent='Protocolo copiado.',()=>$('aviso').textContent='Não deu para copiar. Anote o número acima.');
+async function baixar(filename,data){
+  try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}$('aviso').textContent=''}
+  catch{$('aviso').textContent='O arquivo não foi baixado.'}}
+$('b-arte').onclick=()=>$('arte').toBlob(b=>baixar('compartilhar.png',b),'image/png');
+$('b-rifa').onclick=()=>$('pg-arte').toBlob(b=>baixar('rifa.png',b),'image/png');
+$('b-ini').onclick=()=>baixar('config.ini',new Blob([ini],{type:'text/plain'}));
+trocar();mensagens();
+}
+</script>
+</body></html>
