@@ -115,10 +115,11 @@
       gap: 8px;
       margin: 18px 2px 10px; font-size: .95rem;
     }
-    .legenda { display: flex; gap: 14px; }
+    .legenda { display: flex; flex-direction: column; gap: 4px; }
     .legenda span { display: inline-flex; align-items: center; gap: 6px; }
     .legenda i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
     .contagem { font-weight: 700; color: var(--titulo); text-align: end; justify-self: end; }
+    .resumo .contagem { white-space: normal; max-width: 6em; }
     .resumo .legenda { justify-self: start; }
     .resumo > * { white-space: nowrap; flex-shrink: 0; }
     /* "Em andamento" fica sempre no centro: os botões ficam em colunas iguais dos dois lados. */
@@ -165,6 +166,15 @@
       .vivo { font-size: 1.125rem; }
       .resumo { --bola: 13px; --vao: 8px; }
       .legenda i { width: 12px; height: 12px; }
+    }
+    @media (max-width: 420px) {
+      .resumo { font-size: .68rem; gap: 4px; --bola: 10px; --vao: 6px; }
+      .vivo { font-size: 1rem; }
+      .opcoes { gap: 2px; }
+      .tema, .flutuar { width: 28px; height: 28px; }
+      .tema svg, .flutuar svg { width: 14px; height: 14px; }
+      .legenda span { gap: 4px; }
+      .legenda i { width: 10px; height: 10px; }
     }
     .grade {
       display: grid;
